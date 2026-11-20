@@ -104,7 +104,7 @@ export const site = {
         badge: "Cast acrylic, cut, bent and polished in-house",
         titleLine1: "Custom Acrylic",
         titleLine2: "Display Stands",
-        qualifiers: ["MOQ 100 sets", "±1 mm tolerance", "Sample built in 48 hours"],
+        qualifiers: ["MOQ 100 sets", "±1 mm tolerance", "Sample built in 2 days"],
         // [VERIFY] HP-03 8–15 mm — confirm the cast-acrylic thicknesses the line runs
         // [VERIFY] HP-16 20–55 kg per shelf — needs the QC load test
         highlights: [

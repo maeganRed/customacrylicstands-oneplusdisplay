@@ -108,8 +108,7 @@ export const homeSpecStrip: SpecItem[] = [
 export const homeSections = {
   /** 02 — what can be customized, as three numbered spec rows */
   customization: {
-    title:
-      "**Custom-Made, Line by Line**: Size, Material, Print and Packing",
+    title: "**Every Dimension, Material and Print** Built Around Your Product",
     subtitle:
       "Size, material, print and packing are specified against your product and quoted factory-direct. Free 3D and graphic design in 24 hours; sample in 2 days.",
     cta: {
@@ -144,7 +143,7 @@ export const homeSections = {
   },
   /** 06 — the six steps from enquiry to delivery, plus the factory tour */
   process: {
-    title: "**Free 3D Design**, Fast Prototyping, Volume Production",
+    title: "**Free 3D and Graphic Design** in 24 Hours, Sample in 2 Days, Bulk in 12–15 Days",
     subtitle:
       "Send a product photo and quantity: free 3D and graphic design within 24 hours; a sample in 2 days, confirmed by photos and an assembly video before we ship it (a mailed sample is also possible but takes longer); then bulk production in 12–15 days. MOQ 100 sets.",
     cta: { label: "See the Full Order Process", href: "/order-process/" },
@@ -165,14 +164,13 @@ export const homeSections = {
   },
   /** 08 — customer feedback */
   testimonials: {
-    title:
-      "**Customer Feedback**: Trusted by Brands, Wholesale Buyers & Retail Chains",
+    title: "**What Wholesale Buyers Say** After Their First Batch",
     subtitle:
       "Six buyers on sampling rounds, batch consistency, export packing and on-time delivery. Quotes are anonymised at the customer's request and lightly edited for length.",
   },
   /** 09 — industry insights */
   insights: {
-    title: "Display Manufacturing Insights and Buying Guides",
+    title: "**Display Stand Buying Guides**: Material, Structure, Freight and Restocking",
     subtitle:
       "Material choice, structure, freight and what survives a weekly restock in store.",
     cta: { label: "Display manufacturing guides", href: "/news/" },
@@ -188,7 +186,7 @@ export const homeSections = {
  */
 export const homeWhy = {
   title:
-    "Why Brands Choose **One Plus Display** Among Acrylic, PVC & POP Display Manufacturers",
+    "**One Plus Display**: 13 Years Making Custom Acrylic and PVC Display Stands Direct",
   intro:
     "23,000 m², 150+ staff, 350,000+ units a month. Drawing, sampling, printing, assembly and inspection run on one floor — the team that quotes your project is the team that builds it.",
   pillars: {
@@ -372,7 +370,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "How long does it take to make a sample?",
     answer:
-      "48 hours for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer, and we say so before you commit.",
+      "2 days for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer, and we say so before you commit.",
   },
   {
     question: "How long does mass production take?",
@@ -472,12 +470,12 @@ export const homeDefinition: HomeDefinition = {
    -------------------------------------------------------------------------- */
 
 export const homeOffer = {
-  eyebrow: "Before you pay",
-  title: "**Five Things You Get** Before You Pay for a Sample",
+  eyebrow: "Since 2013 · One Plus Display",
+  title: "**One-Stop Custom Display Stands**: Design, Sample, Production and Shipping",
   items: [
     "Free 3D render in 24 hours — your dimensions, your artwork",
     "Revisions until you sign the drawing, at no charge",
-    "Physical sample built in 48 hours for standard structures",
+    "Physical sample in 2 days, confirmed by photos and an assembly video",
     "Load, drop and packing footage with every batch",
     "Dieline template (AI or PDF) for your artwork team",
   ],
@@ -499,9 +497,9 @@ export const homeOffer = {
 
 // [VERIFY] HP-02 5,000+ brands served — replace with the customer count on file
 export const homeCta = {
-  title: "Send Your Product. We'll Send the Drawing.",
+  title: "Send a Product Photo. **Get a Free 3D Design and Factory Price in 24 Hours.**",
   description:
-    "One photo, a size and a quantity is enough. The 3D render comes back in 24 hours, the sample is built in 48 hours, and the price is itemised against your specification.",
+    "One photo, a size and a quantity is enough. The 3D render comes back in 24 hours, the sample is built in 2 days, and the price is itemised against your specification.",
   bullets: [
     "Free 3D render in 24 hours",
     "Revisions until you sign the drawing",
