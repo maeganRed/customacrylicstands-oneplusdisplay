@@ -146,10 +146,6 @@ export const homeSections = {
       "Three builds from live retail programmes, not catalogue pages: every dimension, material, finish and print was drawn for one product. That is why the sample matches the render.",
     cta: { label: "Request a Quote", href: "/contact/" },
   },
-  /** 05 — the factory link under the plant row */
-  manufacturing: {
-    cta: { label: "Learn More About Our Factory", href: "/about-us/" },
-  },
   /** 05c — the link under the certification marks */
   certifications: {
     cta: { label: "Request Certificate Copies", href: "/contact/" },
@@ -191,30 +187,42 @@ export const homeSections = {
 };
 
 /**
- * "Why One Plus Display" — two alternating image/text rows. Each pillar
- * answers one question a buyer is already asking: who builds it and who
- * checks it. The certificate proof sits higher up the page, in
- * `homeCertifications`, so it is not repeated here. Wording stays plain and
- * specific: no "solutions", no adjectives a competitor could copy unchanged.
+ * "Why One Plus Display" — four short reasons a buyer can scan, followed by
+ * the four project figures. The long pillar paragraphs and their image rows
+ * are gone; each reason is one title plus one sentence.
  */
 export const homeWhy = {
   title:
-    "**One Plus Display**: 13 Years Making Custom Acrylic and PVC Display Stands Direct",
+    "**Why Choose One Plus Display**: Display Stand Manufacturing Since 2013",
   intro:
-    "23,000 m², 150+ staff, 350,000+ units a month. No trading company in between: drawing, sampling, printing, assembly and inspection run on one floor, and the team that quotes your project is the team that builds it.",
-  pillars: {
-    manufacturing: {
-      label: "Factory-Direct Manufacturing: 23,000 m², 150+ Staff, 350,000+ a Month",
-      body: "Cutting, heat bending, diamond polishing, UV printing and assembly sit under one roof, so a change in the drawing reaches the line the same day. The engineers who run the floor write the quote, and every line of it is one we can stand behind.",
+    "Every order follows the same project path: brief → design → sample → production → delivery.",
+  points: [
+    {
+      title: "Full Ownership from Brief to Production",
+      body: "Send drawings and we build to them; send only an idea and we design the structure and recommend materials.",
     },
-    quality: {
-      // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
-      // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      label: "Every Batch Tested: Load, Drop and Packing — the Report Ships With the Goods",
-      body: "Three gates — the sheet on arrival, the unit in line, the batch before it ships — then six tests on the packed unit, sampled to ISO 2859-1. Dimensions hold to ±1 mm, shelf load is rated at 20–55 kg, and every result is filed under the batch number.",
+    {
+      title: "Sample First, Confirm Before Volume",
+      body: "A physical sample confirms structure, size and finish, which removes most rework risk from the batch.",
     },
-  },
+    {
+      title: "Multiple Materials, One Supplier",
+      body: "Acrylic and PVC foam board, combined where the design needs it, quoted and produced by one team.",
+    },
+    {
+      title: "Quality and Delivery Managed",
+      body: "In-process checks, pre-shipment inspection, export packing and shipping arranged to your schedule.",
+    },
+  ],
 };
+
+/** The four project figures under the Why points, in the existing stat-card style */
+export const homeWhyStats: Stat[] = [
+  { value: "2013", label: "Founded" },
+  { value: "23,000 m²", label: "Factory area" },
+  { value: "350,000+", label: "Displays a month" },
+  { value: "40+", label: "Export markets" },
+];
 
 /* --------------------------------------------------------------------------
    02 — Customisation as three capability cards: design, sampling, production
@@ -255,39 +263,6 @@ export const homeCustomizationRows: CustomizationRow[] = [
       src: images.factory,
       alt: "Cutting and printing equipment running on the One Plus Display factory floor",
     },
-  },
-];
-
-/* --------------------------------------------------------------------------
-   07b — In-house manufacturing capabilities
-   -------------------------------------------------------------------------- */
-
-export const homeCapabilities: string[] = [
-  "Acrylic cutting",
-  "Heat bending",
-  "Diamond polishing",
-  "UV flatbed printing",
-  "Display assembly",
-  "Packing and crating",
-];
-
-/* --------------------------------------------------------------------------
-   05 — Inspection photography used beside the quality pillar
-   -------------------------------------------------------------------------- */
-
-/** Real product photography standing in for the inspection checklist */
-export const homeInspectionImages = [
-  {
-    src: images.productLighterCase1,
-    alt: "Finished acrylic display cabinet checked for surface finish and edge quality",
-  },
-  {
-    src: images.productLighterCase2,
-    alt: "Acrylic cabinet inspected for door alignment and lock engagement",
-  },
-  {
-    src: images.productLighterCase3,
-    alt: "Assembled display unit measured and checked before packing",
   },
 ];
 
