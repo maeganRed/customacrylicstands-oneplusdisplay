@@ -1,6 +1,8 @@
+import { ArrowRight } from "lucide-react";
 import type { Category } from "../types";
 import { industryCategories, styleCategories } from "../data/categories";
 import { categoryHref } from "../data/routes";
+import { site } from "../data/site";
 import SectionHeader from "./SectionHeader";
 
 /** Tiles sitting in the same row appear 60ms apart */
@@ -46,27 +48,39 @@ export default function ProductCategories({
         {/* Style dimension — image and title only */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {styles.map((style, index) => (
-            <a
+            <article
               key={style.slug}
-              href={categoryHref(style)}
               className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
               data-animate
               data-delay={(index % 4) * STAGGER}
             >
-              <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
-                <img
-                  src={style.image}
-                  alt={style.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+              <a href={categoryHref(style)} className="flex flex-1 flex-col">
+                <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
+                  <img
+                    src={style.image}
+                    alt={style.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 items-center justify-center px-4 py-4">
+                  <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
+                    {style.name}
+                  </h3>
+                </div>
+              </a>
+              <div className="px-4 pb-4">
+                <a
+                  href={site.cta.primary.href}
+                  data-inquiry-open
+                  data-inquiry-product={style.name}
+                  className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+                >
+                  Get A Quick Quote
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
-              <div className="flex flex-1 items-center justify-center px-4 py-4">
-                <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
-                  {style.name}
-                </h3>
-              </div>
-            </a>
+            </article>
           ))}
         </div>
 
@@ -76,14 +90,14 @@ export default function ProductCategories({
             {industriesLabel}
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map((industry, index) => (
-              <a
-                key={industry.slug}
-                href={categoryHref(industry)}
-                className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
-                data-animate
-                data-delay={(index % 4) * STAGGER}
-              >
+          {industries.map((industry, index) => (
+            <article
+              key={industry.slug}
+              className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
+              data-animate
+              data-delay={(index % 4) * STAGGER}
+            >
+              <a href={categoryHref(industry)} className="flex flex-1 flex-col">
                 <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
                   <img
                     src={industry.image}
@@ -98,7 +112,19 @@ export default function ProductCategories({
                   </h3>
                 </div>
               </a>
-            ))}
+              <div className="px-4 pb-4">
+                <a
+                  href={site.cta.primary.href}
+                  data-inquiry-open
+                  data-inquiry-product={industry.name}
+                  className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+                >
+                  Get A Quick Quote
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
           </div>
         </div>
       </div>
