@@ -92,7 +92,7 @@ export const home2Hero = {
   /* Replaces the component default (`site.hero.ctaNote`), which is a
      dot-separated fragment list */
   ctaNote:
-    "Free 3D render in 24 hours. Sample built in 48 hours. No obligation to order.",
+    "Free 3D render in 24 hours. Sample built in 2 days. No obligation to order.",
 };
 
 /* --------------------------------------------------------------------------
@@ -225,7 +225,7 @@ export const home2Definition: Home2Definition = {
   offerItems: [
     "You get a photorealistic 3D render within 24 hours, built to your dimensions and your artwork.",
     "We revise that render as many times as you need, until you approve the drawing.",
-    "A physical sample is built in 48 hours.",
+    "A physical sample is built in 2 days.",
     "We send load, drop and packing test footage with every batch.",
     "We hand over a dieline template in AI or PDF format for your artwork team.",
   ],
@@ -372,7 +372,7 @@ export const home2InspectionImages: GalleryImage[] = [
 export const home2Process = {
   title: "**Free 3D Design**, Fast Prototyping and Volume Production",
   subtitle:
-    "Here is how an order runs, from the first requirement review to the container leaving our dock. The sample is built in 48 hours, and bulk production takes 12–15 days.",
+    "Here is how an order runs, from the first requirement review to the container leaving our dock. The sample is built in 2 days, and bulk production takes 12–15 days.",
   cta: { label: "See the Full Order Process", href: "/order-process/" },
 };
 
@@ -427,7 +427,7 @@ export const home2Faq: FaqItem[] = [
   {
     question: "Can I order a sample before placing a bulk order?",
     answer:
-      "Yes. Samples of standard structures are built in 48 hours after you approve the artwork. The sample fee is around US$100, and we refund it once your order reaches 100 sets.",
+      "Yes. Samples of standard structures are built in 2 days after you approve the artwork. The sample fee is around US$100, and we refund it once your order reaches 100 sets.",
   },
   {
     question: "How long does mass production take?",

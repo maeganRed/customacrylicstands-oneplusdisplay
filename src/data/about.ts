@@ -27,7 +27,7 @@ export const aboutIntro = {
   paragraphs: [
     "The company started in 2013 with printed paperboard displays and grew into acrylic and PVC foam board as retail programmes asked for more. Those two materials carry most of the work today. Acrylic is laser-cut, heat-bent, diamond-polished and bonded in our own acrylic shop; PVC foam board is UV printed, laminated and cut on its own line. Board is still part of the offer whenever a market or a budget calls for it.",
     "Production runs from a 23,000 m² plant in Gaobu, Dongguan, with about 150 people, while sales and project management sit in Shenzhen. That split is deliberate: the contact you email is close to the buyer, and the engineer who answers the technical question stands on the floor that builds the stand. Design, 3D rendering, sampling, printing, cutting, polishing, assembly, inspection and export packing all happen on the same site.",
-    "Standard samples are built in 48 hours and bulk orders ship in 12–15 days. MOQ is 100 sets per design, terms are quoted FOB, CIF or DDP, and an order can start from a drawing you already have or from a product photo and a rough idea.",
+    "Standard samples are built in 2 days and bulk orders ship in 12–15 days. MOQ is 100 sets per design, terms are quoted FOB, CIF or DDP, and an order can start from a drawing you already have or from a product photo and a rough idea.",
   ],
   signature:
     "Quoted, sampled and built by the same team — one named engineer follows your project from the first drawing to the last carton.",
@@ -64,7 +64,7 @@ export const aboutProcess: AboutProcessStep[] = [
   {
     step: "02",
     title: "Sample on the line",
-    text: "A unit is built on the production line, not in a side workshop, and ready for sign-off in 48 hours.",
+    text: "A unit is built on the production line, not in a side workshop, and ready for sign-off in 2 days.",
   },
   {
     step: "03",
@@ -267,7 +267,7 @@ export const aboutFaq: FaqItem[] = [
   {
     question: "What is your MOQ and lead time?",
     answer:
-      "MOQ is 100 sets per design. Standard samples are built in 48 hours and bulk orders ship in 12–15 days, quoted FOB, CIF or DDP.",
+      "MOQ is 100 sets per design. Standard samples are built in 2 days and bulk orders ship in 12–15 days, quoted FOB, CIF or DDP.",
   },
   {
     question: "Do you work with trading companies and agencies?",

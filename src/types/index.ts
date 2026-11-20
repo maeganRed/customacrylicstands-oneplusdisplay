@@ -224,7 +224,7 @@ export interface ProductValue {
 export interface Advantage {
   title: string;
   description: string;
-  /** Small supporting line under the description, e.g. "Sample built in 48 hours" */
+  /** Small supporting line under the description, e.g. "Sample built in 2 days" */
   meta?: string;
   icon:
     | "factory"

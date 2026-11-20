@@ -79,7 +79,7 @@ export function productFaqsFor(
     {
       question: "How long do the sample and the bulk order take?",
       answer:
-        "A standard sample is built in 48 hours once dimensions and artwork are approved, and bulk production runs 12–15 days after sample approval. The sample is around US$100 depending on complexity and is refunded once your order reaches 100 sets.",
+        "A standard sample is built in 2 days once dimensions and artwork are approved, and bulk production runs 12–15 days after sample approval. The sample is around US$100 depending on complexity and is refunded once your order reaches 100 sets.",
     },
     {
       question: "Can our logo, brand colors and campaign artwork be printed?",
@@ -183,7 +183,7 @@ export const productQuickContact = {
 export const productOrderTerms: SpecRow[] = [
   { label: "Minimum order", value: "100 sets per design" },
   { label: "3D render", value: "Free, in 24 hours" },
-  { label: "Sample build time", value: "48 hours" },
+  { label: "Sample build time", value: "2 days" },
   { label: "Bulk lead time", value: "12–15 days after approval" },
   { label: "Trade terms", value: "FOB / CIF / DDP" },
 ];

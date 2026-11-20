@@ -60,7 +60,7 @@ export const orderSteps: OrderStep[] = [
     title: "Approve the Sample",
     text: "A pre-production sample is built on the line, not in a separate workshop, and shipped for sign-off. The approved unit becomes the inspection reference.",
     bullets: [
-      "Sample built in 48 hours for standard structures",
+      "Sample built in 2 days for standard structures",
       "Sample fee about US$100, refunded at 100 sets",
       "Sample becomes the inspection reference for the batch",
     ],
@@ -194,7 +194,7 @@ export const orderStages: OrderStage[] = [
 export const orderTerms: { label: string; value: string }[] = [
   { label: "Minimum order", value: "100 sets per design" },
   { label: "3D design", value: "Free, revised until approved" },
-  { label: "Sample build time", value: "48 hours" },
+  { label: "Sample build time", value: "2 days" },
   { label: "Sample fee", value: "About US$100, refunded at 100 sets" },
   { label: "Bulk lead time", value: "12–15 days" },
   { label: "Quotation validity", value: "7 days" },
@@ -208,7 +208,7 @@ export const orderTerms: { label: string; value: string }[] = [
 export const orderProcessCta = {
   title: "Need Jack's Team to Review Your Timeline?",
   description:
-    "Share your product size, estimated quantity, artwork status and the date you need the units in store. Jack's team plans the structure, renders it free, builds the sample in 48 hours and runs factory-direct production from 100 sets.",
+    "Share your product size, estimated quantity, artwork status and the date you need the units in store. Jack's team plans the structure, renders it free, builds the sample in 2 days and runs factory-direct production from 100 sets.",
 };
 
 /** Closing call to action shared by the per-stage pages */

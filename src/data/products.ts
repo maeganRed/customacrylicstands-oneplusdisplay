@@ -56,7 +56,7 @@ export const products: Product[] = [
       // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
       "Load per shelf: 20–55 kg, set by shelf span and material",
       "MOQ: 100 sets per design",
-      "Sample build: 48 hours, bulk production 12–15 days after approval",
+      "Sample build: 2 days, bulk production 12–15 days after approval",
       "Packaging & shipping: Carton with paper corner protection, flat-pack option, pallet optional; quoted FOB, CIF or DDP",
     ],
     images: [
@@ -102,7 +102,7 @@ export const products: Product[] = [
       // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
       "Load per shelf: 20–55 kg, set by shelf span and material",
       "MOQ: 100 sets per design",
-      "Sample build: 48 hours, bulk production 12–15 days after approval",
+      "Sample build: 2 days, bulk production 12–15 days after approval",
       "Packaging & shipping: Knock-down carton with corner protection, assembles in under 3 minutes without tools; pallet optional, FOB / CIF / DDP",
     ],
     images: [
@@ -148,7 +148,7 @@ export const products: Product[] = [
       // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
       "Load per shelf: 20–55 kg, set by shelf span and material",
       "MOQ: 100 sets per design",
-      "Sample build: 48 hours, bulk production 12–15 days after approval",
+      "Sample build: 2 days, bulk production 12–15 days after approval",
       "Packaging & shipping: Flat-packed carton, 10 units per carton with shelves nested in the base; pallet optional, FOB / CIF / DDP",
     ],
     images: [

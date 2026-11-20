@@ -58,7 +58,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long does a sample take?",
         answer:
-          "48 hours for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer and we say so before you commit.",
+          "2 days for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer and we say so before you commit.",
       },
       {
         question: "What does a sample cost?",
