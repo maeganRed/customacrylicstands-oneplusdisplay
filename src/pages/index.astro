@@ -20,7 +20,9 @@ import { certifications } from "../data/certifications";
 import { featuredProducts } from "../data/products";
 import { styleCategories } from "../data/categories";
 import { categoryHref, productHref } from "../data/routes";
+import { home2BrandLogos } from "../data/home2";
 import {
+  homeBrandFootprint,
   homeCapabilities,
   homeCertifications,
   homeCta,
@@ -352,7 +354,43 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       </div>
     </section>
 
-    <!-- 02b — Offer block: what arrives before payment on the left, the
+    <!-- 02b — Brand footprint: the retail and FMCG brands whose stores carry
+         our stands, as a quiet logo grid between the certificates and the offer -->
+    <section class="section bg-gray-50" id="brands" aria-labelledby="brand-footprint">
+      <div class="container-page">
+        <div id="brand-footprint">
+          <SectionHeader
+            eyebrow={homeBrandFootprint.eyebrow}
+            title={homeBrandFootprint.title}
+            subtitle={homeBrandFootprint.subtitle}
+            align="center"
+          />
+        </div>
+        <ul class="grid grid-cols-3 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6 lg:gap-5">
+          {
+            home2BrandLogos.map((brand, index) => (
+              <li
+                class="group flex aspect-[4/3] items-center justify-center rounded-xs border border-gray-200 bg-white p-3 transition-colors duration-200 hover:border-primary-200 md:p-4"
+                data-animate
+                data-delay={(index % 6) * 40}
+              >
+                <img
+                  src={brand.src}
+                  alt={brand.name}
+                  width="320"
+                  height="96"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-10 w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02c — Offer block: what arrives before payment on the left, the
          quantity tiers on the right. Static markup, no client script. -->
     <section class="section pt-0" aria-labelledby="offer">
       <div class="container-page grid gap-6 lg:grid-cols-[1.15fr_1fr]">

@@ -78,6 +78,19 @@ export const homeCertifications = {
 };
 
 /**
+ * Brand footprint under the certificate block: the retail and FMCG brands
+ * whose stores and shelves carry our stands. The 24 logos live in
+ * `home2BrandLogos` (the same single source of truth the /home2/ preview uses),
+ * so the list is never written twice.
+ */
+export const homeBrandFootprint = {
+  eyebrow: "Brand footprint",
+  title: "**Our Displays Stand in Stores Around the World**",
+  subtitle:
+    "We manufacture display stands for well-known retail and FMCG brands — including Fortune 500 names — and they are stocked in stores and on shelves worldwide.",
+};
+
+/**
  * Procurement spec strip directly under the hero: the six parameters a buyer
  * screens a factory on, answered before the first section. Reuses `SpecItem`
  * from `../types`; no new component.
