@@ -119,11 +119,11 @@ export const homeSpecStrip: SpecItem[] = [
  * risk reversal reads as a labelled package rather than another paragraph.
  */
 export const homeSections = {
-  /** 02 — what can be customized, as three numbered spec rows */
+  /** 02 — design, sampling and production as three capability cards */
   customization: {
-    title: "**Every Dimension, Material and Print** Built Around Your Product",
+    title: "**Design, Sampling and Production** — All in One Factory",
     subtitle:
-      "Size, material, print and packing are specified against your product and quoted factory-direct. Free 3D and graphic design in 24 hours; sample in 2 days, approved by photo and assembly video.",
+      "From structural design to sample validation to volume production, every step happens on our own floor.",
     cta: {
       label: "Start Your Custom Display",
       href: "/contact/",
@@ -217,58 +217,43 @@ export const homeWhy = {
 };
 
 /* --------------------------------------------------------------------------
-   02 — Customisation, written as three image/text rows instead of six cards
+   02 — Customisation as three capability cards: design, sampling, production
    -------------------------------------------------------------------------- */
 
 export interface CustomizationRow {
+  /** Short step label printed above the card title */
+  label: string;
   title: string;
   body: string;
-  points: string[];
   image: GalleryImage;
 }
 
 export const homeCustomizationRows: CustomizationRow[] = [
   {
-    title: "Size and Structure, Drawn Around Your Product",
-    // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-    body: "Send a photo of your product and the shelf it stands on. We set width, depth, height, shelf pitch and load path from those inputs, then hold every cut and drill to ±1 mm, so the first unit and the last unit of the run match the approved drawing.",
-    points: [
-      "Any width, depth or height",
-      // [VERIFY] HP-04 3–15 mm — confirm the thickness range the cutting line actually quotes
-      "3–15 mm thickness, matched to the load",
-      // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      "20–55 kg rated load per shelf",
-      "Shelves, dividers, hooks and locks",
-    ],
+    label: "Design",
+    title: "Concept, Structure and Graphic Design",
+    body: "We assess structure, load and manufacturability against your product and channel, then issue production-ready drawings and a material plan. Graphic design for print is included.",
     image: {
-      src: images.styleFloorStanding,
-      alt: "Custom acrylic floor display stand with tiered shelves, made by One Plus Display",
+      src: images.placeholderProcess02,
+      alt: "3D render of a custom acrylic display stand beside its itemized factory quotation",
     },
   },
   {
-    title: "Material, Color and Print, Proofed Before Production",
-    body: "Cast acrylic, PVC foam board, or both in one unit — clear shelves on a printed foam body is the mix most retail programs land on. Every panel is cut, bent, polished and UV-printed in one plant, and the proof is signed off before production starts.",
-    points: [
-      "Cast acrylic and PVC foam board",
-      "Pantone-matched on request",
-      "UV print, proofed before production",
-    ],
+    label: "Sampling",
+    title: "Sample First, Confirm Before Volume",
+    body: "A 3D render plus a physical sample, usually within 2 days, confirms structure, dimensions and finish. Problems are solved at the sample stage, not in the batch.",
     image: {
-      src: images.stylePvcFoamBoard,
-      alt: "Printed PVC foam board display stand with full-color branding",
+      src: images.aboutLaminating,
+      alt: "One Plus Display sample room holding approved custom display prototypes",
     },
   },
   {
-    title: "Export Packing, Flat-Packed to Cut Freight",
-    body: "Locks, backlit headers and cable routing are designed in from the start, not added after the sample. Units ship flat-packed at a container load rate above 90% and build in under three minutes with no tools. Repeat runs reuse the same files, so the second order skips design.",
-    points: [
-      "Flat-packed or assembled",
-      "90%+ container load",
-      "Under 3 minutes, no tools",
-    ],
+    label: "Production",
+    title: "Volume Runs on Our Own Line",
+    body: "23,000 m² plant, 350,000+ displays a month, with in-process checks and pre-shipment inspection to keep the batch consistent with the approved sample.",
     image: {
-      src: images.styleCountertop,
-      alt: "Custom acrylic countertop display stand with polished edges and a branded graphic",
+      src: images.factory,
+      alt: "Cutting and printing equipment running on the One Plus Display factory floor",
     },
   },
 ];
