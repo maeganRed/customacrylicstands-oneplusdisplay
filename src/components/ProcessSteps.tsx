@@ -123,7 +123,7 @@ export default function ProcessSteps({
               <StepTitle className="mt-2 text-lg font-semibold text-gray-900">
                 {step.title}
               </StepTitle>
-              <p className="mt-2 text-gray-600">{step.text}</p>
+              <p className="mt-2 text-gray-600 leading-[1.7]">{step.text}</p>
             </div>
           </li>
         ))}

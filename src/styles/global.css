@@ -295,7 +295,8 @@
   }
 
   .section-subtitle {
-    @apply text-gray-600;
+    @apply text-lg text-gray-600;
+    line-height: 1.7;
   }
 
   .eyebrow {

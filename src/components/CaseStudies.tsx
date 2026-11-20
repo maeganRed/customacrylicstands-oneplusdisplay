@@ -96,7 +96,7 @@ export default function CaseStudies({
                   <CardHeading className="mb-2 text-lg font-semibold text-gray-900 transition-colors group-hover:text-primary-600">
                     {item.title}
                   </CardHeading>
-                  <p className="mb-4 line-clamp-3 text-sm text-gray-600">
+                  <p className="mb-4 line-clamp-3 text-[15px] leading-[1.65] text-gray-600">
                     {item.description}
                   </p>
                   {showResults && item.results && item.results.length > 0 && (

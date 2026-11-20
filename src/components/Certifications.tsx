@@ -80,7 +80,7 @@ export default function Certifications({
                 <p
                   className={
                     large
-                      ? "mt-2 text-sm leading-relaxed text-gray-600"
+                      ? "mt-2 max-w-[72ch] text-base leading-[1.7] text-gray-600"
                       : "mt-1 text-sm text-gray-600"
                   }
                 >

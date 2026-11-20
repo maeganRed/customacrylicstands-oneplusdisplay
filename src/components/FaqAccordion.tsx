@@ -47,7 +47,7 @@ export default function FaqAccordion({
                   aria-hidden="true"
                 />
               </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-gray-600">
+              <p className="px-5 pb-5 text-base leading-[1.7] text-gray-600">
                 {item.answer}
               </p>
             </details>

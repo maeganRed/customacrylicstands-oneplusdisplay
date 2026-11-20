@@ -66,7 +66,7 @@ export default function LatestNews({
                   <h3 className="mb-2 text-lg font-semibold text-gray-900 transition-colors group-hover:text-primary-600">
                     {post.title}
                   </h3>
-                  <p className="mb-4 line-clamp-3 text-sm text-gray-600">
+                  <p className="mb-4 line-clamp-3 text-[15px] leading-[1.65] text-gray-600">
                     {post.excerpt}
                   </p>
                   <div className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary-600 transition-transform group-hover:translate-x-1">
