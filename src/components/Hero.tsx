@@ -242,7 +242,7 @@ export default function Hero({
           the drag layer; the copy block opts back in. On phones the copy starts
           under the banner instead of being centred in the screen. */}
       <div className="container-page pointer-events-none relative z-20 pt-10 md:pt-0">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-[640px] text-center">
           {/* Copy: rendered one panel at a time so there is always exactly one
               h1; every line rises in from below, one after the other, so the
               panel reads as a wave rather than a single block. One centred

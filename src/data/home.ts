@@ -29,8 +29,8 @@ import { images } from "./images";
  *     process section only; hero description and final CTA stay promise-style
  *   - customers and exports (5,000+ / 40+) → hero badge only
  *   - MOQ and price → definition terms line and FAQ, never in CTA buttons
- *   - shelf load (20–55 kg) → the spec strip, the acrylic rows and the FAQ;
- *     `[VERIFY] HP-16`, never in JSON-LD until the QC load test is signed
+ *   - shelf load (20–55 kg) → the acrylic rows and the FAQ; `[VERIFY] HP-16`,
+ *     never in JSON-LD until the QC load test is signed
  *
  * The FAQ strings are also the source of the FAQPage structured data rendered
  * by `src/pages/index.astro`, so they must stay identical to what is shown.
@@ -91,22 +91,15 @@ export const homeBrandFootprint = {
 };
 
 /**
- * Procurement spec strip directly under the hero: the six parameters a buyer
+ * Procurement spec strip directly under the hero: the four parameters a buyer
  * screens a factory on, answered before the first section. Reuses `SpecItem`
  * from `../types`; no new component.
- *
- * The load figure is the only line here that is not on the company fact sheet
- * — it is a competitor comparison and owns `[VERIFY] HP-16`. Keep it out of
- * the JSON-LD until QC has run the load test.
  */
 export const homeSpecStrip: SpecItem[] = [
   { label: "Dimensions", value: "100% custom, ±1 mm" },
-  { label: "Materials", value: "Cast acrylic · PVC foam" },
-  // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-  { label: "Load per shelf", value: "20–55 kg / 44–121 lb" },
+  { label: "MOQ", value: "100 sets per design" },
   { label: "Sample build", value: "2 days · photo + video approval" },
   { label: "Bulk lead time", value: "12–15 days" },
-  { label: "MOQ", value: "100 sets per design" },
 ];
 
 /**
@@ -422,11 +415,9 @@ export interface HomeDefinition {
 
 export const homeDefinition: HomeDefinition = {
   title: "Factory-Direct **Acrylic Display Manufacturer** for Bulk B2B Orders",
-  // [VERIFY] HP-02 / HP-01 5,000+ brands and 40+ countries — sales-ledger figures
   paragraph:
-    "One Plus Display manufactures custom acrylic and PVC foam board display stands for brands, wholesalers, distributors and retail chains. 23,000 m² of our own plant, 150+ staff, 350,000+ units a month — design, cutting, bending, printing, assembly and inspection on one floor. MOQ 100 sets. Free 3D render in 24 hours. Bulk runs in 12–15 days.",
-  terms:
-    "100 sets per design · 20–55 kg per shelf · ±1 mm cut and drill · 90%+ container load · US$100 sample fee, refunded at 100 sets · FOB, CIF or DDP",
+    "We manufacture custom acrylic and PVC foam board display stands for brands, wholesalers and retail chains. One factory handles design, sampling and volume production, then ships FOB, CIF or DDP.",
+  terms: "100 sets per design · ±1 mm cut and drill · FOB, CIF or DDP",
   links: [
     { label: "About our factory", href: "/about-us/" },
     { label: "See the order process", href: "/order-process/" },

@@ -74,26 +74,16 @@ export const site = {
    * split the enquiry.
    */
   hero: {
-    ctaNote:
-      "Free 3D & graphic design · Sample in 2 days · MOQ 100 sets · Factory-direct bulk production",
+    ctaNote: "Sample in 2 days · Bulk in 12–15 days · 100 sets minimum",
     slides: [
       {
-        badge: "Custom display stand manufacturer for wholesalers, distributors & retail chains since 2013",
+        badge: "Custom display stand manufacturer since 2013",
         titleLine1: "Custom Acrylic Display Stands",
-        titleLine2: "Factory-Direct Wholesale. MOQ 100 Sets.",
-        qualifiers: [
-          "MOQ 100 sets",
-          "Bulk B2B only",
-          "12–15 day bulk production",
-        ],
-        // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs QC load test
-        highlights: [
-          "20–55 kg per shelf",
-          "±1 mm cut and drill",
-          "Sample fee refunded at 100 sets",
-        ],
+        titleLine2: "Factory-Direct. MOQ 100 Sets.",
+        qualifiers: [],
+        highlights: [],
         description:
-          "Floor-standing, countertop and pegboard displays, LED, lockable and rotating display cases in acrylic or PVC foam board. Free 3D and graphic design, sample in 2 days, bulk runs in 12–15 days from our own 23,000 m² factory.",
+          "Designed, sampled and mass-produced in our own factory. Free 3D and graphic design.",
         primaryCta: {
           label: "Get a Free 3D Design & Quote",
           href: "/contact/",
@@ -104,16 +94,10 @@ export const site = {
         badge: "Cast acrylic, cut, bent and polished in-house",
         titleLine1: "Custom Acrylic",
         titleLine2: "Display Stands",
-        qualifiers: ["MOQ 100 sets", "±1 mm tolerance", "Sample built in 2 days"],
-        // [VERIFY] HP-03 8–15 mm — confirm the cast-acrylic thicknesses the line runs
-        // [VERIFY] HP-16 20–55 kg per shelf — needs the QC load test
-        highlights: [
-          "8–15 mm cast acrylic",
-          "Diamond-polished edges",
-          "20–55 kg per shelf",
-        ],
+        qualifiers: [],
+        highlights: [],
         description:
-          "Clear, frosted, black or Pantone-matched. Cut, heat-bent and diamond-polished on our own line, so the edge in your hand matches the render.",
+          "Clear, frosted, black or Pantone-matched — cut, heat-bent and diamond-polished on our own line.",
         primaryCta: {
           label: "Request a Quote",
           href: "/contact/",
@@ -124,15 +108,10 @@ export const site = {
         badge: "PVC foam board, printed full color",
         titleLine1: "PVC Foam Board",
         titleLine2: "Display Stands",
-        qualifiers: ["MOQ 100 sets", "12–15 days bulk", "90%+ container load"],
-        highlights: [
-          "UV flatbed print",
-          "Cut to any silhouette",
-          "Under 3 minutes, no tools",
-        ],
-        // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
+        qualifiers: [],
+        highlights: [],
         description:
-          "Full-color UV print on rigid foam board. Ships flat to cut freight, holds 20–55 kg per shelf, and one person builds it in the aisle in under three minutes.",
+          "Full-color UV print on rigid foam board, shipped flat to cut freight.",
         primaryCta: {
           label: "Request a Quote",
           href: "/contact/",
