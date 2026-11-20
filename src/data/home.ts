@@ -110,7 +110,7 @@ export const homeSections = {
   customization: {
     title: "**Every Dimension, Material and Print** Built Around Your Product",
     subtitle:
-      "Size, material, print and packing are specified against your product and quoted factory-direct. Free 3D and graphic design in 24 hours; sample in 2 days.",
+      "Size, material, print and packing are specified against your product and quoted factory-direct. Free 3D and graphic design in 24 hours; sample in 2 days, approved by photo and assembly video.",
     cta: {
       label: "Start Your Custom Display",
       href: "/contact/",
@@ -157,7 +157,7 @@ export const homeSections = {
   },
   /** 07 — customer programmes */
   cases: {
-    title: "**Acrylic Display Case Studies** & Client Success Stories",
+    title: "**Displays Built to Sell Your Product**: Custom Display Case Studies",
     subtitle:
       "1,200 floor stands for a US electronics brand, 3,500 shelf units for a German drugstore chain, 800 lockable cases for an Australian liquor group. Outcome percentages come from the client, not an independent audit.",
     cta: { label: "Read all case studies", href: "/case-studies/" },
@@ -188,7 +188,7 @@ export const homeWhy = {
   title:
     "**One Plus Display**: 13 Years Making Custom Acrylic and PVC Display Stands Direct",
   intro:
-    "23,000 m², 150+ staff, 350,000+ units a month. Drawing, sampling, printing, assembly and inspection run on one floor — the team that quotes your project is the team that builds it.",
+    "23,000 m², 150+ staff, 350,000+ units a month. No trading company in between: drawing, sampling, printing, assembly and inspection run on one floor, and the team that quotes your project is the team that builds it.",
   pillars: {
     manufacturing: {
       label: "Factory-Direct Manufacturing: 23,000 m², 150+ Staff, 350,000+ a Month",
@@ -197,7 +197,7 @@ export const homeWhy = {
     quality: {
       // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
       // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      label: "Quality You Can Measure: Rated Load, Six Tests, One Report per Batch",
+      label: "Every Batch Tested: Load, Drop and Packing — the Report Ships With the Goods",
       body: "Three gates — the sheet on arrival, the unit in line, the batch before it ships — then six tests on the packed unit, sampled to ISO 2859-1. Dimensions hold to ±1 mm, shelf load is rated at 20–55 kg, and every result is filed under the batch number.",
     },
   },
@@ -470,7 +470,7 @@ export const homeDefinition: HomeDefinition = {
    -------------------------------------------------------------------------- */
 
 export const homeOffer = {
-  eyebrow: "Since 2013 · One Plus Display",
+  eyebrow: "Since 2013",
   title: "**One-Stop Custom Display Stands**: Design, Sample, Production and Shipping",
   items: [
     "Free 3D render in 24 hours — your dimensions, your artwork",
@@ -487,7 +487,7 @@ export const homeOffer = {
     { label: "10,000+ sets", value: "Lowest unit price" },
   ] satisfies SpecItem[],
   note:
-    "Send size, weight and quantity for a line-item quote — the load test sheet comes with it.",
+    "Send size, weight and quantity for a line-item quote — the load test sheet comes with it. One contact, one factory, one shipping schedule.",
   cta: { label: "Request a Quote", href: "/contact/" },
 };
 
@@ -499,7 +499,7 @@ export const homeOffer = {
 export const homeCta = {
   title: "Send a Product Photo. **Get a Free 3D Design and Factory Price in 24 Hours.**",
   description:
-    "One photo, a size and a quantity is enough. The 3D render comes back in 24 hours, the sample is built in 2 days, and the price is itemised against your specification.",
+    "One photo, a size and a quantity is enough. The 3D render comes back in 24 hours, the sample is built in 2 days, and the price is itemised against your specification. Displays built to sell your product, not just to hold it.",
   bullets: [
     "Free 3D render in 24 hours",
     "Revisions until you sign the drawing",
