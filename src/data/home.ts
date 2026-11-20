@@ -152,9 +152,9 @@ export const homeSections = {
   },
   /** 06 — the six steps from enquiry to delivery, plus the factory tour */
   process: {
-    title: "**Free 3D and Graphic Design** in 24 Hours, Sample in 2 Days, Bulk in 12–15 Days",
+    title: "**Six Steps from Enquiry to Delivery**",
     subtitle:
-      "Send a product photo and quantity: free 3D and graphic design within 24 hours; a sample in 2 days, confirmed by photos and an assembly video before we ship it (a mailed sample is also possible but takes longer); then bulk production in 12–15 days. MOQ 100 sets.",
+      "Every milestone has a clear deliverable, so you can follow the project from start to finish.",
     cta: { label: "See the Full Order Process", href: "/order-process/" },
   },
   /** 06b — the real factory tour, embedded from YouTube */
@@ -173,9 +173,9 @@ export const homeSections = {
   },
   /** 08 — customer feedback */
   testimonials: {
-    title: "**What Wholesale Buyers Say** After Their First Batch",
+    title: "**What Our Clients Say**",
     subtitle:
-      "Six buyers on sampling rounds, batch consistency, export packing and on-time delivery. Quotes are anonymised at the customer's request and lightly edited for length.",
+      "Feedback from buyers who placed a first order and came back for the next one.",
   },
   /** 09 — industry insights */
   insights: {
@@ -470,9 +470,9 @@ export const homeOffer = {
 
 // [VERIFY] HP-02 5,000+ brands served — replace with the customer count on file
 export const homeCta = {
-  title: "Send a Product Photo. **Get a Free 3D Design and Factory Price in 24 Hours.**",
+  title: "Get Your Custom Display Stand Proposal",
   description:
-    "One photo, a size and a quantity is enough. The 3D render comes back in 24 hours, the sample is built in 2 days, and the price is itemised against your specification. Displays built to sell your product, not just to hold it.",
+    "Send your requirements, drawings or reference images. Our engineering team reviews feasibility and replies within one working day.",
   bullets: [
     "Free 3D render in 24 hours",
     "Revisions until you sign the drawing",
