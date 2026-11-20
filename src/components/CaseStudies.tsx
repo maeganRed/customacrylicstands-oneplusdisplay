@@ -19,8 +19,11 @@ interface CaseStudiesProps {
   showHeader?: boolean;
   /** Render the headline result metrics on each card (home page) */
   showResults?: boolean;
-  /** Optional link beside the section heading */
-  action?: { label: string; href: string };
+  /**
+   * Optional link beside the section heading. `dialog: true` opens the
+   * site-wide quote dialog instead of navigating.
+   */
+  action?: { label: string; href: string; dialog?: boolean };
   currentPage?: number;
   totalPages?: number;
   /** Page 1 at /case-studies/, page 2+ at /case-studies/page/2/ */

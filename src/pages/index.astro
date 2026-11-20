@@ -289,7 +289,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
             </p>
 
             <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={homeDefinition.cta.href} class="btn-primary">
+              <a href={homeDefinition.cta.href} class="btn-primary" data-inquiry-open>
                 {homeDefinition.cta.label}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </a>
@@ -406,7 +406,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
               ))
             }
           </dl>
-          <a href={homeOffer.cta.href} class="btn-light mt-6 w-full">
+          <a href={homeOffer.cta.href} class="btn-light mt-6 w-full" data-inquiry-open>
             {homeOffer.cta.label}
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </a>
@@ -692,7 +692,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       title={homeSections.cases.title}
       subtitle={homeSections.cases.subtitle}
       showResults
-      action={homeSections.cases.cta}
+      action={{ ...homeSections.cases.cta, dialog: true }}
     />
 
     <!-- 10 — Buyer feedback -->

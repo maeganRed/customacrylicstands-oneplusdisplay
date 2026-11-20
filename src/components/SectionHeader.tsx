@@ -7,7 +7,8 @@ interface SectionHeaderProps {
   eyebrow?: string;
   /** "center" for full-width sections, "left" when a "view all" link sits on the right */
   align?: "center" | "left";
-  action?: { label: string; href: string };
+  /** `dialog: true` opens the site-wide quote dialog (InquiryDialog) on click */
+  action?: { label: string; href: string; dialog?: boolean };
   /**
    * `h2` for a page section (default). `h3` for a pillar inside a section that
    * already carries an h2 — the home page "Why One Plus Display" block.
@@ -52,11 +53,14 @@ const accentBar = (align: "center" | "left") => (
   />
 );
 
-/** "View all →" link: sliding underline on the label, arrow nudges right */
-function actionLink(action: { label: string; href: string }) {
+/** "View all →" link: sliding underline on the label, arrow nudges right.
+ *  `dialog: true` hands the click to the global quote dialog instead of
+ *  navigating; the href stays for crawlers and no-JS visitors. */
+function actionLink(action: { label: string; href: string; dialog?: boolean }) {
   return (
     <a
       href={action.href}
+      data-inquiry-open={action.dialog ? "" : undefined}
       className="group/action inline-flex items-center gap-1 font-medium text-primary-600"
     >
       <span className="nav-link">{action.label}</span>

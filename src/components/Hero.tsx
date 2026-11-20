@@ -307,6 +307,7 @@ export default function Hero({
             <div className="mt-6 flex flex-col items-center gap-3 sm:mt-8">
               <a
                 href={slide.primaryCta.href}
+                data-inquiry-open
                 className="btn-cta group w-full sm:w-auto"
               >
                 {slide.primaryCta.label}
