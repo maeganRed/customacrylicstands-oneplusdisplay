@@ -91,7 +91,7 @@ export const homeSpecStrip: SpecItem[] = [
   { label: "Materials", value: "Cast acrylic · PVC foam" },
   // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
   { label: "Load per shelf", value: "20–55 kg / 44–121 lb" },
-  { label: "Sample build", value: "48 hours · US$100 back" },
+  { label: "Sample build", value: "2 days · photo + video approval" },
   { label: "Bulk lead time", value: "12–15 days" },
   { label: "MOQ", value: "100 sets per design" },
 ];
@@ -111,7 +111,7 @@ export const homeSections = {
     title:
       "**Custom-Made, Line by Line**: Size, Material, Print and Packing",
     subtitle:
-      "Each stand is specified against your product, your shelf and your quantity, then quoted factory-direct. The 3D render comes back in 24 hours; the sample is built in 48.",
+      "Size, material, print and packing are specified against your product and quoted factory-direct. Free 3D and graphic design in 24 hours; sample in 2 days.",
     cta: {
       label: "Start Your Custom Display",
       href: "/contact/",
@@ -121,7 +121,7 @@ export const homeSections = {
   categories: {
     title: "**Custom Display Stand Categories** We Manufacture",
     subtitle:
-      "Floor, counter, pegboard, lockable, LED, foam board. Pick a type and the drawing is redrawn around your product, your shelf and your brand.",
+      "Acrylic display stands we manufacture at MOQ 100 sets: floor-standing displays, countertop displays, pegboard and hook displays, collectible and toy display cases, LED and lighted displays, spinners and rotating displays, custom acrylic displays, and PVC foam board displays.",
     cta: {
       label: "Browse all display stand types",
       href: "/pop-retail-displays/",
@@ -146,7 +146,7 @@ export const homeSections = {
   process: {
     title: "**Free 3D Design**, Fast Prototyping, Volume Production",
     subtitle:
-      "Send a photo and a quantity: the quote comes back in 24 hours, the sample is built in 48 hours, bulk runs 12–15 days from approved artwork and deposit. MOQ 100 sets.",
+      "Send a product photo and quantity: free 3D and graphic design within 24 hours; a sample in 2 days, confirmed by photos and an assembly video before we ship it (a mailed sample is also possible but takes longer); then bulk production in 12–15 days. MOQ 100 sets.",
     cta: { label: "See the Full Order Process", href: "/order-process/" },
   },
   /** 06b — the real factory tour, embedded from YouTube */
@@ -203,82 +203,6 @@ export const homeWhy = {
       body: "Three gates — the sheet on arrival, the unit in line, the batch before it ships — then six tests on the packed unit, sampled to ISO 2859-1. Dimensions hold to ±1 mm, shelf load is rated at 20–55 kg, and every result is filed under the batch number.",
     },
   },
-};
-
-/* --------------------------------------------------------------------------
-   05b — Batch quality record: three gates, six tests, the report and the test
-   footage. Rendered inside the Why section, under the quality row, so the
-   quality claims above are backed by a verifiable protocol.
-   No pass/fail figures (rated load, drop height, ΔE threshold, AQL level) are
-   published until the QC team confirms them — see `docs/copy-claims-review.md`
-   HP-15. Test videos ship as placeholder tiles until the YouTube IDs arrive.
-   -------------------------------------------------------------------------- */
-
-export interface QualityGate {
-  /** Stage marker above the title, e.g. "Gate 1" */
-  stage: string;
-  title: string;
-  body: string;
-}
-
-export interface QualityTest {
-  name: string;
-  /** One line on how the test is run; no pass/fail figures until confirmed */
-  method: string;
-}
-
-export interface HomeQuality {
-  eyebrow: string;
-  intro: string;
-  gates: QualityGate[];
-  tests: QualityTest[];
-  compliance: string;
-  reportNote: string;
-  /** Placeholder tiles until the YouTube IDs for the test videos are supplied */
-  videos: { label: string }[];
-}
-
-export const homeQuality: HomeQuality = {
-  eyebrow: "Batch quality record",
-  intro:
-    "Three gates, six tests, one report per batch. Results are photographed or filmed, filed under the batch number and sent with the shipping documents.",
-  gates: [
-    {
-      stage: "Gate 1",
-      title: "Incoming material",
-      body: "Sheet thickness gauged on arrival; supplier batch and RoHS/REACH declarations filed against the order before cutting starts.",
-    },
-    {
-      stage: "Gate 2",
-      title: "In-line build",
-      body: "Cut and drilled dimensions held to ±1 mm, color checked against the approved proof, edges polished and joints load-checked at assembly.",
-    },
-    {
-      stage: "Gate 3",
-      title: "Pre-shipment",
-      body: "Load, drop and packing tests run on the packed unit, sampled to ISO 2859-1. The last carton is checked the same way as the first.",
-    },
-  ],
-  tests: [
-    // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-    { name: "Load bearing", method: "Rated 20–55 kg per shelf, held on every shelf" },
-    { name: "Color match", method: "Measured against the approved proof" },
-    { name: "Drop test", method: "Packed unit dropped from carrying height" },
-    {
-      name: "Environmental",
-      method: "Temperature and humidity cycling for sea freight",
-    },
-    { name: "Packaging durability", method: "Carton compression and handling" },
-    { name: "Material compliance", method: "RoHS and REACH declarations per batch" },
-  ],
-  compliance: "RoHS · REACH · FSC chain of custody",
-  reportNote:
-    "The inspection sheet and the test footage travel with the shipping documents. Ask for a sample report with your quote.",
-  videos: [
-    { label: "Load test — acrylic" },
-    { label: "Load test — PVC foam board" },
-    { label: "Store assembly" },
-  ],
 };
 
 /* --------------------------------------------------------------------------

@@ -75,16 +75,16 @@ export const site = {
    */
   hero: {
     ctaNote:
-      "Free 3D render in 24 hours · Sample built in 48 hours · MOQ 100 sets",
+      "Free 3D & graphic design · Sample in 2 days · MOQ 100 sets · Factory-direct bulk production",
     slides: [
       {
-        badge: "Trusted by 5,000+ brands, wholesale buyers & retail chains since 2013",
+        badge: "Custom display stand manufacturer for wholesalers, distributors & retail chains since 2013",
         titleLine1: "Custom Acrylic Display Stands",
-        titleLine2: "Built for Bulk. Priced by the Factory.",
+        titleLine2: "Factory-Direct Wholesale. MOQ 100 Sets.",
         qualifiers: [
-          "Bulk B2B only",
           "MOQ 100 sets",
-          "12–15 day bulk runs",
+          "Bulk B2B only",
+          "12–15 day bulk production",
         ],
         // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs QC load test
         highlights: [
@@ -93,9 +93,9 @@ export const site = {
           "Sample fee refunded at 100 sets",
         ],
         description:
-          "Send a photo, a size and a quantity. The 3D render and the factory price come back in 24 hours; the sample is built in 48 hours.",
+          "Floor-standing, countertop and pegboard displays, LED, lockable and rotating display cases in acrylic or PVC foam board. Free 3D and graphic design, sample in 2 days, bulk runs in 12–15 days from our own 23,000 m² factory.",
         primaryCta: {
-          label: "Request a Quote",
+          label: "Get a Free 3D Design & Quote",
           href: "/contact/",
         },
         image: images.heroBg01,
