@@ -244,19 +244,11 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <section
       class="relative isolate overflow-hidden bg-gray-950"
       aria-labelledby="order-terms"
-      data-parallax
     >
-      <div class="parallax-media absolute inset-0 -z-10">
-        <img
-          src={homeFacts.image}
-          alt={homeFacts.alt}
-          width="1920"
-          height="1200"
-          loading="lazy"
-          decoding="async"
-          class="h-[124%] w-full -translate-y-[12%] object-cover"
-        />
-      </div>
+      <div
+        class="absolute inset-0 -z-10 bg-cover bg-center bg-scroll md:bg-fixed md:motion-reduce:bg-scroll"
+        style={`background-image:url('${homeFacts.image}')`}
+      ></div>
       <div
         class="absolute inset-0 -z-10"
         style="background: radial-gradient(ellipse at center, rgba(14,12,10,0.86) 0%, rgba(14,12,10,0.7) 55%, rgba(14,12,10,0.34) 100%)"
@@ -428,7 +420,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
           height="1080"
           loading="lazy"
           decoding="async"
-          class="h-[124%] w-full -translate-y-[12%] object-cover"
+          class="h-[150%] w-full -translate-y-[25%] object-cover"
         />
       </div>
       <div
@@ -750,8 +742,8 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 <script type="module" is:inline>
   (() => {
     /* Both full-bleed bands share one tiny controller. The image keeps its
-       CSS baseline offset (-12% of its own 124% height) at all times; JS only
-       adds a small transform on top, so no-JS / reduced-motion still cover. */
+       CSS baseline offset (-25% of its own 150% height) at all times; JS only
+       adds a transform on top, so no-JS / reduced-motion still cover. */
     const layers = Array.from(document.querySelectorAll("[data-parallax]"))
       .map((band) => ({ band, img: band.querySelector(".parallax-media img") }))
       .filter((layer) => layer.img);
@@ -771,7 +763,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
         /* +1 when the band sits below the fold, -1 once it has passed above. */
         const progress =
           (rect.top + rect.height / 2 - mid) / (mid + rect.height / 2);
-        const shift = Math.max(-1, Math.min(1, progress)) * 6;
+        const shift = Math.max(-1, Math.min(1, progress)) * 10;
         img.style.transform = `translate3d(0, ${shift}%, 0)`;
       });
     };
