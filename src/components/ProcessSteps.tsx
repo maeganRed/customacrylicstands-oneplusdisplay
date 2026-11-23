@@ -26,6 +26,8 @@ interface ProcessStepsProps {
   title?: string;
   subtitle?: string;
   action?: { label: string; href: string };
+  /** `dark` for a dark section ground (the home band). Defaults to `light`. */
+  tone?: "light" | "dark";
 }
 
 /**
@@ -40,7 +42,9 @@ export default function ProcessSteps({
   title,
   subtitle,
   action,
+  tone = "light",
 }: ProcessStepsProps) {
+  const dark = tone === "dark";
   /* With a section heading above, the step titles step down to h3 */
   const StepTitle = title ? "h3" : "h2";
 
@@ -54,6 +58,7 @@ export default function ProcessSteps({
             eyebrow={eyebrow}
             align="left"
             action={action}
+            tone={tone}
           />
         )}
 
@@ -99,15 +104,27 @@ export default function ProcessSteps({
             eyebrow={eyebrow}
             align="center"
             action={action}
+            tone={tone}
           />
         </div>
       )}
 
       <ScrollRail as="ol" label="Production process steps">
         {steps.map((step) => (
-          <li key={step.step} className={`card flex flex-col ${CARD_WIDTH}`}>
+          <li
+            key={step.step}
+            className={
+              dark
+                ? `flex flex-col overflow-hidden rounded-xs border border-white/10 bg-white/[0.05] transition-colors hover:border-gold-300/40 ${CARD_WIDTH}`
+                : `card flex flex-col ${CARD_WIDTH}`
+            }
+          >
             {step.image && (
-              <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+              <div
+                className={`aspect-[4/3] overflow-hidden ${
+                  dark ? "bg-white/5" : "bg-gray-100"
+                }`}
+              >
                 <img
                   src={step.image}
                   alt={step.alt ?? step.title}
@@ -117,13 +134,27 @@ export default function ProcessSteps({
               </div>
             )}
             <div className="flex flex-1 flex-col p-6">
-              <span className="text-sm font-bold tracking-widest text-primary-600">
+              <span
+                className={`text-sm font-bold tracking-widest ${
+                  dark ? "text-gold-300" : "text-primary-600"
+                }`}
+              >
                 Step {step.step}
               </span>
-              <StepTitle className="mt-2 text-lg font-semibold text-gray-900">
+              <StepTitle
+                className={`mt-2 text-lg font-semibold ${
+                  dark ? "text-white" : "text-gray-900"
+                }`}
+              >
                 {step.title}
               </StepTitle>
-              <p className="mt-2 text-gray-600 leading-[1.7]">{step.text}</p>
+              <p
+                className={`mt-2 leading-[1.7] ${
+                  dark ? "text-white/70" : "text-gray-600"
+                }`}
+              >
+                {step.text}
+              </p>
             </div>
           </li>
         ))}

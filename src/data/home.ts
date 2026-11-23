@@ -135,11 +135,11 @@ export const homeSections = {
   certifications: {
     cta: { label: "Request Certificate Copies", href: "/contact/" },
   },
-  /** 06 — the six steps from enquiry to delivery, plus the factory tour */
+  /** 05 — the process from idea to shelf, plus the factory tour */
   process: {
-    title: "**Six Steps from Enquiry to Delivery**",
+    title: "From Your Idea to **Their Store Shelf**",
     subtitle:
-      "Every milestone has a clear deliverable, so you can follow the project from start to finish.",
+      "One team handles design, sampling, production and freight — no handoffs between suppliers.",
     cta: { label: "See the Full Order Process", href: "/order-process/" },
   },
   /** 06b — the real factory tour, embedded from YouTube */

@@ -14,6 +14,8 @@ interface SectionHeaderProps {
    * already carries an h2 — the home page "Why One Plus Display" block.
    */
   headingLevel?: "h2" | "h3";
+  /** `dark` for dark section grounds: white title, gold highlight, light subtitle/link. Defaults to `light`. */
+  tone?: "light" | "dark";
 }
 
 /**
@@ -28,12 +30,15 @@ interface SectionHeaderProps {
  * markers in body copy, alt text or FAQ strings, where they would show
  * literally.
  */
-function renderTitle(title: string): ReactNode {
+function renderTitle(title: string, tone: "light" | "dark"): ReactNode {
   const parts = title.split(/\*\*(.+?)\*\*/g);
   if (parts.length === 1) return title;
   return parts.map((part, index) =>
     index % 2 === 1 ? (
-      <span key={`highlight-${index}`} className="text-primary-600">
+      <span
+        key={`highlight-${index}`}
+        className={tone === "dark" ? "text-gold-300" : "text-primary-600"}
+      >
         {part}
       </span>
     ) : (
@@ -56,14 +61,26 @@ const accentBar = (align: "center" | "left") => (
 /** "View all →" link: sliding underline on the label, arrow nudges right.
  *  `dialog: true` hands the click to the global quote dialog instead of
  *  navigating; the href stays for crawlers and no-JS visitors. */
-function actionLink(action: { label: string; href: string; dialog?: boolean }) {
+function actionLink(
+  action: { label: string; href: string; dialog?: boolean },
+  tone: "light" | "dark"
+) {
+  const dark = tone === "dark";
   return (
     <a
       href={action.href}
       data-inquiry-open={action.dialog ? "" : undefined}
-      className="group/action inline-flex items-center gap-1 font-medium text-primary-600"
+      className={`group/action inline-flex items-center gap-1 font-medium ${
+        dark ? "text-white hover:text-gold-300" : "text-primary-600"
+      }`}
     >
-      <span className="nav-link">{action.label}</span>
+      <span
+        className={`nav-link${
+          dark ? " text-white group-hover/action:text-gold-300" : ""
+        }`}
+      >
+        {action.label}
+      </span>
       <ArrowRight
         className="h-4 w-4 transition-transform duration-200 group-hover/action:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
         aria-hidden="true"
@@ -79,24 +96,28 @@ export default function SectionHeader({
   align = "center",
   action,
   headingLevel = "h2",
+  tone = "light",
 }: SectionHeaderProps) {
   const Heading = headingLevel;
+  const dark = tone === "dark";
   /** Pillar headings step down a size, so three h3s do not shout like h2s */
   const titleClass =
     headingLevel === "h3"
-      ? "mb-4 text-2xl font-bold text-gray-900"
-      : "section-title mb-4";
+      ? `mb-4 text-2xl font-bold ${dark ? "text-white" : "text-gray-900"}`
+      : `section-title mb-4${dark ? " text-white" : ""}`;
+  /** Utilities win over the component-layer .section-subtitle text colour */
+  const subtitleClass = `section-subtitle${dark ? " text-white/70" : ""}`;
 
   if (align === "center") {
     return (
       <div className="mb-12 text-center">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-        <Heading className={titleClass}>{renderTitle(title)}</Heading>
+        <Heading className={titleClass}>{renderTitle(title, tone)}</Heading>
         {accentBar("center")}
         {subtitle && (
-          <p className="section-subtitle mx-auto mt-4 max-w-2xl">{subtitle}</p>
+          <p className={`${subtitleClass} mx-auto mt-4 max-w-2xl`}>{subtitle}</p>
         )}
-        {action && <div className="mt-6">{actionLink(action)}</div>}
+        {action && <div className="mt-6">{actionLink(action, tone)}</div>}
       </div>
     );
   }
@@ -105,11 +126,11 @@ export default function SectionHeader({
     <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
       <div>
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-        <Heading className={titleClass}>{renderTitle(title)}</Heading>
+        <Heading className={titleClass}>{renderTitle(title, tone)}</Heading>
         {accentBar("left")}
-        {subtitle && <p className="section-subtitle mt-4">{subtitle}</p>}
+        {subtitle && <p className={`${subtitleClass} mt-4`}>{subtitle}</p>}
       </div>
-      {action && actionLink(action)}
+      {action && actionLink(action, tone)}
     </div>
   );
 }
