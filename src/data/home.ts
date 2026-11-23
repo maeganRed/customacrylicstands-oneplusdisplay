@@ -71,9 +71,9 @@ export const homeFacts = {
  */
 export const homeCertifications = {
   eyebrow: "Certifications and compliance",
-  title: "Six Certifications Held, Copies Sent With the Quote",
+  title: "**Pass Customs. Pass the Retail Audit.**",
   subtitle:
-    "amfori BSCI, CE, FSC, RoHS, Sedex and UL. Copies go out with every quote — and if your program needs a document we don't hold, we say so before you order.",
+    "The documents your customs broker, buying team and store audit ask for — current copies go out with every quote, and we tell you upfront if your program needs a standard we don't hold.",
 };
 
 /**

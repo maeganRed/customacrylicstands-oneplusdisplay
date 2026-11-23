@@ -30,7 +30,7 @@ interface SectionHeaderProps {
  * markers in body copy, alt text or FAQ strings, where they would show
  * literally.
  */
-function renderTitle(title: string, tone: "light" | "dark"): ReactNode {
+export function renderTitle(title: string, tone: "light" | "dark"): ReactNode {
   const parts = title.split(/\*\*(.+?)\*\*/g);
   if (parts.length === 1) return title;
   return parts.map((part, index) =>

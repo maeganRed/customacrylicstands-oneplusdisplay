@@ -1,6 +1,6 @@
 import type { Certification } from "../types";
 import { certifications } from "../data/certifications";
-import SectionHeader from "./SectionHeader";
+import SectionHeader, { renderTitle } from "./SectionHeader";
 
 interface CertificationsProps {
   items?: Certification[];
@@ -71,7 +71,7 @@ export default function Certifications({
                     : "text-lg font-semibold text-gray-900"
                 }
               >
-                {title}
+                {renderTitle(title, "light")}
               </h3>
               {subtitle && (
                 <p
