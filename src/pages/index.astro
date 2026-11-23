@@ -36,7 +36,6 @@ import {
   homeSections,
   homeStatement,
   homeTierThumbnails,
-  homeTrustBar,
   homeVideo,
   homeWhy,
   homeWhyStats,
@@ -267,8 +266,8 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       </div>
     </section>
 
-    <!-- 02 — Factory introduction: the direct answer, the image and the six
-         numbers, in one block. No separate trust band or spec band. -->
+    <!-- 02 — Factory introduction: the direct answer and the factory image,
+         in one block. The certificate band follows below. -->
     <section class="section" aria-labelledby="manufacturer-definition">
       <div class="container-page">
         <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -322,40 +321,20 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
             />
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Trust band as cards: one number per card, centred, so the seven
-             figures read as a scan rather than a paragraph of stats -->
-        <dl class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-          {
-            homeTrustBar.map((item, index) => (
-              <div
-                class="flex flex-col-reverse items-center justify-center gap-1 rounded-xs border border-gray-200 bg-white px-3 py-5 text-center"
-                data-animate
-                data-delay={index * 40}
-              >
-                <dt class="text-xs leading-snug font-medium text-gray-500">
-                  {item.label}
-                </dt>
-                <dd class="font-display text-xl font-bold text-primary-600 md:text-2xl">
-                  {item.value}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-
-        <!-- Certificate block: the six marks with their one-line meaning and
-             the link for copies, replacing the former one-line text row -->
-        <div class="mt-10">
-          <Certifications
-            variant="strip"
-            size="lg"
-            eyebrow={homeCertifications.eyebrow}
-            title={homeCertifications.title}
-            subtitle={homeCertifications.subtitle}
-            action={homeSections.certifications.cta}
-          />
-        </div>
+    <!-- 02b — Certifications: the six marks as a quiet hairline row -->
+    <section class="pb-16 md:pb-20">
+      <div class="container-page">
+        <Certifications
+          variant="strip"
+          size="md"
+          eyebrow={homeCertifications.eyebrow}
+          title={homeCertifications.title}
+          subtitle={homeCertifications.subtitle}
+          action={homeSections.certifications.cta}
+        />
       </div>
     </section>
 
@@ -605,20 +584,20 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
         </div>
 
         <dl
-          class="mt-14 grid grid-cols-2 gap-3 border-t border-gray-200 pt-10 sm:grid-cols-4"
+          class="mt-16 grid grid-cols-2 gap-y-10 border-t border-gray-200 pt-12 sm:grid-cols-4"
           data-animate
         >
           {
             homeWhyStats.map((stat, index) => (
               <div
-                class="flex flex-col-reverse items-center justify-center gap-1 rounded-xs border border-gray-200 bg-white px-3 py-5 text-center"
+                class="flex flex-col-reverse items-center gap-1 text-center"
                 data-animate
                 data-delay={index * 40}
               >
-                <dt class="text-xs leading-snug font-medium text-gray-500">
+                <dt class="text-xs font-medium uppercase tracking-wider text-gray-500">
                   {stat.label}
                 </dt>
-                <dd class="font-display text-xl font-bold text-primary-600 md:text-2xl">
+                <dd class="font-display text-4xl font-bold text-primary-600 md:text-5xl">
                   {stat.value}
                 </dd>
               </div>

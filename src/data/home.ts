@@ -23,8 +23,8 @@ import { images } from "./images";
  *
  * Each number owns exactly one home, so the page does not chant the same
  * figures in every section:
- *   - factory scale (23,000 m² / 150+ / 350,000+) → definition trust band and
- *     Why pillar 1, nowhere else on the page
+ *   - factory scale (13+ / 23,000 m² / 350,000+) → the four large figures in
+ *     the Why block, nowhere else on the page
  *   - fulfilment times (24 h quote / 3-day sample / 12–15-day bulk) → the
  *     process section only; hero description and final CTA stay promise-style
  *   - customers and exports (5,000+ / 40+) → hero badge only
@@ -46,35 +46,14 @@ export const homeFactoryImage: GalleryImage = {
 };
 
 /**
- * Trust band directly under the hero: the numbers a buyer screens a factory
- * on. The entries marked `[VERIFY]` are marketing estimates awaiting a real
- * figure — search for `[VERIFY]` before publishing.
- */
-export const homeTrustBar: Stat[] = [
-  { value: "13+", label: "Years manufacturing" },
-  { value: "23,000 m²", label: "Own factory" },
-  { value: "350,000+", label: "Display stands a month" },
-  // [VERIFY] HP-02 5,000+ brands and retail chains — replace with the customer count on file
-  { value: "5,000+", label: "Brands and retail chains" },
-  // [VERIFY] HP-01 40+ export countries — replace with the count from the sales ledger
-  { value: "40+", label: "Export countries" },
-  // [VERIFY] HP-06 98.6% on-time delivery — replace with the rate from the shipping ledger
-  { value: "98.6%", label: "On-time delivery" },
-  // [VERIFY] HP-14 US$9M+ annual sales — replace with the figure on the finance ledger
-  { value: "US$9M+", label: "Annual sales" },
-];
-
-/**
- * Certification block under the trust band: the six marks as icons, each with
- * the one line that says what it covers, plus the link that asks for copies.
- * Placed here rather than inside the Why rows so the numbers a buyer screens
- * on and the documents behind them read as one block.
+ * Certifications as a quiet hairline band between the definition and the
+ * brand footprint: the six marks, one sentence and the link for copies.
  */
 export const homeCertifications = {
   eyebrow: "Certifications and compliance",
   title: "Six Certifications Held, Copies Sent With the Quote",
   subtitle:
-    "One Plus Display holds amfori BSCI, CE, FSC, RoHS, Sedex and UL. Copies go out with the quote, and if your retail program needs a document we do not hold yet, we say so before you order — not after.",
+    "amfori BSCI, CE, FSC, RoHS, Sedex and UL. Copies go out with every quote — and if your program needs a document we don't hold, we say so before you order.",
 };
 
 /**
@@ -235,12 +214,13 @@ export const homeWhy = {
   ],
 };
 
-/** The four project figures under the Why points, in the existing stat-card style */
+/** The four large figures under the Why points */
 export const homeWhyStats: Stat[] = [
-  { value: "2013", label: "Founded" },
-  { value: "23,000 m²", label: "Factory area" },
+  { value: "13+", label: "Years manufacturing" },
+  { value: "23,000 m²", label: "Own factory" },
   { value: "350,000+", label: "Displays a month" },
-  { value: "40+", label: "Export markets" },
+  // [VERIFY] HP-06 98.6% on-time delivery — replace with the rate from the shipping ledger
+  { value: "98.6%", label: "On-time delivery" },
 ];
 
 /* --------------------------------------------------------------------------
