@@ -34,6 +34,7 @@ import {
   homeOffer,
   homeSpecStrip,
   homeSections,
+  homeStatement,
   homeTierThumbnails,
   homeTrustBar,
   homeVideo,
@@ -394,9 +395,49 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       </div>
     </section>
 
+    <!-- 02b-b — Full-bleed statement band: one factory photo behind three
+         lines of copy. Deliberately button-free — this block is the pause
+         between the dense brand footprint and the offer that follows. -->
+    <section
+      class="relative isolate overflow-hidden"
+      aria-labelledby="statement"
+    >
+      <img
+        src={homeStatement.image}
+        alt={homeStatement.alt}
+        width="1920"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/45 md:from-black/75 md:via-black/55 md:to-black/15"
+      ></div>
+      <div class="container-page relative flex min-h-[440px] items-center py-28 md:min-h-[600px] md:py-40">
+        <div class="max-w-[900px]" data-animate>
+          <p class="text-xs tracking-[0.2em] text-white/70 uppercase">
+            {homeStatement.eyebrow}
+          </p>
+          <h2
+            id="statement"
+            class="mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-white md:text-5xl lg:text-[56px]"
+          >
+            {homeStatement.title}
+          </h2>
+          <p
+            class="mt-6 max-w-[600px] text-base leading-relaxed text-white/80 md:text-lg"
+            data-delay="60"
+          >
+            {homeStatement.subtitle}
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- 02c — Offer block: what arrives before payment on the left, the
          quantity tiers on the right. Static markup, no client script. -->
-    <section class="section pt-0" aria-labelledby="offer">
+    <section class="section" aria-labelledby="offer">
       <div class="container-page grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div class="border border-gray-200 bg-white p-6 md:p-8" data-animate>
           <p class="eyebrow">{homeOffer.eyebrow}</p>

@@ -506,6 +506,20 @@ export const homeOffer = {
   cta: { label: "Request a Quote", href: "/contact/" },
 };
 
+/**
+ * Full-bleed statement band directly under the brand footprint: one factory
+ * photo behind three lines of copy, with no button or stats. Its job is to
+ * give the page a pause between the dense upper blocks and the offer below.
+ */
+export const homeStatement = {
+  eyebrow: "One Plus Display · Dongguan, China · Since 2013",
+  title: "One factory. 23,000 m². Design, sample and production under one roof.",
+  subtitle:
+    "Custom acrylic and PVC foam board display stands, made in-house and shipped FOB, CIF or DDP.",
+  image: images.aboutAcrylicLine,
+  alt: "Assembly line at the One Plus Display factory in Dongguan",
+};
+
 /* --------------------------------------------------------------------------
    Final CTA — home-page offer stack
    -------------------------------------------------------------------------- */
