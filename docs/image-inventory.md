@@ -65,8 +65,25 @@ original template.
 | --- | --- | --- |
 | `BSCI.webp`, `CE.webp`, `FSC.webp`, `RoHS.webp`, `Sedex.webp`, `ul.webp` | `certifications` (→ `Certifications.tsx` on the home page and `/about-us/`) | 400×400 logo marks with an **opaque white background** — always shown `object-contain` on a white card, never cropped or tinted. `ul.webp` is the only lowercase file name |
 
-The eight `industry` tiles use their own flat `#dbe8f7` placeholder files in
-`placeholders/` (see the table below) until each sector has its own shoot.
+## Industry category photography (`public/images/`)
+
+The eight `industry` tiles are now real sector photos: square 800×800 WebP
+shots, one per category, named after the category (same style as the display
+style tiles above). They are registered in `images.ts` as `industryCosmetic` …
+`industryTradeShowOffice` and used by the home (`ProductCategories`), the
+`/about-us/` sector grid and each industry listing's OG image. (The header's
+Industries dropdown is a text-only list and does not render these photos.)
+
+| File | Key in `images.ts` | Category |
+| --- | --- | --- |
+| `Cosmetics & Beauty Displays.webp` | `industryCosmetic` | Cosmetics & Beauty Displays |
+| `Vape, CBD & Smoke Shop Displays.webp` | `industryVapeCbd` | Vape, CBD & Smoke Shop Displays |
+| `Food, Bakery & Cafe Displays.webp` | `industryFoodBakery` | Food, Bakery & Cafe Displays |
+| `Jewelry, Watch & Eyewear Displays.webp` | `industryJewelryEyewear` | Jewelry, Watch & Eyewear Displays |
+| `Mobile Phone & Tech Accessories Displays.webp` | `industryPhoneTech` | Mobile Phone & Tech Accessories Displays |
+| `Collectibles, TCG & Toy Displays.webp` | `industryCollectiblesToy` | Collectibles, TCG & Toy Displays |
+| `Retail Store & POP Displays.webp` | `industryRetailPop` | Retail Store & POP Displays |
+| `Trade Show, Event & Office Displays.webp` | `industryTradeShowOffice` | Trade Show, Event & Office Displays |
 
 ## Placeholder blocks (`public/images/placeholders/`)
 
@@ -82,15 +99,6 @@ no component or data change.
 | `factory-strength-2.webp` | `placeholderFactoryStrength2` | Home — Factory strength, right column photo above the four key figures | 1200×900 (4:3) |
 | `factory-manufacturing.webp` | `placeholderFactoryManufacturing` | Home — Factory manufacturing, right card beside the capability chips | 1200×900 (4:3) |
 | `process-01.webp` … `process-06.webp` | `placeholderProcess01` … `placeholderProcess06` | Home — Production process cards, image on top of each step (`orderSteps[].image`) | 800×600 (4:3) |
-| `industry-cosmetic.webp` … `industry-trade-show-office.webp` (8 files) | `industryCosmetic` … `industryTradeShowOffice` → `images.ts` | Industry category tiles — home (`ProductCategories`), mega menu, each `/pop-retail-displays/[slug]/` industry listing (OG image) | 800×800 (1:1) |
-
-The eight industry placeholder files, one per sector (`cosmetic`, `vape-cbd`,
-`food-bakery`, `jewelry-eyewear`, `phone-tech`, `collectibles-toy`, `retail-pop`,
-`trade-show-office`), follow the same rule as above:
-**overwrite the file with the same name** to drop in real photography — same
-size as the display-style tiles, so no component or data change is needed.
-The old `industry-skincare.webp` file is retained but no longer referenced
-after the cosmetics + skincare categories were merged.
 
 The remaining empty blocks are 2 KB (large) / under 1 KB (step), so they cost
 almost nothing over the wire. `loading="lazy"` plus a fixed `aspect-[4/3]`

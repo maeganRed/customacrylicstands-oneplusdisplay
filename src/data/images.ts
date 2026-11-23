@@ -45,19 +45,17 @@ export const images = {
   styleCustomAcrylic: "/images/Custom Acrylic Displays.webp",
   stylePvcFoamBoard: "/images/PVC Foam Board Displays.webp",
 
-  // Industry category tiles — flat brand-tint placeholders, one per sector.
-  // Replace by overwriting the file in `public/images/placeholders/`
-  // (same name, 800×800), never by editing this map.
-  industryCosmetic: "/images/placeholders/industry-cosmetic.webp",
-  industryVapeCbd: "/images/placeholders/industry-vape-cbd.webp",
-  industryFoodBakery: "/images/placeholders/industry-food-bakery.webp",
-  industryJewelryEyewear: "/images/placeholders/industry-jewelry-eyewear.webp",
-  industryPhoneTech: "/images/placeholders/industry-phone-tech.webp",
-  industryCollectiblesToy:
-    "/images/placeholders/industry-collectibles-toy.webp",
-  industryRetailPop: "/images/placeholders/industry-retail-pop.webp",
-  industryTradeShowOffice:
-    "/images/placeholders/industry-trade-show-office.webp",
+  // Industry category tiles — real sector photography, one per category.
+  // Square 800×800 shots named after the category, same style as the display
+  // style tiles above: replace by overwriting the file in `public/images/`.
+  industryCosmetic: "/images/Cosmetics & Beauty Displays.webp",
+  industryVapeCbd: "/images/Vape, CBD & Smoke Shop Displays.webp",
+  industryFoodBakery: "/images/Food, Bakery & Cafe Displays.webp",
+  industryJewelryEyewear: "/images/Jewelry, Watch & Eyewear Displays.webp",
+  industryPhoneTech: "/images/Mobile Phone & Tech Accessories Displays.webp",
+  industryCollectiblesToy: "/images/Collectibles, TCG & Toy Displays.webp",
+  industryRetailPop: "/images/Retail Store & POP Displays.webp",
+  industryTradeShowOffice: "/images/Trade Show, Event & Office Displays.webp",
 
   // Lockable acrylic lighter cabinet, 4 real product shots (4:3)
   productLighterCase1:
