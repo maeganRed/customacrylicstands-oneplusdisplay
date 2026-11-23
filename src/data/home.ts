@@ -69,44 +69,6 @@ export const homeBrandFootprint = {
     "We manufacture display stands for well-known retail and FMCG brands — including Fortune 500 names — and they are stocked in stores and on shelves worldwide.",
 };
 
-/** One buying parameter, paired with a product photo for the home spec cards */
-interface SpecCard extends SpecItem {
-  image: string;
-  imageAlt: string;
-}
-
-/**
- * Procurement spec strip directly under the hero: the four parameters a buyer
- * screens a factory on, answered as four static product cards before the long
- * copy starts. Reuses `SpecItem` from `../types`; no new component.
- */
-export const homeSpecStrip: SpecCard[] = [
-  {
-    label: "Dimensions",
-    value: "100% custom, ±1 mm",
-    image: images.productLighterCase1,
-    imageAlt: "Lockable acrylic display case in black and clear",
-  },
-  {
-    label: "MOQ",
-    value: "100 sets per design",
-    image: images.styleFloorStanding,
-    imageAlt: "Floor-standing acrylic display stand",
-  },
-  {
-    label: "Sample build",
-    value: "2 days · photo + video approval",
-    image: images.styleCountertop,
-    imageAlt: "Countertop acrylic display stand",
-  },
-  {
-    label: "Bulk lead time",
-    value: "12–15 days",
-    image: images.productLighterCase2,
-    imageAlt: "Lockable acrylic display case, detail view",
-  },
-];
-
 /**
  * Headings and CTAs for every home page section, kept together so the page
  * structure is easy to reword. `index.astro` only passes these through.
@@ -127,15 +89,21 @@ export const homeSections = {
       href: "/contact/",
     },
   },
-  /** 03 — the catalogue the page is browsed by */
+  /** 02 — the eight display stand types, directly under the hero */
   categories: {
-    title: "**Custom Display Stand Categories** We Manufacture",
+    title: "**Custom Display Stand Types** We Manufacture",
     subtitle:
-      "Acrylic display stands we manufacture at MOQ 100 sets: floor-standing displays, countertop displays, pegboard and hook displays, collectible and toy display cases, LED and lighted displays, spinners and rotating displays, custom acrylic displays, and PVC foam board displays.",
+      "Reference builds, not stock items — each one re-drawn to your product, your shelf and your planogram. MOQ 100 sets.",
     cta: {
       label: "Browse all display stand types",
       href: "/pop-retail-displays/",
     },
+  },
+  /** 03b — the eight retail sectors we build for */
+  industries: {
+    title: "**Who We Build For**: Eight Retail Sectors",
+    subtitle:
+      "Display stands we build for cosmetics, skincare, food and beverage, electronics, household, pharmacy, pet supplies and vaping brands.",
   },
   /** 04 — the featured builds */
   products: {

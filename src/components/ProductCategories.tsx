@@ -13,12 +13,18 @@ interface ProductCategoriesProps {
   styles?: Category[];
   /** Industry categories: same illustrated tiles as the style grid */
   industries?: Category[];
-  /** Small divider label above the industry tiles */
+  /** Small divider label above the industry tiles; empty string hides it */
   industriesLabel?: string;
   title?: string;
   subtitle?: string;
   /** Optional "view all" link rendered beside the section heading */
   action?: { label: string; href: string };
+  /** Render the display-stand-type (style) grid. Defaults to true. */
+  showStyles?: boolean;
+  /** Render the retail-sector (industry) grid. Defaults to true. */
+  showIndustries?: boolean;
+  /** Section anchor id. Defaults to "categories". */
+  id?: string;
 }
 
 /**
@@ -34,9 +40,13 @@ export default function ProductCategories({
   title = "Start From a Build Like Yours",
   subtitle = "Reference builds, not stock items. Every one is re-drawn to your product, your shelf and your planogram.",
   action,
+  showStyles = true,
+  showIndustries = true,
+  id = "categories",
 }: ProductCategoriesProps) {
+  const showBoth = showStyles && showIndustries;
   return (
-    <section className="section bg-gray-50" id="categories">
+    <section className="section bg-gray-50" id={id}>
       <div className="container-page">
         <SectionHeader
           title={title}
@@ -46,87 +56,93 @@ export default function ProductCategories({
         />
 
         {/* Style dimension — image and title only */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {styles.map((style, index) => (
-            <article
-              key={style.slug}
-              className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
-              data-animate
-              data-delay={(index % 4) * STAGGER}
-            >
-              <a href={categoryHref(style)} className="flex flex-1 flex-col">
-                <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
-                  <img
-                    src={style.image}
-                    alt={style.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 items-center justify-center px-4 py-4">
-                  <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
-                    {style.name}
-                  </h3>
-                </div>
-              </a>
-              <div className="px-4 pb-4">
-                <a
-                  href={site.cta.primary.href}
-                  data-inquiry-open
-                  data-inquiry-product={style.name}
-                  className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
-                >
-                  Get A Quick Quote
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {showStyles && (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {styles.map((style, index) => (
+              <article
+                key={style.slug}
+                className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
+                data-animate
+                data-delay={(index % 4) * STAGGER}
+              >
+                <a href={categoryHref(style)} className="flex flex-1 flex-col">
+                  <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
+                    <img
+                      src={style.image}
+                      alt={style.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 items-center justify-center px-4 py-4">
+                    <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
+                      {style.name}
+                    </h3>
+                  </div>
                 </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="px-4 pb-4">
+                  <a
+                    href={site.cta.primary.href}
+                    data-inquiry-open
+                    data-inquiry-product={style.name}
+                    className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+                  >
+                    Get A Quick Quote
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         {/* Industry dimension — image tiles, same build as the style grid */}
-        <div className="mt-8">
-          <p className="eyebrow mb-4 text-center">
-            {industriesLabel}
-          </p>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry, index) => (
-            <article
-              key={industry.slug}
-              className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
-              data-animate
-              data-delay={(index % 4) * STAGGER}
-            >
-              <a href={categoryHref(industry)} className="flex flex-1 flex-col">
-                <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
-                  <img
-                    src={industry.image}
-                    alt={industry.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 items-center justify-center px-4 py-4">
-                  <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
-                    {industry.name}
-                  </h3>
-                </div>
-              </a>
-              <div className="px-4 pb-4">
-                <a
-                  href={site.cta.primary.href}
-                  data-inquiry-open
-                  data-inquiry-product={industry.name}
-                  className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+        {showIndustries && (
+          <div className={showBoth ? "mt-8" : undefined}>
+            {industriesLabel && (
+              <p className="eyebrow mb-4 text-center">
+                {industriesLabel}
+              </p>
+            )}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {industries.map((industry, index) => (
+                <article
+                  key={industry.slug}
+                  className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
+                  data-animate
+                  data-delay={(index % 4) * STAGGER}
                 >
-                  Get A Quick Quote
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  <a href={categoryHref(industry)} className="flex flex-1 flex-col">
+                    <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
+                      <img
+                        src={industry.image}
+                        alt={industry.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 items-center justify-center px-4 py-4">
+                      <h3 className="text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
+                        {industry.name}
+                      </h3>
+                    </div>
+                  </a>
+                  <div className="px-4 pb-4">
+                    <a
+                      href={site.cta.primary.href}
+                      data-inquiry-open
+                      data-inquiry-product={industry.name}
+                      className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+                    >
+                      Get A Quick Quote
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
