@@ -140,8 +140,6 @@ public/
 - `.btn-primary`, `.btn-outline`, `.btn-light`, `.btn-ghost-light` (all built on
   the `btn-base` utility), `.card`, `.chip`, `.section-title`, `.eyebrow`,
   `.form-input` and friends.
-- `[data-animate]` reveal-on-scroll, disabled automatically with
-  `prefers-reduced-motion` and harmless when JavaScript is off.
 
 Change the palette once in `@theme` and every component follows.
 

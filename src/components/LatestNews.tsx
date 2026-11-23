@@ -3,9 +3,6 @@ import type { NewsPost } from "../types";
 import { news, formatNewsDate } from "../data/news";
 import SectionHeader from "./SectionHeader";
 
-/** Cards sitting in the same row appear 60ms apart */
-const STAGGER = 60;
-
 interface LatestNewsProps {
   posts?: NewsPost[];
   title?: string;
@@ -34,13 +31,8 @@ export default function LatestNews({
         />
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, index) => (
-            <article
-              key={post.slug}
-              className="card group"
-              data-animate
-              data-delay={(index % 3) * STAGGER}
-            >
+          {posts.map((post) => (
+            <article key={post.slug} className="card group">
               <a
                 href={`/news/${post.slug}/`}
                 className="flex h-full flex-col"

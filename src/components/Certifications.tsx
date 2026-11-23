@@ -2,9 +2,6 @@ import type { Certification } from "../types";
 import { certifications } from "../data/certifications";
 import SectionHeader from "./SectionHeader";
 
-/** Cards sitting in the same row appear 60ms apart, capped at five steps */
-const STAGGER = 60;
-
 interface CertificationsProps {
   items?: Certification[];
   eyebrow?: string;
@@ -106,14 +103,12 @@ export default function Certifications({
               : "mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6"
           }
         >
-          {items.map((certification, index) => (
+          {items.map((certification) => (
             <li
               key={certification.name}
               className={`flex flex-col items-center gap-2 rounded-xs border border-gray-200 bg-white text-center transition-colors hover:border-primary-200 ${
                 large ? "p-4" : "p-3"
               }`}
-              data-animate
-              data-delay={(index % 6) * STAGGER}
             >
               <img
                 src={certification.image}
@@ -160,12 +155,10 @@ export default function Certifications({
         />
 
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {items.map((certification, index) => (
+          {items.map((certification) => (
             <li
               key={certification.name}
               className="card p-4 text-center transition duration-200 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md"
-              data-animate
-              data-delay={(index % 6) * STAGGER}
             >
               <div className="flex aspect-square items-center justify-center bg-white p-2">
                 <img

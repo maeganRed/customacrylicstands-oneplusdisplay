@@ -8,9 +8,6 @@ import FinalCTA from "../../components/FinalCTA.tsx";
 import AuthorCard from "../../components/AuthorCard.astro";
 import { caseStudies, caseDetailCta, relatedCases } from "../../data/cases";
 
-/** Figures in the same row appear 60ms apart */
-const STAGGER = 60;
-
 export function getStaticPaths() {
   return caseStudies.map((item) => ({
     params: { slug: item.slug },
@@ -74,12 +71,8 @@ const breadcrumbs = [
           {
             results.length > 0 && (
               <dl class="mt-8 grid grid-cols-3 gap-px border border-gray-200 bg-gray-200">
-                {results.map((result, index) => (
-                  <div
-                    class="bg-white px-4 py-5 text-center"
-                    data-animate
-                    data-delay={(index % 3) * STAGGER}
-                  >
+                {results.map((result) => (
+                  <div class="bg-white px-4 py-5 text-center">
                     <dd class="text-xl font-bold text-gray-900 md:text-2xl">
                       {result.value}
                     </dd>
@@ -95,7 +88,7 @@ const breadcrumbs = [
           <div class="mt-12 space-y-10">
             {
               sections.map((section) => (
-                <section data-animate>
+                <section>
                   <h2 class="text-2xl font-bold text-gray-900">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
                     <p class="mt-4 leading-relaxed text-gray-700">{paragraph}</p>
@@ -125,35 +118,23 @@ const breadcrumbs = [
           <div class="card p-6">
             <h2 class="eyebrow">At a glance</h2>
             <dl class="mt-4 space-y-3 text-sm">
-              <div
-                class="flex justify-between gap-4 border-b border-gray-100 pb-3"
-                data-animate
-              >
+              <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Customer</dt>
                 <dd class="text-right font-medium text-gray-900">{item.company}</dd>
               </div>
-              <div
-                class="flex justify-between gap-4 border-b border-gray-100 pb-3"
-                data-animate
-              >
+              <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Market</dt>
                 <dd class="text-right font-medium text-gray-900">{item.country}</dd>
               </div>
-              <div
-                class="flex justify-between gap-4 border-b border-gray-100 pb-3"
-                data-animate
-              >
+              <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Model</dt>
                 <dd class="text-right font-medium text-gray-900">{item.industry}</dd>
               </div>
-              <div
-                class="flex justify-between gap-4 border-b border-gray-100 pb-3"
-                data-animate
-              >
+              <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Year</dt>
                 <dd class="text-right font-medium text-gray-900">{item.year}</dd>
               </div>
-              <div class="flex justify-between gap-4" data-animate>
+              <div class="flex justify-between gap-4">
                 <dt class="text-gray-500">Volume</dt>
                 <dd class="text-right font-medium text-gray-900">{item.volume}</dd>
               </div>

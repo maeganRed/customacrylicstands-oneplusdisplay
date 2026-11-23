@@ -23,9 +23,6 @@ import {
   aboutTeam,
 } from "../data/about";
 
-/** Cards in the same row appear 60ms apart */
-const STAGGER = 60;
-
 /** Paragraphs after the one that sits under the lead, rendered below the photo */
 const profileBody = aboutIntro.paragraphs.slice(1);
 ---
@@ -110,7 +107,7 @@ const profileBody = aboutIntro.paragraphs.slice(1);
           subtitle={aboutSections.builds.subtitle}
         />
 
-        <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2" data-animate>
+        <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
           <nav class="border border-gray-200 bg-white p-6 sm:p-8" aria-label="Display styles">
             <p class="eyebrow mb-4">{aboutSections.builds.stylesLabel}</p>
             <ul class="grid gap-x-8 gap-y-1 sm:grid-cols-2">
@@ -156,7 +153,7 @@ const profileBody = aboutIntro.paragraphs.slice(1);
           </nav>
         </div>
 
-        <div class="mt-8 flex justify-center" data-animate>
+        <div class="mt-8 flex justify-center">
           <a
             href={aboutSections.builds.viewAll.href}
             class="inline-flex items-center gap-1 font-medium text-primary-600 hover:underline"
@@ -187,11 +184,9 @@ const profileBody = aboutIntro.paragraphs.slice(1);
 
           <ol class="border-t border-gray-200">
             {
-              aboutProcess.map((step, index) => (
+              aboutProcess.map((step) => (
                 <li
                   class="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-gray-200 py-4 sm:grid-cols-[3rem_1fr]"
-                  data-animate
-                  data-delay={Math.min(index, 2) * STAGGER}
                 >
                   <span class="text-sm font-bold leading-6 text-primary-600">
                     {step.step}
@@ -223,11 +218,9 @@ const profileBody = aboutIntro.paragraphs.slice(1);
 
         <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
           {
-            aboutTeam.map((member, index) => (
+            aboutTeam.map((member) => (
               <article
                 class="flex flex-col border border-gray-100 bg-white shadow-sm"
-                data-animate
-                data-delay={(index % 5) * STAGGER}
               >
                 <div class="aspect-square overflow-hidden bg-gray-100">
                   <img
@@ -273,10 +266,7 @@ const profileBody = aboutIntro.paragraphs.slice(1);
           subtitle={aboutSections.facilities.subtitle}
         />
 
-        <dl
-          class="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-gray-200 pb-10 sm:gap-x-8 lg:grid-cols-4"
-          data-animate
-        >
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-gray-200 pb-10 sm:gap-x-8 lg:grid-cols-4">
           {
             aboutStats.map((stat) => (
               <div class="flex flex-col-reverse border-l border-gray-200 pl-5">
@@ -294,10 +284,7 @@ const profileBody = aboutIntro.paragraphs.slice(1);
         <ol class="mx-auto mt-12 max-w-4xl border-l border-gray-200">
           {
             aboutMilestones.map((milestone) => (
-              <li
-                class="relative grid gap-2 pb-10 pl-6 last:pb-0 md:grid-cols-[7rem_1fr] md:gap-8 md:pl-8"
-                data-animate
-              >
+              <li class="relative grid gap-2 pb-10 pl-6 last:pb-0 md:grid-cols-[7rem_1fr] md:gap-8 md:pl-8">
                 <span
                   class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary-600 ring-4 ring-white"
                   aria-hidden="true"

@@ -14,8 +14,6 @@ interface ProductCardProps {
    * looks the same on the home page, the catalogue and the product page.
    */
   variant?: "default" | "compact" | "catalog";
-  /** Scroll-reveal delay in ms; the mega menu tiles omit it */
-  revealDelay?: number;
   /**
    * Quote prompt under the tile. It is a link to /contact/ carrying
    * `data-inquiry-open`, so the quote dialog takes the click while the href
@@ -28,7 +26,6 @@ interface ProductCardProps {
 export default function ProductCard({
   product,
   variant = "default",
-  revealDelay,
   ctaLabel,
 }: ProductCardProps) {
   const href = productHref(product.slug);
@@ -36,12 +33,6 @@ export default function ProductCard({
      to the title, so an upload only needs files */
   const cover = product.images[0];
   const coverAlt = cover.alt ?? product.name;
-  /* Cards in the same row appear 60ms apart; without a delay the card stays
-     a plain static HTML element with no reveal */
-  const animate =
-    revealDelay === undefined
-      ? {}
-      : { "data-animate": "", "data-delay": revealDelay };
 
   if (variant === "compact") {
     return (
@@ -69,7 +60,6 @@ export default function ProductCard({
   if (variant === "catalog") {
     return (
       <a
-        {...animate}
         href={href}
         className="group block overflow-hidden rounded-xs bg-white text-primary-600 transition-shadow duration-200 hover:shadow-md"
       >
@@ -95,10 +85,7 @@ export default function ProductCard({
     /* The tile is a container, not a link: the photo and the title keep one
        link to the product page, while the quote action below is a sibling, so
        pressing it opens the dialog instead of following the card. */
-    <article
-      {...animate}
-      className="group flex flex-col overflow-hidden rounded-xs border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg"
-    >
+    <article className="group flex flex-col overflow-hidden rounded-xs border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
       <a href={href} className="flex flex-1 flex-col">
         <div className="aspect-square overflow-hidden bg-gray-100">
           <img

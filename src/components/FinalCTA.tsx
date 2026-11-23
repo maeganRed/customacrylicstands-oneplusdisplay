@@ -22,7 +22,7 @@ export default function FinalCTA({
   secondary = site.cta.secondary,
 }: FinalCTAProps) {
   return (
-    <section className="section bg-gray-50" data-animate>
+    <section className="section bg-gray-50">
       <div className="container-page">
         <div className="relative overflow-hidden bg-linear-to-br from-primary-600 via-primary-800 to-navy-900 px-6 py-11 text-center text-white sm:px-10 sm:py-14">
           {/* Blueprint grid, kept faint so the copy stays the loudest element */}

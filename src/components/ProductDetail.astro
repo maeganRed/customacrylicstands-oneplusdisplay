@@ -31,9 +31,6 @@ import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
 import type { Product, SpecRow } from "../types";
 
-/** Cards in the same row appear 60ms apart */
-const STAGGER = 60;
-
 interface Props {
   product: Product;
 }
@@ -363,8 +360,8 @@ const structuredData = [
             action={{ label: "View all models", href: "/pop-retail-displays/" }}
           />
           <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((item, index) => (
-              <ProductCard product={item} revealDelay={(index % 3) * STAGGER} />
+            {related.map((item) => (
+              <ProductCard product={item} />
             ))}
           </div>
         </div>

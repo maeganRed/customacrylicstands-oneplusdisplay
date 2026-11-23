@@ -146,11 +146,7 @@ export default function ScrollRail({
         </button>
       </div>
 
-      {/* The reveal lives on this wrapper, never on the track: the track's
-          class list changes while it is being dragged, and React rewrites the
-          whole attribute when it does — which would drop the `.is-visible`
-          class the observer added and fade the entire row out for good. */}
-      <div data-animate="">
+      <div>
         <ListTag
           ref={attachRef}
           className={trackClass}

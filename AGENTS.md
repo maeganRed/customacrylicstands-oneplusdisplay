@@ -107,7 +107,7 @@
 
 - 布局与视觉优先用 Tailwind 工具类，写在组件内部。
 - 全站统一的设计令牌只在 `global.css` 的 `@theme` 维护：主色 `--color-primary-*`（品牌橙 `#ff6800`）、`--radius-card`、`--spacing-section`、字体。
-- 公共结构类只有这几个来源：`.container-page`（1280px + 响应式内边距）、`.section`（垂直节奏）、`.btn-*`、`.card`、`.chip`、`.section-title`、`.section-subtitle`、`.eyebrow`、`.nav-link`、`.form-*`、`[data-animate]`。
+- 公共结构类只有这几个来源：`.container-page`（1280px + 响应式内边距）、`.section`（垂直节奏）、`.btn-*`、`.card`、`.chip`、`.section-title`、`.section-subtitle`、`.eyebrow`、`.nav-link`、`.form-*`。
 - 禁止：新增第二套颜色常量、为单个组件新建 CSS 文件、反复追加同一选择器的覆盖、`!important`、在 JSX 里堆叠互相冲突的类、用内联 `style` 替代本可由 Tailwind 表达的常规样式。
 - 要改主色/间距/圆角，改 `@theme`，不要逐组件改类名。
 - 改样式优先编辑原实现；如遇既有混乱，在该组件范围内整理后再改，不要把覆盖层继续堆高。

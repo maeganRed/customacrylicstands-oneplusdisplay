@@ -34,12 +34,9 @@ export default function FaqAccordion({
           align="center"
         />
 
-        {/* Each row reveals on its own when it scrolls in. No stagger delay
-            here: the list is long, so an accumulating `data-delay` made the
-            lower rows wait over a second before they even started fading. */}
         <div className="mx-auto max-w-3xl space-y-3">
           {items.map((item) => (
-            <details key={item.question} className="card group" data-animate>
+            <details key={item.question} className="card group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <Plus

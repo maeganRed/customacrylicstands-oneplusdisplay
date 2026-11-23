@@ -187,7 +187,7 @@ const structuredData = {
         />
       </div>
 
-      <div class="brand-wall" data-animate>
+      <div class="brand-wall">
         <div class="brand-track">
           {
             [false, true].map((hidden) => (
@@ -246,7 +246,7 @@ const structuredData = {
             </div>
           </div>
 
-          <div class="overflow-hidden rounded-card bg-gray-100" data-animate>
+          <div class="overflow-hidden rounded-card bg-gray-100">
             <img
               src={home2Definition.image.src}
               alt={home2Definition.image.alt}
@@ -264,8 +264,8 @@ const structuredData = {
           aria-label="Core capabilities"
         >
           {
-            home2Capabilities.map((item, index) => (
-              <li class="flex items-start gap-4" data-animate data-delay={index * 60}>
+            home2Capabilities.map((item) => (
+              <li class="flex items-start gap-4">
                 {item.paths ? (
                   <svg
                     width="34"
@@ -313,7 +313,7 @@ const structuredData = {
         </p>
 
         <!-- Free work before you order: five full sentences, two columns -->
-        <div class="mt-14 border border-gray-200 bg-white p-6 md:p-8" data-animate>
+        <div class="mt-14 border border-gray-200 bg-white p-6 md:p-8">
           <p class="eyebrow">{home2Definition.offerEyebrow}</p>
           <h3 class="mt-3 font-display text-2xl leading-tight font-bold text-gray-900">
             {home2Definition.offerTitle}
@@ -362,7 +362,6 @@ const structuredData = {
                   class={`overflow-hidden rounded-card bg-gray-100 ${
                     index % 2 === 0 ? "lg:order-2" : ""
                   }`}
-                  data-animate
                 >
                   <img
                     src={row.image.src}
@@ -411,11 +410,7 @@ const structuredData = {
         <div class="mt-14 space-y-16 lg:space-y-24">
           <!-- Row 1 — the plant -->
           <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-            <div
-              id="factory"
-              class="overflow-hidden rounded-card bg-gray-100"
-              data-animate
-            >
+            <div id="factory" class="overflow-hidden rounded-card bg-gray-100">
               <FactoryShowcase client:visible />
             </div>
 
@@ -451,7 +446,7 @@ const structuredData = {
               </a>
             </div>
 
-            <div class="grid grid-cols-3 gap-3" data-animate>
+            <div class="grid grid-cols-3 gap-3">
               {
                 home2InspectionImages.map((image) => (
                   <div class="overflow-hidden rounded-card bg-gray-100">
@@ -478,7 +473,7 @@ const structuredData = {
               </p>
             </div>
 
-            <div class="lg:order-1" data-animate>
+            <div class="lg:order-1">
               <Certifications variant="strip" showHeading={false} />
             </div>
           </div>
@@ -497,10 +492,7 @@ const structuredData = {
 
       <div class="container-page mt-16 lg:mt-24">
         <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
-          <div
-            class="relative aspect-video overflow-hidden rounded-xs bg-gray-100"
-            data-animate
-          >
+            <div class="relative aspect-video overflow-hidden rounded-xs bg-gray-100">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${home2Video.youtubeId}?rel=0`}
               title={home2Video.youtubeTitle}
@@ -511,7 +503,7 @@ const structuredData = {
             ></iframe>
           </div>
 
-          <div data-animate data-delay="60">
+          <div>
             <h3 class="font-display text-2xl font-bold text-gray-900">
               {home2Video.title}
             </h3>

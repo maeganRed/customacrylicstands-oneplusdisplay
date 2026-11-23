@@ -7,10 +7,6 @@ import CategorySidebar from "./CategorySidebar.tsx";
 import Pagination from "./Pagination.tsx";
 import FinalCTA from "./FinalCTA.tsx";
 
-/** Cards in the same row appear 60ms apart, but never past three steps */
-const STAGGER = 60;
-const CATALOGUE_COLUMNS = 3;
-
 interface Props {
   title: string;
   subtitle: string;
@@ -72,12 +68,8 @@ const pagerProps = {
           {
             items.length > 0 ? (
               <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((product, index) => (
-                  <ProductCard
-                    product={product}
-                    variant="catalog"
-                    revealDelay={(index % CATALOGUE_COLUMNS) * STAGGER}
-                  />
+                {items.map((product) => (
+                  <ProductCard product={product} variant="catalog" />
                 ))}
               </div>
             ) : (

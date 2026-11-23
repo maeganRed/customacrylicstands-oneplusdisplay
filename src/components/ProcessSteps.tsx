@@ -3,9 +3,6 @@ import { orderSteps } from "../data/orderProcess";
 import ScrollRail from "./ScrollRail";
 import SectionHeader from "./SectionHeader";
 
-/** Rows appearing together do so 60ms apart, capped at three steps */
-const STAGGER = 60;
-
 /**
  * One step in the home rail: three across from `lg`, two from `sm`, 85% of the
  * track on phones so the next card shows as the cue that the row scrolls.
@@ -63,13 +60,8 @@ export default function ProcessSteps({
         )}
 
         <ol className="space-y-10">
-          {steps.map((step, index) => (
-            <li
-              key={step.step}
-              className="border-t border-gray-200 pt-6"
-              data-animate
-              data-delay={Math.min(index, 2) * STAGGER}
-            >
+          {steps.map((step) => (
+            <li key={step.step} className="border-t border-gray-200 pt-6">
               <div className="flex items-baseline gap-4">
                 <span className="text-sm font-bold tracking-widest text-primary-600">
                   {step.step}

@@ -5,9 +5,6 @@ import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
 import SectionHeader from "./SectionHeader";
 
-/** Tiles sitting in the same row appear 60ms apart */
-const STAGGER = 60;
-
 interface ProductCategoriesProps {
   /** Style categories: large illustrated tiles */
   styles?: Category[];
@@ -58,12 +55,10 @@ export default function ProductCategories({
         {/* Style dimension — image and title only */}
         {showStyles && (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {styles.map((style, index) => (
+            {styles.map((style) => (
               <article
                 key={style.slug}
                 className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
-                data-animate
-                data-delay={(index % 4) * STAGGER}
               >
                 <a href={categoryHref(style)} className="flex flex-1 flex-col">
                   <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">
@@ -105,12 +100,10 @@ export default function ProductCategories({
               </p>
             )}
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {industries.map((industry, index) => (
+              {industries.map((industry) => (
                 <article
                   key={industry.slug}
                   className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
-                  data-animate
-                  data-delay={(index % 4) * STAGGER}
                 >
                   <a href={categoryHref(industry)} className="flex flex-1 flex-col">
                     <div className="aspect-square shrink-0 overflow-hidden bg-gray-100">

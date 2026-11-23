@@ -48,10 +48,7 @@ import { faqGroups, faqCta } from "../data/faq";
         <div class="space-y-14 lg:col-span-9">
           {
             faqGroups.map((group) => (
-              <div
-                id={group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-                data-animate
-              >
+              <div id={group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
                 <h2 class="section-title mb-6 text-2xl md:text-3xl">{group.title}</h2>
 
                 <div class="divide-y divide-gray-200 border-y border-gray-200">

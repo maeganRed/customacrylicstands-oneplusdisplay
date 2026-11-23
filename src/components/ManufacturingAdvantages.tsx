@@ -43,9 +43,6 @@ interface ManufacturingAdvantagesProps {
   showHeader?: boolean;
 }
 
-/** Items appearing together do so 60ms apart, capped at three steps */
-const STAGGER = 60;
-
 /** Industrial numbering: 01, 02 … padded to two digits */
 const stepNumber = (index: number): string =>
   String(index + 1).padStart(2, "0");
@@ -109,8 +106,6 @@ export default function ManufacturingAdvantages({
               <div
                 key={item.title}
                 className="card relative p-6 transition-colors hover:border-primary-200"
-                data-animate
-                data-delay={(index % columns) * STAGGER}
               >
                 {/* Catalogue-style oversized index in the otherwise empty
                     top-right corner of the card */}
@@ -157,12 +152,7 @@ export default function ManufacturingAdvantages({
         {items.map((item, index) => {
           const Icon = icons[item.icon];
           return (
-            <div
-              key={item.title}
-              className="flex gap-4"
-              data-animate
-              data-delay={Math.min(index, 2) * STAGGER}
-            >
+            <div key={item.title} className="flex gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>

@@ -4,9 +4,6 @@ import { featuredCases } from "../data/cases";
 import SectionHeader from "./SectionHeader";
 import Pagination from "./Pagination";
 
-/** Cards sitting in the same row appear 60ms apart */
-const STAGGER = 60;
-
 interface CaseStudiesProps {
   /** Defaults to the featured programmes */
   cases?: CaseStudy[];
@@ -64,13 +61,8 @@ export default function CaseStudies({
         )}
 
         <div className="grid gap-8 md:grid-cols-3">
-          {grid.map((item, index) => (
-            <article
-              key={item.slug}
-              className="card group"
-              data-animate
-              data-delay={(index % 3) * STAGGER}
-            >
+          {grid.map((item) => (
+            <article key={item.slug} className="card group">
               <a
                 href={`/case-studies/${item.slug}/`}
                 className="flex h-full flex-col"

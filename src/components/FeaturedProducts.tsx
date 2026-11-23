@@ -3,9 +3,6 @@ import { featuredProducts } from "../data/products";
 import ProductCard from "./ProductCard";
 import SectionHeader from "./SectionHeader";
 
-/** Cards sitting in the same row appear 60ms apart */
-const STAGGER = 60;
-
 interface FeaturedProductsProps {
   products?: Product[];
   title?: string;
@@ -50,18 +47,17 @@ export default function FeaturedProducts({
         />
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {products.map((product, index) => (
+          {products.map((product) => (
             <ProductCard
               key={product.slug}
               product={product}
-              revealDelay={(index % 3) * STAGGER}
               ctaLabel={cardCta || undefined}
             />
           ))}
         </div>
 
         {tags && tags.length > 0 && (
-          <div className="mt-12 border-t border-gray-200 pt-6" data-animate>
+          <div className="mt-12 border-t border-gray-200 pt-6">
             <h3 className="mb-4 text-lg font-semibold text-gray-900">
               {tagsLabel}
             </h3>
