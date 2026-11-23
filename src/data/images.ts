@@ -71,6 +71,10 @@ export const images = {
   // Factory / manufacturing gallery (square)
   factory: "/images/about/factory-equipment-craft.webp",
 
+  // PVC foam board assembly line — used as the hero slide 3 background.
+  factoryPvcProcess:
+    "/images/The%20manufacturing%20process%20of%20PVC%20foam%20board%20display%20stands%20in%20a%20factory.webp",
+
   // About page — workshop (4:3)
   aboutUvPrinter: "/images/about/factory-equipment-craft.webp",
   aboutAcrylicLine: "/images/about/factory-printing-workshop.webp",

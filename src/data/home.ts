@@ -54,9 +54,8 @@ export const homeFacts = {
   title: "Built to Your Spec, **Delivered on Schedule**",
   subtitle:
     "The same four terms hold on every order — from a 100-set trial run to a full-season programme.",
-  image:
-    "/images/The%20manufacturing%20process%20of%20PVC%20foam%20board%20display%20stands%20in%20a%20factory.webp",
-  alt: "Worker applying printed graphics to rows of PVC foam board display stands on the factory floor",
+  image: images.heroBg03,
+  alt: "Laser cutter and vibratory knife cutting printed display components on the factory floor",
   stats: [
     { value: "±1 mm", label: "Cut and drill tolerance" },
     { value: "100", label: "Sets per design, MOQ" },

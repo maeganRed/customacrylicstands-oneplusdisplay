@@ -242,7 +242,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
     <!-- 02b — Order terms: full-bleed factory band with four figures -->
     <section
-      class="relative isolate overflow-hidden bg-gray-900"
+      class="relative isolate overflow-hidden bg-gray-950"
       aria-labelledby="order-terms"
       data-parallax
     >
@@ -257,10 +257,13 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
           class="h-[124%] w-full -translate-y-[12%] object-cover"
         />
       </div>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/85 via-primary-950/75 to-gray-950/85 md:bg-gradient-to-r md:from-gray-950/85 md:via-primary-900/60 md:to-gray-950/50"></div>
+      <div
+        class="absolute inset-0 -z-10"
+        style="background: radial-gradient(ellipse at center, rgba(14,12,10,0.86) 0%, rgba(14,12,10,0.7) 55%, rgba(14,12,10,0.34) 100%)"
+      ></div>
       <div class="container-page relative py-16 text-center md:py-32">
         <p class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/70">
-          <span class="h-px w-10 bg-amber-300"></span>
+          <span class="h-px w-10 bg-[#F5B84D]"></span>
           {homeFacts.eyebrow}
         </p>
         <h2
@@ -270,17 +273,17 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
           {
             factTitleSegments.map((segment, index) =>
               index % 2 === 1 ? (
-                <span class="text-primary-200">{segment}</span>
+                <span class="text-[#F5B84D]">{segment}</span>
               ) : (
                 segment
               )
             )
           }
         </h2>
-        <p class="mx-auto mt-5 max-w-[680px] text-base leading-relaxed text-white/75 md:text-lg">
+        <p class="mx-auto mt-5 max-w-[680px] text-base leading-relaxed text-white/80 md:text-lg">
           {homeFacts.subtitle}
         </p>
-        <dl class="mx-auto mt-14 grid max-w-[1140px] grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4 md:divide-x md:divide-white/15">
+        <dl class="mx-auto mt-14 grid max-w-[1140px] grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4 md:divide-x md:divide-white/20">
           {
             homeFacts.stats.map((stat, index) => (
               <div
@@ -288,7 +291,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
                 data-animate
                 data-delay={index * 60}
               >
-                <dt class="text-[11px] font-medium uppercase tracking-[0.18em] text-primary-200/90">
+                <dt class="text-[11px] font-medium uppercase tracking-[0.18em] text-white/72">
                   {stat.label}
                 </dt>
                 <dd class="font-display text-4xl font-bold whitespace-nowrap text-white md:text-5xl">

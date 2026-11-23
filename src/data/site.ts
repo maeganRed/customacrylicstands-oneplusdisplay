@@ -116,7 +116,7 @@ export const site = {
           label: "Request a Quote",
           href: "/contact/",
         },
-        image: images.heroBg03,
+        image: images.factoryPvcProcess,
       },
     ] satisfies HeroSlide[],
   },
