@@ -7,6 +7,7 @@ import type {
 } from "../types";
 import { site } from "./site";
 import { images } from "./images";
+import { categories } from "./categories";
 
 /**
  * Home-page-only content: the factory-strength block under the hero, the
@@ -426,29 +427,14 @@ export const homeDefinition: HomeDefinition = {
    -------------------------------------------------------------------------- */
 
 /**
- * Four static product thumbnails above the quantity tiers inside the dark
- * offer card. Drawn from existing product photography only; the four shots
- * used by the spec strip above (Lighter Case 1 & 2, Floor-Standing and
- * Countertop Displays) are deliberately left out.
+ * Four category photos for the quantity-tier card. Drawn at build time from
+ * the sixteen category images (eight styles, eight industries), so each
+ * rebuild shows a different mix and no two tiles repeat.
  */
-export const homeTierThumbnails: GalleryImage[] = [
-  {
-    src: images.productLighterCase3,
-    alt: "Lockable acrylic lighter display case on a retail counter",
-  },
-  {
-    src: images.styleLedLighted,
-    alt: "LED-lighted acrylic display cabinet with a lit yellow frame",
-  },
-  {
-    src: images.styleCollectibleToy,
-    alt: "Clear acrylic collectible display case with a printed backdrop",
-  },
-  {
-    src: images.styleSpinnerRotating,
-    alt: "Rotating pegboard display stands in red and purple",
-  },
-];
+export const homeTierThumbnails: GalleryImage[] = [...categories]
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 4)
+  .map((category) => ({ src: category.image, alt: category.alt }));
 
 export const homeOffer = {
   eyebrow: "Since 2013",
