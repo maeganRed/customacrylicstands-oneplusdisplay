@@ -149,7 +149,7 @@ export default function Hero({
             <span
               key={`${dwell}-${index}`}
               style={dwellStyle}
-              className={`absolute inset-y-0 left-0 block rounded-full bg-primary-300 animate-hero-progress ${
+              className={`absolute inset-y-0 left-0 block rounded-full bg-gold-300 animate-hero-progress ${
                 paused ? "[animation-play-state:paused]" : ""
               }`}
             />
@@ -253,14 +253,14 @@ export default function Hero({
             className="pointer-events-auto [&>*]:animate-hero-rise [&>*:nth-child(2)]:[animation-delay:180ms] [&>*:nth-child(3)]:[animation-delay:300ms] [&>*:nth-child(4)]:[animation-delay:420ms] [&>*:nth-child(5)]:[animation-delay:560ms] [&>*:nth-child(6)]:[animation-delay:700ms] [&>*:nth-child(7)]:[animation-delay:840ms]"
           >
             <span className="mb-5 inline-flex items-center gap-2 rounded-xs border border-white/35 bg-navy-950/55 px-4 py-2 text-sm font-medium text-white backdrop-blur sm:mb-6">
-              <span className="h-2 w-2 bg-primary-300" aria-hidden="true" />
+              <span className="h-2 w-2 bg-gold-300" aria-hidden="true" />
               {slide.badge}
             </span>
 
             <h1 className="text-3xl leading-[1.05] font-bold uppercase tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
               {slide.titleLine1}
               <br />
-              <span className="text-primary-300">{slide.titleLine2}</span>
+              <span className="text-gold-300">{slide.titleLine2}</span>
             </h1>
 
             {/* Qualifying terms sit above the capability chips: they stay
@@ -272,7 +272,7 @@ export default function Hero({
                   <span key={qualifier} className="inline-flex items-center gap-2">
                     {qualifierIndex > 0 && (
                       <span
-                        className="h-1.5 w-1.5 bg-primary-300"
+                        className="h-1.5 w-1.5 bg-gold-300"
                         aria-hidden="true"
                       />
                     )}

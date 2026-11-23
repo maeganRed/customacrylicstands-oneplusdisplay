@@ -42,11 +42,11 @@ function renderTitle(title: string): ReactNode {
   );
 }
 
-/** Industrial accent: the brand-blue tick under every section title.
+/** Industrial accent: the gold tick under every section title.
  *  It is a block, so it needs `mx-auto` to follow a centred heading. */
 const accentBar = (align: "center" | "left") => (
   <span
-    className={`mt-4 block h-1 w-10 bg-primary-600 ${
+    className={`mt-4 block h-1 w-10 bg-gold-300 ${
       align === "center" ? "mx-auto" : ""
     }`}
     aria-hidden="true"

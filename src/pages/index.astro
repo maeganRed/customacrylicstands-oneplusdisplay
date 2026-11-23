@@ -263,7 +263,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       ></div>
       <div class="container-page relative py-16 text-center md:py-32">
         <p class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/70">
-          <span class="h-px w-10 bg-[#F5B84D]"></span>
+          <span class="h-px w-10 bg-gold-300"></span>
           {homeFacts.eyebrow}
         </p>
         <h2
@@ -273,7 +273,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
           {
             factTitleSegments.map((segment, index) =>
               index % 2 === 1 ? (
-                <span class="text-[#F5B84D]">{segment}</span>
+                <span class="text-gold-300">{segment}</span>
               ) : (
                 segment
               )
@@ -522,7 +522,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
               homeOffer.tiers.map((tier) => (
                 <div class="flex items-baseline justify-between gap-4 py-3">
                   <dt class="text-sm font-medium text-white">{tier.label}</dt>
-                  <dd class="text-sm font-semibold text-primary-200">{tier.value}</dd>
+                  <dd class="text-sm font-semibold text-gold-300">{tier.value}</dd>
                 </div>
               ))
             }

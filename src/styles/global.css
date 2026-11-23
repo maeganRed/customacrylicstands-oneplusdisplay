@@ -35,6 +35,10 @@
   --color-navy-900: #12294d;
   --color-navy-950: #0c1d38;
 
+  /* Gold accent — deliberately scarce: dark/image grounds and small
+     decorative markers on light grounds only, never body copy. */
+  --color-gold-300: #F5B84D; /* 深色/图片背景上的强调色 */
+  --color-gold-600: #B4761B; /* 浅色背景上若要用作文字时才用（对比度够） */
 
   /* Square language: every radius collapses to 2px, keep only dots round */
   --radius-xs: 2px;
