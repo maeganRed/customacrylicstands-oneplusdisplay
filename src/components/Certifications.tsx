@@ -62,7 +62,7 @@ export default function Certifications({
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           {showHeading && (
-            <div className="max-w-3xl">
+            <div className="max-w-4xl">
               {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
               <h3
                 className={
