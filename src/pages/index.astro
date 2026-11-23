@@ -410,19 +410,11 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <section
       class="relative isolate overflow-hidden"
       aria-labelledby="statement"
-      data-parallax
     >
-      <div class="parallax-media absolute inset-0 -z-10">
-        <img
-          src={homeStatement.image}
-          alt={homeStatement.alt}
-          width="1920"
-          height="1080"
-          loading="lazy"
-          decoding="async"
-          class="h-[150%] w-full -translate-y-[25%] object-cover"
-        />
-      </div>
+      <div
+        class="absolute inset-0 -z-10 bg-cover bg-center bg-scroll md:bg-fixed md:motion-reduce:bg-scroll"
+        style={`background-image:url('${homeStatement.image}')`}
+      ></div>
       <div
         class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/45 md:from-black/75 md:via-black/55 md:to-black/15"
       ></div>
@@ -738,59 +730,3 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
   <Footer />
 </BaseLayout>
-
-<script type="module" is:inline>
-  (() => {
-    /* Both full-bleed bands share one tiny controller. The image keeps its
-       CSS baseline offset (-25% of its own 150% height) at all times; JS only
-       adds a transform on top, so no-JS / reduced-motion still cover. */
-    const layers = Array.from(document.querySelectorAll("[data-parallax]"))
-      .map((band) => ({ band, img: band.querySelector(".parallax-media img") }))
-      .filter((layer) => layer.img);
-    if (!layers.length) return;
-
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let active = false;
-    let queued = false;
-
-    const draw = () => {
-      queued = false;
-      if (!active) return;
-      const mid = window.innerHeight / 2;
-      layers.forEach(({ band, img }) => {
-        const rect = band.getBoundingClientRect();
-        /* +1 when the band sits below the fold, -1 once it has passed above. */
-        const progress =
-          (rect.top + rect.height / 2 - mid) / (mid + rect.height / 2);
-        const shift = Math.max(-1, Math.min(1, progress)) * 10;
-        img.style.transform = `translate3d(0, ${shift}%, 0)`;
-      });
-    };
-
-    const queue = () => {
-      if (queued || !active) return;
-      queued = true;
-      window.requestAnimationFrame(draw);
-    };
-
-    const apply = () => {
-      active = desktop.matches && !reduced.matches;
-      if (!active) {
-        layers.forEach(({ img }) => {
-          img.style.transform = "";
-        });
-        return;
-      }
-      queue();
-    };
-
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", apply, { passive: true });
-    if (desktop.addEventListener) {
-      desktop.addEventListener("change", apply);
-      reduced.addEventListener("change", apply);
-    }
-    apply();
-  })();
-</script>
