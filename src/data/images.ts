@@ -48,16 +48,16 @@ export const images = {
   // Industry category tiles — flat brand-tint placeholders, one per sector.
   // Replace by overwriting the file in `public/images/placeholders/`
   // (same name, 800×800), never by editing this map.
-  industryBeautyPersonalCare:
-    "/images/placeholders/industry-beauty-personal-care.webp",
-  industryFoodBeverage: "/images/placeholders/industry-food-beverage.webp",
-  industryElectronics: "/images/placeholders/industry-electronics.webp",
-  industryHouseholdGoods:
-    "/images/placeholders/industry-household-goods.webp",
+  industryCosmetic: "/images/placeholders/industry-cosmetic.webp",
+  industryVapeCbd: "/images/placeholders/industry-vape-cbd.webp",
+  industryFoodBakery: "/images/placeholders/industry-food-bakery.webp",
   industryJewelryEyewear: "/images/placeholders/industry-jewelry-eyewear.webp",
-  industryPharmacy: "/images/placeholders/industry-pharmacy.webp",
-  industryPetSupplies: "/images/placeholders/industry-pet-supplies.webp",
-  industryECigarette: "/images/placeholders/industry-e-cigarette.webp",
+  industryPhoneTech: "/images/placeholders/industry-phone-tech.webp",
+  industryCollectiblesToy:
+    "/images/placeholders/industry-collectibles-toy.webp",
+  industryRetailPop: "/images/placeholders/industry-retail-pop.webp",
+  industryTradeShowOffice:
+    "/images/placeholders/industry-trade-show-office.webp",
 
   // Lockable acrylic lighter cabinet, 4 real product shots (4:3)
   productLighterCase1:

@@ -42,8 +42,8 @@ export const products: Product[] = [
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
     industrySlugs: [
-      "e-cigarette-displays",
-      "household-goods-displays",
+      "vape-cbd-displays",
+      "retail-pop-displays",
       "jewelry-eyewear-displays",
     ],
     description:
@@ -87,7 +87,11 @@ export const products: Product[] = [
     name: "Wholesale 4-Tier Acrylic Floor Display Stand with Backlit Header - Custom Retail Merchandiser",
     categorySlug: "floor-standing-displays",
     categoryName: "Floor-Standing Displays",
-    industrySlugs: ["electronics-displays", "beauty-personal-care-displays"],
+    industrySlugs: [
+      "phone-tech-displays",
+      "cosmetic-displays",
+      "collectibles-toy-displays",
+    ],
     description:
       "A 1.8 m freestanding acrylic floor display with four adjustable shelves, black side panels and a backlit header, built to present a mixed retail range in the aisle — concealed cable routing, ±1 mm shelf fit and knock-down export packing.",
     overview:
@@ -130,9 +134,9 @@ export const products: Product[] = [
     categorySlug: "pvc-foam-board-displays",
     categoryName: "PVC Foam Board Displays",
     industrySlugs: [
-      "food-beverage-displays",
-      "household-goods-displays",
-      "beauty-personal-care-displays",
+      "food-bakery-displays",
+      "retail-pop-displays",
+      "trade-show-office-displays",
     ],
     description:
       "A printed PVC foam board floor display for seasonal promotions and retail rollouts — full-color UV print, a double-wall reinforced base, through-cut shelf slots and flat-packed cartons that cut freight cost.",

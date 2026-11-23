@@ -82,11 +82,11 @@ no component or data change.
 | `factory-strength-2.webp` | `placeholderFactoryStrength2` | Home — Factory strength, right column photo above the four key figures | 1200×900 (4:3) |
 | `factory-manufacturing.webp` | `placeholderFactoryManufacturing` | Home — Factory manufacturing, right card beside the capability chips | 1200×900 (4:3) |
 | `process-01.webp` … `process-06.webp` | `placeholderProcess01` … `placeholderProcess06` | Home — Production process cards, image on top of each step (`orderSteps[].image`) | 800×600 (4:3) |
-| `industry-beauty-personal-care.webp` … `industry-e-cigarette.webp` (8 files) | `industryBeautyPersonalCare` … `industryE-cigarette` → `images.ts` | Industry category tiles — home (`ProductCategories`), mega menu, each `/pop-retail-displays/[slug]/` industry listing (OG image) | 800×800 (1:1) |
+| `industry-cosmetic.webp` … `industry-trade-show-office.webp` (8 files) | `industryCosmetic` … `industryTradeShowOffice` → `images.ts` | Industry category tiles — home (`ProductCategories`), mega menu, each `/pop-retail-displays/[slug]/` industry listing (OG image) | 800×800 (1:1) |
 
-The eight industry placeholder files, one per sector (`beauty-personal-care`,
-`food-beverage`, `electronics`, `household-goods`, `jewelry-eyewear`,
-`pharmacy`, `pet-supplies`, `e-cigarette`), follow the same rule as above:
+The eight industry placeholder files, one per sector (`cosmetic`, `vape-cbd`,
+`food-bakery`, `jewelry-eyewear`, `phone-tech`, `collectibles-toy`, `retail-pop`,
+`trade-show-office`), follow the same rule as above:
 **overwrite the file with the same name** to drop in real photography — same
 size as the display-style tiles, so no component or data change is needed.
 The old `industry-skincare.webp` file is retained but no longer referenced
