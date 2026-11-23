@@ -50,6 +50,14 @@ export function getStaticPaths() {
 
 const props: Props = Astro.props;
 
+/**
+ * "Cosmetics & Beauty Displays" → "Cosmetics & Beauty".
+ * Category names already end in "Displays"; concatenating them with the
+ * "Display Stands for" prefix would otherwise repeat the word.
+ */
+const sectorName = (name: string): string =>
+  name.replace(/\s+Displays?$/i, "");
+
 const meta =
   props.kind === "product"
     ? {
@@ -59,7 +67,7 @@ const meta =
       }
     : props.kind === "industry"
       ? {
-          title: `Display Stands for ${props.category.name}`,
+          title: `Display Stands for ${sectorName(props.category.name)}`,
           description: props.category.description,
           image: props.category.image,
         }
@@ -84,7 +92,7 @@ const listing =
       }
     : props.kind === "industry"
       ? {
-          title: `Display Stands for ${props.category.name}`,
+          title: `Display Stands for ${sectorName(props.category.name)}`,
           subtitle: `${props.category.description} The builds below are starting points for this sector, not stock — we re-size, re-print and re-finish them for your planogram.`,
           breadcrumbs: [
             { label: "POP Retail Displays", href: "/pop-retail-displays/" },
