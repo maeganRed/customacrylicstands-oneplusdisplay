@@ -74,50 +74,51 @@ export const site = {
    * split the enquiry.
    */
   hero: {
-    ctaNote: "Sample in 2 days · Bulk in 12–15 days · 100 sets minimum",
+    ctaNote:
+      "Free 3D render in 24h · Sample in 2 days · Bulk in 12–15 days · MOQ 100 sets",
     slides: [
       {
-        badge: "One Plus Display · Custom display stand manufacturer since 2013",
-        titleLine1: "Custom Acrylic Display Stands",
-        titleLine2: "Factory-Direct · MOQ 100 Sets",
+        badge: "One Plus Display · Direct Custom Display Factory Since 2013",
+        titleLine1: "Custom Acrylic & PVC Display Stands",
+        titleLine2: "Factory-Direct One-Stop Service · MOQ 100 Sets",
         qualifiers: [],
         highlights: [],
         description:
-          "One Plus Display designs, samples and mass-produces every stand in our own factory in Dongguan.",
+          "Bring us your product and launch date. We handle 3D design, sampling, bulk production, and global shipping from our own Dongguan factory.",
         primaryCta: {
-          label: "Get a Free 3D Design & Quote",
+          label: "Get Your Free 3D Design & Quote",
           href: "/contact/",
         },
         image: images.heroBg01,
       },
       {
-        badge: "One Plus Display · In-house design team, sample in 2 days",
-        titleLine1: "See It Before You Build It",
+        badge: "One Plus Display · In-House Engineering · 2-Day Prototyping",
+        titleLine1: "See Your Display Before You Order",
         /* Lead with the design-and-sample offer: surface finishes are a
            post-enquiry detail, while "24h 3D + 2-day sample" cuts the risk of
            a first order and echoes the customization / order-terms sections.
            The finishing keywords stay in the description below. */
-        titleLine2: "Free 3D Design in 24 Hours · Sample in 2 Days",
+        titleLine2: "Free 3D Render in 24 Hours · Physical Sample in 2 Days",
         qualifiers: [],
         highlights: [],
         description:
-          "Cast acrylic, cut, bent and diamond-polished in our own Dongguan line — clear, frosted, black or Pantone-matched. Send your size and artwork and we return a 3D render, then a physical sample you can hold.",
+          "We cut, bend, and diamond-polish cast acrylic in-house—clear, frosted, black, or Pantone-matched. Send your dimensions and artwork, and we will send a free 3D render first, then a real sample to test in your hands.",
         primaryCta: {
-          label: "Get My Free 3D Design",
+          label: "Claim My Free 3D Design",
           href: "/contact/",
         },
         image: images.heroBg02,
       },
       {
-        badge: "One Plus Display · PVC foam board, printed full color",
-        titleLine1: "PVC Foam Board Displays",
-        titleLine2: "Printed Edge to Edge · Ships Flat",
+        badge: "One Plus Display · Direct UV Print · Flat-Pack Ready",
+        titleLine1: "Custom PVC Foam Board Displays",
+        titleLine2: "Full-Color Edge-to-Edge Print · Ships Flat to Cut Freight",
         qualifiers: [],
         highlights: [],
         description:
-          "Full-color UV print on rigid foam board, shipped flat to cut freight.",
+          "Rigid, lightweight foam board with direct UV printing. Flat-packed to reach a 90%+ container load rate and lower your shipping cost.",
         primaryCta: {
-          label: "Request a Quote",
+          label: "Get a Factory Quote",
           href: "/contact/",
         },
         image: images.factoryPvcProcess,

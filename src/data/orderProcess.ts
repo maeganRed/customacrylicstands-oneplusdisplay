@@ -21,8 +21,8 @@ export const orderProcessIntro =
 export const orderSteps: OrderStep[] = [
   {
     step: "01",
-    title: "Send the Brief",
-    text: "Send the product photo, its size and weight, the shelf it stands on and the target quantity. Reference images or a sketch help; a full drawing is not required.",
+    title: "Share Your Brief",
+    text: "Send your product photos, dimensions, weight, shelf space, and target quantity. A quick sketch or reference photo is enough—no formal CAD needed.",
     bullets: [
       "No account or deposit to start",
       "Material advice included — acrylic or PVC foam board",
@@ -33,8 +33,8 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "02",
-    title: "Get the 3D Render and Quote",
-    text: "The structure, material and shelf load are worked out against your product, and a 3D render comes back with an itemised quotation for your quantity.",
+    title: "Get Your Free 3D Render & Quote",
+    text: "Within 24 hours, our engineers calculate shelf load and materials, then send back a free 3D render and a clear, itemized quote.",
     bullets: [
       "Free 3D render in 24 hours",
       "MOQ 100 sets per design, quotation valid 7 days",
@@ -45,8 +45,8 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "03",
-    title: "Sign the Drawing",
-    text: "Dimensions, artwork and finishing are confirmed on paper. The signed drawing becomes the reference every unit in the run is checked against.",
+    title: "Approve the Final Drawing",
+    text: "We revise the dimensions, graphics, and finishes free of charge until you sign off. Your signed drawing locks in the exact production standard.",
     bullets: [
       "Render revised until you approve the structure",
       "Pantone references confirmed before printing",
@@ -57,8 +57,8 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "04",
-    title: "Approve the Sample",
-    text: "A pre-production sample is built on the line, not in a separate workshop, and shipped for sign-off. The approved unit becomes the inspection reference.",
+    title: "Test Your 2-Day Sample",
+    text: "We build your physical sample on our main production line and ship it for hands-on approval. That approved unit becomes our QC benchmark.",
     bullets: [
       "Sample built in 2 days for standard structures",
       "Sample fee about US$100, refunded at 100 sets",
@@ -69,8 +69,8 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "05",
-    title: "Run the Batch",
-    text: "Printing, cutting, bending, polishing, bonding and assembly run against the signed sample, with dimensional checks at each stage.",
+    title: "Mass Production & QC",
+    text: "UV printing, cutting, bending, diamond polishing, and assembly run to ±1 mm tolerance, with dimensional checks at every single station.",
     bullets: [
       "12–15 days on our own factory floor",
       "Dimensional checks held to ±1 mm",
@@ -81,8 +81,8 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "06",
-    title: "Ship and Roll Out",
-    text: "The packed batch is tested, photographed and loaded, with splits scheduled to match your store or warehouse rollout.",
+    title: "Pack, Ship & Roll Out",
+    text: "We load-test, photograph, and pack your order for 90%+ container efficiency, then ship FOB, CIF, or DDP—with split deliveries to match your rollout.",
     bullets: [
       "Cartons or wooden crates with corner protection",
       "Load, drop and transport checks filmed and shared",

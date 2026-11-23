@@ -5,7 +5,6 @@ import type {
   SpecItem,
   Stat,
 } from "../types";
-import { site } from "./site";
 import { images } from "./images";
 import { categories } from "./categories";
 
@@ -51,17 +50,17 @@ export const homeFactoryImage: GalleryImage = {
  * figures are the only place these parameters appear on the home page.
  */
 export const homeFacts = {
-  eyebrow: "Order terms",
-  title: "Built to Your Spec, **Delivered on Schedule**",
+  eyebrow: "CLEAR ORDER TERMS",
+  title: "Built to Your Exact Spec, **Delivered on Your Launch Date**",
   subtitle:
-    "The same four terms hold on every order — from a 100-set trial run to a full-season programme.",
+    "Whether you need a 100-set test run or a nationwide rollout, you get the exact same factory terms and production standards.",
   image: images.heroBg03,
   alt: "Laser cutter and vibratory knife cutting printed display components on the factory floor",
   stats: [
-    { value: "±1 mm", label: "Cut and drill tolerance" },
-    { value: "100", label: "Sets per design, MOQ" },
-    { value: "2 days", label: "Sample built, photo + video" },
-    { value: "12–15 days", label: "Bulk production" },
+    { value: "±1 mm", label: "CUT & DRILL TOLERANCE" },
+    { value: "100 sets", label: "MINIMUM ORDER (MOQ)" },
+    { value: "2 days", label: "SAMPLE WITH PHOTO & VIDEO" },
+    { value: "12–15 days", label: "BULK PRODUCTION LEAD TIME" },
   ],
 };
 
@@ -70,10 +69,11 @@ export const homeFacts = {
  * brand footprint: the six marks, one sentence and the link for copies.
  */
 export const homeCertifications = {
-  eyebrow: "Certifications & Compliance",
-  title: "**Retail-Ready Compliance.** Zero Hold-Ups at Customs or Store Audits.",
+  eyebrow: "CERTIFICATIONS & COMPLIANCE",
+  title:
+    "**Retail-Ready Compliance.** Pass Store Audits and Customs Without Delay.",
   subtitle:
-    "From global retail chains to boutique rollouts, your custom acrylic and PVC displays arrive fully backed by international safety and ethical manufacturing standards. Get audit-ready documentation with your quote — so you launch on schedule, without compliance bottlenecks.",
+    "Selling into major retail chains requires strict paperwork. Our displays meet international safety, material, and ethical factory standards—and we send audit-ready certificates right with your quote so your launch stays on track.",
 };
 
 /**
@@ -83,10 +83,10 @@ export const homeCertifications = {
  * so the list is never written twice.
  */
 export const homeBrandFootprint = {
-  eyebrow: "Brand footprint",
-  title: "**Our Displays Stand in Stores Around the World**",
+  eyebrow: "GLOBAL BRAND FOOTPRINT",
+  title: "**Trusted by Retail Brands** on Store Shelves Worldwide",
   subtitle:
-    "We manufacture display stands for well-known retail and FMCG brands — including Fortune 500 names — and they are stocked in stores and on shelves worldwide.",
+    "From Fortune 500 FMCG leaders to fast-growing retail chains, global buyers rely on our factory to put their products front and center in stores across North America, Europe, and Australia.",
 };
 
 /**
@@ -101,73 +101,73 @@ export const homeBrandFootprint = {
 export const homeSections = {
   /** 02 — design, sampling and production as three capability cards */
   customization: {
-    title: "**Design, Sampling and Production** — All in One Factory",
+    title: "**Design, Sampling, and Bulk Production** — All Under One Roof",
     subtitle:
-      "From structural design to sample validation to volume production, every step happens on our own floor.",
+      "No middlemen and no outsourced workshops. Every stage of your display project runs on our own factory floor.",
     cta: {
-      label: "Start Your Custom Display",
+      label: "Start Your Custom Display Project",
       href: "/contact/",
     },
   },
   /** 02 — the eight display stand types, directly under the hero */
   categories: {
-    title: "**Custom Display Stand Types** We Manufacture",
+    title: "**Custom Retail Display Stands** We Build for Your Brand",
     subtitle:
-      "Reference builds, not stock items — each one re-drawn to your product, your shelf and your planogram. MOQ 100 sets.",
+      "Every stand is engineered from scratch to fit your product, shelf space, and planogram—never pulled from generic stock. MOQ 100 sets per design.",
     cta: {
-      label: "Browse all display stand types",
+      label: "Explore all custom display types",
       href: "/pop-retail-displays/",
     },
   },
   /** 03b — the eight retail sectors we build for */
   industries: {
-    title: "**Who We Build For**: Eight Retail Sectors",
+    title: "**Retail Sectors We Serve**: Engineered for How Your Products Sell",
     subtitle:
-      "Display stands we build for cosmetics and beauty, vape and smoke shops, food and bakery, jewelry and eyewear, phone and tech, collectibles and TCG, retail POP and trade show brands.",
+      "We build custom displays tailored to the shelf rules, weight loads, and shopper habits of eight core retail industries.",
   },
   /** 04 — the featured builds */
   products: {
-    title: "**Wholesale Custom Display Stands** Built to Your Spec",
+    title: "**Custom Wholesale Display Stands** Built for Real Retail Programs",
     subtitle:
-      "Three builds from live retail programmes, not catalogue pages: every dimension, material, finish and print was drawn for one product. That is why the sample matches the render.",
-    cta: { label: "Request a Quote", href: "/contact/" },
+      "These are real builds from active store rollouts, not catalog templates. We engineer every dimension, material thickness, and print finish around your exact SKU—so your bulk order matches the approved sample.",
+    cta: { label: "Request a Custom Quote", href: "/contact/" },
   },
   /** 05c — the link under the certification marks */
   certifications: {
-    cta: { label: "Get Audit-Ready Certificate Pack", href: "/contact/" },
+    cta: { label: "Download Audit-Ready Certificate Pack", href: "/contact/" },
   },
   /** 05 — the process from idea to shelf, plus the factory tour */
   process: {
-    title: "From Your Idea to **Their Store Shelf**",
+    title: "From Your Rough Idea to **Their Retail Shelf**",
     subtitle:
-      "One team handles design, sampling, production and freight — no handoffs between suppliers.",
+      "Tell us what you want to display. Our team handles engineering, sampling, mass production, and export shipping step by step.",
     cta: { label: "See the Full Order Process", href: "/order-process/" },
   },
   /** 06b — the real factory tour, embedded from YouTube */
   video: {
-    title: "Walk the Floor Before You Place the Order",
+    title: "Walk Our Factory Floor Before You Order",
     subtitle:
-      "Cutting, bending, UV printing, assembly and inspection, filmed on our floor — not stock footage.",
+      "See our real CNC cutting, bending, UV printing, assembly, and QC lines in Dongguan—real floor footage, never stock video.",
     cta: { label: "Watch More Factory Videos", href: "/videos/" },
   },
   /** 07 — customer programmes */
   cases: {
-    title: "**Displays Built to Sell Your Product**: Custom Display Case Studies",
+    title: "**Displays Engineered to Lift Sales**: Real B2B Case Studies",
     subtitle:
-      "1,200 floor stands for a US electronics brand, 3,500 shelf units for a German drugstore chain, 800 lockable cases for an Australian liquor group. Outcome percentages come from the client, not an independent audit.",
-    cta: { label: "Read all case studies", href: "/case-studies/" },
+      "1,200 floor stands for a US electronics brand, 3,500 aisle units for a German drugstore chain, and 800 lockable cabinets for an Australian liquor group. Sales and visibility results are reported directly by our clients.",
+    cta: { label: "Explore all case studies", href: "/case-studies/" },
   },
   /** 08 — customer feedback */
   testimonials: {
-    title: "**What Our Clients Say**",
+    title: "**What Retail Buyers Say** About Working With Us",
     subtitle:
-      "Feedback from buyers who placed a first order and came back for the next one.",
+      "Real feedback from procurement and brand teams who started with a test order and stayed for their seasonal rollouts.",
   },
   /** 09 — industry insights */
   insights: {
-    title: "**Display Stand Buying Guides**: Material, Structure, Freight and Restocking",
+    title: "**Custom Display Buying Guides**: Materials, Freight & Store Durability",
     subtitle:
-      "Material choice, structure, freight and what survives a weekly restock in store.",
+      "Practical factory insights on material selection, order timelines, export packing, and building stands that survive weekly restocking.",
     cta: { label: "Display manufacturing guides", href: "/news/" },
   },
 };
@@ -178,37 +178,36 @@ export const homeSections = {
  * are gone; each reason is one title plus one sentence.
  */
 export const homeWhy = {
-  title:
-    "**Why Choose One Plus Display**: Display Stand Manufacturing Since 2013",
+  title: "**Why Retail Brands Choose One Plus Display** Since 2013",
   intro:
-    "Every order follows the same project path: brief → design → sample → production → delivery.",
+    "You get one accountable team from your first sketch to final delivery—with zero supplier handoffs.",
   points: [
     {
-      title: "Full Ownership from Brief to Production",
-      body: "Send drawings and we build to them; send only an idea and we design the structure and recommend materials.",
+      title: "Complete Turnkey Ownership",
+      body: "Have CAD drawings? We build to exact spec. Only have a rough idea? Our engineers design the structure and recommend the best materials for your budget.",
     },
     {
-      title: "Sample First, Confirm Before Volume",
-      body: "A physical sample confirms structure, size and finish, which removes most rework risk from the batch.",
+      title: "Zero-Surprise Sampling",
+      body: "You approve a real physical sample made on our production line before we run the batch, eliminating costly rework and fit issues.",
     },
     {
-      title: "Multiple Materials, One Supplier",
-      body: "Acrylic and PVC foam board, combined where the design needs it, quoted and produced by one team.",
+      title: "Acrylic & PVC Combined in One Place",
+      body: "Mix cast acrylic and PVC foam board in a single display without managing two vendors—one quote, one production line, one shipment.",
     },
     {
-      title: "Quality and Delivery Managed",
-      body: "In-process checks, pre-shipment inspection, export packing and shipping arranged to your schedule.",
+      title: "Managed Quality & Global Freight",
+      body: "We handle in-process QC, export-grade flat-pack or crate packing, and FOB, CIF, or DDP shipping straight to your distribution center.",
     },
   ],
 };
 
 /** The four large figures under the Why points */
 export const homeWhyStats: Stat[] = [
-  { value: "13+", label: "Years manufacturing" },
-  { value: "23,000 m²", label: "Own factory" },
-  { value: "350,000+", label: "Displays a month" },
+  { value: "13+", label: "YEARS IN MANUFACTURING" },
+  { value: "23,000 m²", label: "OWN FACTORY FLOOR" },
+  { value: "350,000+", label: "MONTHLY CAPACITY" },
   // [VERIFY] HP-06 98.6% on-time delivery — replace with the rate from the shipping ledger
-  { value: "98.6%", label: "On-time delivery" },
+  { value: "98.6%", label: "ON-TIME DELIVERY RATE" },
 ];
 
 /* --------------------------------------------------------------------------
@@ -225,27 +224,27 @@ export interface CustomizationRow {
 
 export const homeCustomizationRows: CustomizationRow[] = [
   {
-    label: "Design",
-    title: "Concept, Structure and Graphic Design",
-    body: "We assess structure, load and manufacturability against your product and channel, then issue production-ready drawings and a material plan. Graphic design for print is included.",
+    label: "01 · DESIGN",
+    title: "Structural & Graphic Engineering",
+    body: "We calculate shelf load, structure, and material costs around your product and store channel, then deliver production-ready drawings. Print-ready graphic layout support is included.",
     image: {
       src: images.placeholderProcess02,
       alt: "3D render of a custom acrylic display stand beside its itemized factory quotation",
     },
   },
   {
-    label: "Sampling",
-    title: "Sample First, Confirm Before Volume",
-    body: "A 3D render plus a physical sample, usually within 2 days, confirms structure, dimensions and finish. Problems are solved at the sample stage, not in the batch.",
+    label: "02 · SAMPLING",
+    title: "2-Day Sample Before Bulk Runs",
+    body: "Validate the structure, size, and finish with a 24-hour 3D render and a 2-day physical sample. We catch and fix every detail before mass production starts.",
     image: {
       src: images.aboutLaminating,
       alt: "One Plus Display sample room holding approved custom display prototypes",
     },
   },
   {
-    label: "Production",
-    title: "Volume Runs on Our Own Line",
-    body: "23,000 m² plant, 350,000+ displays a month, with in-process checks and pre-shipment inspection to keep the batch consistent with the approved sample.",
+    label: "03 · PRODUCTION",
+    title: "High-Volume In-House Output",
+    body: "Our 23,000 m² facility produces 350,000+ displays per month. Strict in-line checks and pre-shipment inspections ensure every carton matches your signed sample.",
     image: {
       src: images.factory,
       alt: "Cutting and printing equipment running on the One Plus Display factory floor",
@@ -283,9 +282,9 @@ export const videosPageCta = {
    -------------------------------------------------------------------------- */
 
 export const homeFaqTitle =
-  "**Custom Display Stand Manufacturer** FAQ: MOQ, Samples and Delivery";
+  "**Custom Display Stand Manufacturer** FAQ: MOQ, Samples, Pricing & Shipping";
 export const homeFaqSubtitle =
-  "The questions buyers send before the first purchase order — MOQ, shelf load, sampling, lead times, materials, print, packing, certifications, shipping.";
+  "Straight answers to the questions B2B buyers ask before placing a purchase order—from MOQ and shelf load to lead times and global delivery.";
 
 /**
  * Full home page FAQ, merged to fifteen items: overlapping design, material
@@ -297,100 +296,97 @@ export const homeFaqSubtitle =
  */
 export const homeFaq: FaqItem[] = [
   {
-    question: "Are you a manufacturer or a trading company?",
+    question: "Are you a direct factory or a trading company?",
     answer:
-      "One Plus Display is a factory-based display manufacturer: we own the cutting, bending, printing, assembly and inspection equipment and run every step in our 23,000 m² plant. Brands and retail chains coordinate directly with our production team, and agencies and trading companies bring us their client programs on the same terms — factory pricing, factory lead times, and an engineer who can change the drawing before production.",
+      "One Plus Display is a direct display stand manufacturer in Dongguan, China, operating a 23,000 m² facility since 2013. We own all cutting, bending, UV printing, assembly, and QC equipment in-house. Brands, retail chains, and agencies work directly with our engineers for factory pricing, faster drawing revisions, and direct production control.",
   },
   {
-    question:
-      "What types of custom display stands can you manufacture, and in what sizes?",
+    question: "What types and sizes of custom display stands do you manufacture?",
     answer:
-      "Countertop displays, floor-standing units, pegboard and hook displays, lockable cabinets, LED-lighted units and PVC foam board stands. Dimensions and internal structures are customized to your product size, packaging and shelf — nothing comes from a catalogue size. One sheet prints and cuts up to 1.2 × 2.4 m; larger units are designed assemblies with stability evaluated as part of the design.",
+      "We manufacture custom countertop displays, floor-standing units, pegboard and hook stands, lockable cabinets, LED-lighted displays, and PVC foam board stands. Every unit is built to your exact product dimensions and shelf planogram—never stock sizes. Single sheets print and cut up to 1.2 × 2.4 m, and larger displays are engineered as stable, modular assemblies.",
   },
   {
-    question: "Can you design a display if I only have an idea?",
+    question: "Can you design a custom display if I only have a rough idea?",
     answer:
-      "Yes. We work from your drawings, reference images, product samples or just a brief. Our design team returns a free 3D render in 24 hours and revises the structure until you sign off.",
+      "Yes. Just send your product photos, dimensions, weight, or a reference sketch. Our in-house design team will send you a free 3D render within 24 hours and revise the structure at no cost until you sign off.",
   },
   {
-    question: "What information do you need to provide a quotation?",
+    question: "What details do you need to send a quote?",
     answer:
-      "Product photos or drawings, display dimensions, material requirements, logo or artwork files, estimated quantity and destination country. Editable artwork speeds up print preparation; the more detail you send, the more accurate the quotation, which usually comes back in 24 hours.",
+      "Send your product photos or drawings, display dimensions, preferred material (acrylic, PVC foam board, or both), logo/artwork files, estimated quantity, and destination country. Editable artwork speeds up print setup, and we typically return a detailed line-item quote within 24 hours.",
   },
   {
     question: "What is your minimum order quantity (MOQ)?",
     answer:
-      "100 sets per design, for both acrylic and PVC foam board builds. We supply wholesale and bulk business orders only, so we do not take single-unit or retail orders.",
+      "Our MOQ is 100 sets per design for both cast acrylic and PVC foam board displays. We are a B2B wholesale factory and do not accept single-unit or retail orders.",
   },
   {
-    question: "Can I order a sample before placing a bulk order?",
+    question: "Can I order a physical sample before committing to a bulk order?",
     answer:
-      "Yes. Sample development can be arranged for most custom display projects. The sample cost is around US$100 for mainstream builds and is refunded once your order reaches 100 sets.",
+      "Yes. We recommend approving a physical sample before mass production. Standard samples cost around US$100, and we refund the full sample fee once your bulk order reaches 100 sets.",
   },
   {
-    question: "How long does it take to make a sample?",
+    question: "How fast can you make a custom sample?",
     answer:
-      "2 days for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer, and we say so before you commit.",
+      "Standard acrylic or PVC foam board samples take 2 days after you approve the dimensions and artwork. Complex units with locks, LED lighting, or multi-part bonding take slightly longer, and we confirm the exact timeline before you pay.",
   },
   {
-    question: "How long does mass production take?",
+    question: "How long does bulk production take?",
     answer:
-      "12–15 days after the sample is approved and the deposit is received. The window covers printing, cutting, edge finishing, bonding, assembly, inspection and packing, because every step runs on our own floor.",
+      "Bulk production takes 12–15 days after sample approval and deposit receipt. Because UV printing, cutting, polishing, bonding, inspection, and packing all happen on our own factory floor, we keep your schedule tight and predictable.",
   },
   {
     // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-    question: "How much weight can each shelf hold?",
+    question: "How much weight can each display shelf hold?",
     answer:
-      "Standard shelves are rated at 20–55 kg (44–121 lb) each, depending on span, material and thickness. The rating is set with the drawing, not after it: heavier product or a longer span gets a thicker sheet, a folded base or a centre spine. Ask for the load test sheet with your quote.",
+      "Standard shelves are engineered to hold 20–55 kg (44–121 lb) each, depending on shelf span, material, and thickness. We calculate load capacity during the 3D design stage—adding thicker sheets, folded bases, or center spines for heavier items—and provide a load test sheet with your quote.",
   },
   {
-    question: "Do the displays arrive assembled or flat-packed?",
+    question: "Do displays ship flat-packed or pre-assembled?",
     answer:
-      "Both ways, and the choice is made at the drawing. Flat-packed is the default for export because it cuts freight and reaches a container load rate above 90%; a flat-packed unit assembles in under three minutes with no tools. Assembled units ship in wooden crates with foam blocking where store labour is not available.",
+      "We offer both, decided during the drawing stage. Flat-pack is the default for export because it lowers freight costs, reaches a 90%+ container load rate, and assembles in under 3 minutes without tools. If your stores lack assembly staff, we ship pre-assembled units in foam-lined wooden crates.",
   },
   {
-    question: "Can you print our logo and brand graphics on acrylic displays?",
+    question: "Can you print our brand logo and full-color graphics on acrylic and PVC?",
     answer:
-      "Yes. We print direct to acrylic and PVC foam board on UV flatbeds and check colors against Pantone references. Branding options are confirmed against your artwork and the selected production method before the run starts.",
+      "Yes. We run direct-to-substrate UV flatbed printers for both cast acrylic and PVC foam board, matching colors to your Pantone references. We confirm all branding placement and print finishes on your drawing before production begins.",
   },
   {
-    question:
-      "Which materials and thicknesses do you work with — acrylic, PVC foam board, or both?",
+    question: "Do you work with acrylic, PVC foam board, or a mix of both?",
     answer:
-      "Cast acrylic and PVC foam board, separately or combined in one unit — acrylic shelves or headers on a foam board body is a common mix. Thickness is selected against the structure, product weight and load: tell us what the stand has to carry and we recommend the specification.",
+      "We work with cast acrylic and PVC foam board—individually or combined in one display. Mixing a sturdy PVC foam board body with clear acrylic shelves or headers is a popular way to balance visual appeal and budget. Tell us your product weight and display goal, and we will recommend the right thickness.",
   },
   {
-    question: "Do you support bulk production for retail chains and brands?",
+    question: "Can you handle high-volume rollouts for retail chains?",
     answer:
-      "Yes. We provide custom manufacturing and bulk production for brands, wholesalers and retail programs, running more than 350,000 stands a month and splitting large rollouts into scheduled drops.",
+      "Yes. Our 23,000 m² factory produces over 350,000 displays per month for global brands and retail chains. We also support phased production and split shipments to match your regional warehouse or store rollout schedule.",
   },
   {
     // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
-    question: "How do you ensure product quality?",
+    question: "How do you guarantee quality across a bulk order?",
     answer:
-      "Five full-time inspectors run three gates: incoming material inspection, in-line checks at cutting, bending and assembly, and pre-shipment tests on the packed unit — load, drop and packing, sampled to ISO 2859-1. Results are photographed or filmed, filed under the batch number, and sent with the shipping documents.",
+      "Five full-time QC inspectors run three strict checkpoints: incoming material checks, in-line checks during cutting, bending, and assembly (±1 mm tolerance), and pre-shipment load, drop, and packing tests sampled to ISO 2859-1. We film and photograph every batch and send the report with your shipping documents.",
   },
   {
-    question: "Can you ship custom displays internationally?",
+    question: "Do you ship custom display stands internationally?",
     answer:
-      "Yes. Around half of our orders go to the United States, a fifth to Europe, a tenth to Australia, and the rest to the Middle East and other markets. We quote FOB, CIF or DDP, pack into cartons or wooden crates with corner protection at a container load rate above 90%, and supply export documents with every shipment.",
+      "Yes. Roughly half of our shipments go to the United States, 20% to Europe, 10% to Australia, and the rest to the Middle East and global markets. We quote FOB, CIF, or DDP, pack for 90%+ container utilization in export cartons or wooden crates, and handle all export documentation.",
   },
   {
-    // [VERIFY] HP-12 US$18–65 per set at 500+ — typical range pending the sales team's price matrix
-    question: "How much does a custom acrylic display stand cost?",
+    question: "How is the unit price of a custom display stand calculated?",
     answer:
-      "Most custom acrylic and PVC foam board displays fall between US$18 and US$65 per set at 500+ units, depending on size, material thickness, print coverage, fittings and packing. A 100-set test run sits at the upper end per unit. Send your product dimensions and target quantity for a line-item quote within 24 hours; the price is confirmed against artwork and the approved sample.",
+      "Unit pricing depends on display dimensions, material type and thickness, UV print coverage, hardware (such as locks or LEDs), packing method, and order volume—with unit costs dropping significantly as quantities scale from 100 sets to 1,000+ or 10,000+ sets. Send your product size and target quantity, and we will send a transparent, line-item quote within 24 hours.",
   },
   {
-    question: "Can I see an inspection report before ordering?",
+    question: "Can I review a quality inspection report before placing my order?",
     answer:
-      "Yes. Every batch's inspection sheet and test footage travel with the shipping documents, so you can judge exactly what a finished order comes with. Ask for a sample report together with your quotation and we will send one with the 3D render.",
+      "Yes. Every finished batch includes an inspection sheet plus load, drop, and packing videos. Just ask for a sample inspection report when you request your quote, and we will send it along with your free 3D render.",
   },
 ];
 
 /** Closing entry under the FAQ list */
 export const homeFaqCta = {
-  label: `Have a Different Question? Ask ${site.persona.name}.`,
+  label: "Have a Specific Project Question? Ask Jack Li Directly.",
   href: "/contact/",
 };
 
@@ -408,13 +404,14 @@ export interface HomeDefinition {
 }
 
 export const homeDefinition: HomeDefinition = {
-  title: "Factory-Direct **Acrylic Display Manufacturer** for Bulk B2B Orders",
+  title:
+    "Your One-Stop **Custom Display Stand Manufacturer** for Bulk B2B Orders",
   paragraph:
-    "We manufacture custom acrylic and PVC foam board display stands for brands, wholesalers and retail chains. One factory handles design, sampling and volume production, then ships FOB, CIF or DDP.",
-  terms: "100 sets per design · ±1 mm cut and drill · FOB, CIF or DDP",
+    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom cast acrylic and PVC foam board display stands for global brands, wholesalers, and retail chains. One team manages your structural design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+  terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
-    { label: "About our factory", href: "/about-us/" },
-    { label: "See the order process", href: "/order-process/" },
+    { label: "Tour our factory", href: "/about-us/" },
+    { label: "See how ordering works", href: "/order-process/" },
   ],
   cta: { label: "Request a Quote", href: "/contact/" },
 };
@@ -437,25 +434,25 @@ export const homeTierThumbnails: GalleryImage[] = [...categories]
   .map((category) => ({ src: category.image, alt: category.alt }));
 
 export const homeOffer = {
-  eyebrow: "Since 2013",
-  title: "**One-Stop Custom Display Stands**: Design, Sample, Production and Shipping",
+  eyebrow: "ZERO-RISK ORDERING SINCE 2013",
+  title:
+    "Your One-Stop Display Partner: **From Free 3D Design to Doorstep Delivery**",
   items: [
-    "Free 3D render in 24 hours — your dimensions, your artwork",
-    "Revisions until you sign the drawing, at no charge",
-    "Physical sample in 2 days, confirmed by photos and an assembly video",
-    "Load, drop and packing footage with every batch",
-    "Dieline template (AI or PDF) for your artwork team",
+    "Free 3D render within 24 hours, built to your exact product size and artwork",
+    "Unlimited free drawing revisions until you sign off on every detail",
+    "Physical sample in 2 days, backed by inspection photos and an assembly video",
+    "Load, drop, and packing test videos included with every bulk shipment",
   ],
-  tiersTitle: "Unit price falls as the run grows",
+  tiersTitle: "Scale Your Rollout, Lower Your Unit Cost",
   tiers: [
-    { label: "100–299 sets", value: "Test run" },
-    { label: "300–999 sets", value: "Regional rollout" },
-    { label: "1,000–9,999 sets", value: "Chain-wide rollout" },
-    { label: "10,000+ sets", value: "Lowest unit price" },
+    { label: "100–299 sets", value: "Market test run" },
+    { label: "300–999 sets", value: "Regional store rollout" },
+    { label: "1,000–9,999 sets", value: "Chain-wide retail program" },
+    { label: "10,000+ sets", value: "Best factory-direct unit rate" },
   ] satisfies SpecItem[],
   note:
-    "Send size, weight and quantity for a line-item quote — the load test sheet comes with it. One contact, one factory, one shipping schedule.",
-  cta: { label: "Request a Quote", href: "/contact/" },
+    "Send your product size, weight, and target quantity for a clear line-item quote—plus a shelf load test sheet. One dedicated contact, one factory, one reliable schedule.",
+  cta: { label: "Get Your Tiered Quote", href: "/contact/" },
 };
 
 /**
@@ -464,10 +461,11 @@ export const homeOffer = {
  * give the page a pause between the dense upper blocks and the offer below.
  */
 export const homeStatement = {
-  eyebrow: "One Plus Display · Dongguan, China · Since 2013",
-  title: "One factory. 23,000 m². Design, sample and production under one roof.",
+  eyebrow: "ONE PLUS DISPLAY · DONGGUAN, CHINA · SINCE 2013",
+  title:
+    "One factory. 23,000 m². Design, sampling, production, and shipping under one roof.",
   subtitle:
-    "Custom acrylic and PVC foam board display stands, made in-house and shipped FOB, CIF or DDP.",
+    "Custom cast acrylic and PVC foam board displays—built in-house and delivered FOB, CIF, or DDP straight to your warehouse.",
   image: images.aboutAcrylicLine,
   alt: "Assembly line at the One Plus Display factory in Dongguan",
 };
@@ -478,19 +476,20 @@ export const homeStatement = {
 
 // [VERIFY] HP-02 5,000+ brands served — replace with the customer count on file
 export const homeCta = {
-  title: "Get Your Custom Display Stand Proposal",
+  title: "Ready to Build Your Custom Display Stand?",
   description:
-    "Send your requirements, drawings or reference images. Our engineering team reviews feasibility and replies within one working day.",
+    "Send your product details, rough sketch, or reference photos today. Our engineering team will review feasibility and reply with a free 3D render and quote within 24 hours.",
   bullets: [
-    "Free 3D render in 24 hours",
-    "Revisions until you sign the drawing",
-    "Sample fee refunded at 100 sets",
-    "Load, drop and packing footage with every batch",
+    "Free 3D render delivered in 24 hours",
+    "Unlimited free drawing revisions until sign-off",
+    "Sample fee (~US$100) fully refunded at 100 sets",
+    "Load, drop, and packing test videos with every batch",
   ],
-  footnote: `Bulk B2B only · MOQ 100 sets · Factory-direct, shipped FOB, CIF or DDP · Your contact: ${site.persona.name}`,
-  primary: { label: "Request a Quote", href: "/contact/" },
+  footnote:
+    "B2B wholesale only · MOQ 100 sets per design · Factory-direct FOB, CIF, or DDP · Direct contact: Jack Li",
+  primary: { label: "Get My Free 3D Design & Quote", href: "/contact/" },
   secondary: {
-    label: "Email the Factory",
+    label: "Email Our Factory Team",
     href: "mailto:inquiry@oneplusdisplay.com",
   },
 };
