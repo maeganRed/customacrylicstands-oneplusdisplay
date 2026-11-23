@@ -41,7 +41,11 @@ export const products: Product[] = [
     name: "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet",
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
-    industrySlugs: ["e-cigarette-displays", "household-goods-displays"],
+    industrySlugs: [
+      "e-cigarette-displays",
+      "household-goods-displays",
+      "jewelry-eyewear-displays",
+    ],
     description:
       "Lockable acrylic cabinet with black side panels and a clear front door, built to merchandise lighter ranges and other small high-value impulse lines at the counter — four adjustable shelves, cam lock, polished edges.",
     overview:
