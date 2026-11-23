@@ -46,6 +46,26 @@ export const homeFactoryImage: GalleryImage = {
 };
 
 /**
+ * Order terms on a full-bleed factory band under the categories. The four
+ * figures are the only place these parameters appear on the home page.
+ */
+export const homeFacts = {
+  eyebrow: "Order terms",
+  title: "Built to Your Spec, **Delivered on Schedule**",
+  subtitle:
+    "The same four terms hold on every order — from a 100-set trial run to a full-season programme.",
+  image:
+    "/images/The%20manufacturing%20process%20of%20PVC%20foam%20board%20display%20stands%20in%20a%20factory.webp",
+  alt: "Worker applying printed graphics to rows of PVC foam board display stands on the factory floor",
+  stats: [
+    { value: "±1 mm", label: "Cut and drill tolerance" },
+    { value: "100", label: "Sets per design, MOQ" },
+    { value: "2 days", label: "Sample built, photo + video" },
+    { value: "12–15 days", label: "Bulk production" },
+  ],
+};
+
+/**
  * Certifications as a quiet hairline band between the definition and the
  * brand footprint: the six marks, one sentence and the link for copies.
  */

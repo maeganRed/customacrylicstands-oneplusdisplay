@@ -27,6 +27,7 @@ import {
   homeCustomizationRows,
   homeDefinition,
   homeFactoryImage,
+  homeFacts,
   homeFaq,
   homeFaqCta,
   homeFaqSubtitle,
@@ -217,6 +218,7 @@ const structuredData = {
 
 /** Same `**highlight**` convention as <SectionHeader />, for the direct-answer h2 */
 const definitionTitleSegments = homeDefinition.title.split(/\*\*(.+?)\*\*/g);
+const factTitleSegments = homeFacts.title.split(/\*\*(.+?)\*\*/g);
 const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 ---
 
@@ -238,12 +240,64 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       action={homeSections.categories.cta}
     />
 
-    <!-- 02b — Deal facts: one line, no cards -->
-    <section class="border-y border-gray-200 bg-white">
-      <div class="container-page py-5">
-        <p class="text-center text-sm font-medium text-gray-600">
-          100% Custom, ±1 mm · MOQ 100 sets · Sample in 2 days · Bulk in 12–15 days
+    <!-- 02b — Order terms: full-bleed factory band with four figures -->
+    <section
+      class="relative isolate overflow-hidden bg-gray-900"
+      aria-labelledby="order-terms"
+      data-parallax
+    >
+      <div class="parallax-media absolute inset-0 -z-10">
+        <img
+          src={homeFacts.image}
+          alt={homeFacts.alt}
+          width="1920"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+          class="h-[124%] w-full -translate-y-[12%] object-cover"
+        />
+      </div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/85 via-primary-950/75 to-gray-950/85 md:bg-gradient-to-r md:from-gray-950/85 md:via-primary-900/60 md:to-gray-950/50"></div>
+      <div class="container-page relative py-24 text-center md:py-32">
+        <p class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/70">
+          <span class="h-px w-10 bg-amber-300"></span>
+          {homeFacts.eyebrow}
         </p>
+        <h2
+          id="order-terms"
+          class="mx-auto mt-5 max-w-[900px] text-[32px] leading-[1.08] font-semibold tracking-tight text-white md:text-[52px]"
+        >
+          {
+            factTitleSegments.map((segment, index) =>
+              index % 2 === 1 ? (
+                <span class="text-primary-200">{segment}</span>
+              ) : (
+                segment
+              )
+            )
+          }
+        </h2>
+        <p class="mx-auto mt-5 max-w-[680px] text-base leading-relaxed text-white/75 md:text-lg">
+          {homeFacts.subtitle}
+        </p>
+        <dl class="mx-auto mt-14 grid max-w-[1080px] grid-cols-2 gap-y-10 md:mt-16 md:grid-cols-4 md:divide-x md:divide-white/15">
+          {
+            homeFacts.stats.map((stat, index) => (
+              <div
+                class="flex flex-col-reverse items-center gap-2 px-2"
+                data-animate
+                data-delay={index * 60}
+              >
+                <dt class="text-[11px] font-medium uppercase tracking-[0.18em] text-primary-200/90">
+                  {stat.label}
+                </dt>
+                <dd class="font-display text-4xl font-bold text-white md:text-5xl">
+                  {stat.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </section>
 
@@ -361,16 +415,19 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <section
       class="relative isolate overflow-hidden"
       aria-labelledby="statement"
+      data-parallax
     >
-      <img
-        src={homeStatement.image}
-        alt={homeStatement.alt}
-        width="1920"
-        height="1080"
-        loading="lazy"
-        decoding="async"
-        class="absolute inset-0 h-full w-full object-cover"
-      />
+      <div class="parallax-media absolute inset-0 -z-10">
+        <img
+          src={homeStatement.image}
+          alt={homeStatement.alt}
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+          class="h-[124%] w-full -translate-y-[12%] object-cover"
+        />
+      </div>
       <div
         class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/45 md:from-black/75 md:via-black/55 md:to-black/15"
       ></div>
@@ -686,3 +743,59 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
   <Footer />
 </BaseLayout>
+
+<script type="module" is:inline>
+  (() => {
+    /* Both full-bleed bands share one tiny controller. The image keeps its
+       CSS baseline offset (-12% of its own 124% height) at all times; JS only
+       adds a small transform on top, so no-JS / reduced-motion still cover. */
+    const layers = Array.from(document.querySelectorAll("[data-parallax]"))
+      .map((band) => ({ band, img: band.querySelector(".parallax-media img") }))
+      .filter((layer) => layer.img);
+    if (!layers.length) return;
+
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = false;
+    let queued = false;
+
+    const draw = () => {
+      queued = false;
+      if (!active) return;
+      const mid = window.innerHeight / 2;
+      layers.forEach(({ band, img }) => {
+        const rect = band.getBoundingClientRect();
+        /* +1 when the band sits below the fold, -1 once it has passed above. */
+        const progress =
+          (rect.top + rect.height / 2 - mid) / (mid + rect.height / 2);
+        const shift = Math.max(-1, Math.min(1, progress)) * 6;
+        img.style.transform = `translate3d(0, ${shift}%, 0)`;
+      });
+    };
+
+    const queue = () => {
+      if (queued || !active) return;
+      queued = true;
+      window.requestAnimationFrame(draw);
+    };
+
+    const apply = () => {
+      active = desktop.matches && !reduced.matches;
+      if (!active) {
+        layers.forEach(({ img }) => {
+          img.style.transform = "";
+        });
+        return;
+      }
+      queue();
+    };
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", apply, { passive: true });
+    if (desktop.addEventListener) {
+      desktop.addEventListener("change", apply);
+      reduced.addEventListener("change", apply);
+    }
+    apply();
+  })();
+</script>

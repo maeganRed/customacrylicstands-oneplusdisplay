@@ -49,6 +49,7 @@ original template.
 | `PVC Foam Board Displays.webp` | PVC Foam Board Displays style tile, `caseSupermarketMiddleEast`, `heroMediaPvc` | 1:1 tile + mega menu + hero media window (800×800) | Shared by the style tile and hero slide 3 |
 | `Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1-4.webp` | `AC-720` card + detail gallery, `caseLiquorAustralia`, `newsSampling`, `FactoryShowcase` slide 4 | 1:1 card / 4:3 gallery | Real product shots (front, door open, three-quarter, in-store). File names keep the marketplace title, so they contain spaces and `&` |
 | `about/factory-equipment-craft.webp` | `aboutUvPrinter` (About intro figure), `FactoryShowcase` slide 1, `newsMaterial` | 1:1 (`aspect-square`) | UV flatbed printer — first step for both acrylic and PVC panels |
+| `The manufacturing process of PVC foam board display stands in a factory.webp` | `homeFacts.image` (order-terms band) | 1920×1200 full-bleed, `object-cover` with parallax | Workers applying printed graphics to PVC foam board stands; referenced by its URL-encoded path because the file name contains spaces |
 | `about/factory-sample-room.webp` | `aboutLaminating` (PVC material card), `FactoryShowcase` slide 3, `newsPacking` | 4:3 | Automatic laminating machine finishing printed boards. The source file name said "sample room"; the photo shows the laminator |
 
 ## About page assets (`public/images/about/`)
