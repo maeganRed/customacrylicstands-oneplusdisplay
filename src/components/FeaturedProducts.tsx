@@ -33,7 +33,7 @@ export default function FeaturedProducts({
   tags,
   tagsLabel = "Display applications",
   align = "left",
-  cardCta = "Get A Quick Quote",
+  cardCta = "Get a Quick Quote",
 }: FeaturedProductsProps) {
   return (
     <section className="section" id="products">

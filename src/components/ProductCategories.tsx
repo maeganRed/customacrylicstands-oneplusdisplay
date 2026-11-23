@@ -82,7 +82,7 @@ export default function ProductCategories({
                     data-inquiry-product={style.name}
                     className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
                   >
-                    Get A Quick Quote
+                    Get a Quick Quote
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -127,7 +127,7 @@ export default function ProductCategories({
                       data-inquiry-product={industry.name}
                       className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
                     >
-                      Get A Quick Quote
+                      Get a Quick Quote
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>

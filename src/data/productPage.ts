@@ -160,7 +160,7 @@ export const productQuickContact = {
    * Opens the site-wide quote dialog through `data-inquiry-open`; the href is
    * the no-JS fallback and must stay a real page.
    */
-  quote: { label: "Get A Quick Quote & 3D Design", href: "/contact/" },
+  quote: { label: "Get a Quick Quote & 3D Design", href: "/contact/" },
   /** Decorative review stars above the references link */
   stars: 6,
   referrals: { label: "See Our Client Referrals", href: "/customer-testimonials/" },
