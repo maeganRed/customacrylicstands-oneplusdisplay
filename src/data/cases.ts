@@ -28,7 +28,7 @@ export const caseStudies: CaseStudy[] = [
     company: "North American consumer electronics brand",
     title: "4-Tier Acrylic Floor Stand with Backlit Header",
     description:
-      "A 1.8 m acrylic floor stand that presents headphones, chargers and small accessories without a frame in the way, with a backlit header and concealed cable routing.",
+      "A 1.8 m frameless acrylic floor stand engineered to showcase headphones, chargers, and accessories with a bright backlit header and hidden cable routing.",
     industry: "Consumer Electronics",
     year: "2025",
     volume: "1,200 sets",
@@ -87,7 +87,7 @@ export const caseStudies: CaseStudy[] = [
     company: "European drugstore chain",
     title: "PVC Foam Board Shelf Unit for Year-Round Aisle Use",
     description:
-      "A printed PVC foam board unit replacing a previous supplier's short-life stand in a drugstore aisle, specified to stay rigid through a full year of weekly restocking.",
+      "A direct-printed PVC foam board unit built to replace short-lived stands, engineered to stay rigid through 52 weeks of heavy store restocking.",
     industry: "Personal Care",
     year: "2025",
     volume: "3,500 sets",
@@ -146,7 +146,7 @@ export const caseStudies: CaseStudy[] = [
     company: "Australian liquor retail group",
     title: "Lockable Acrylic Cabinet for High-Value Spirits",
     description:
-      "A lockable acrylic cabinet with black side panels and a clear front door, built to keep premium spirits visible but secured behind the counter.",
+      "A secure lockable acrylic cabinet featuring black side panels and a crystal-clear front door, keeping premium spirits highly visible yet protected behind the counter.",
     industry: "Liquor & Tobacco",
     year: "2024",
     volume: "800 sets",

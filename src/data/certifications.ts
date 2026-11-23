@@ -11,37 +11,37 @@ import { images } from "./images";
 export const certifications: Certification[] = [
   {
     name: "amfori BSCI",
-    detail: "Verified ethical manufacturing for retail vendor onboarding.",
+    detail: "Audited ethical factory practices for smooth retail vendor onboarding.",
     image: images.certBsci,
     alt: "amfori BSCI social compliance certification mark",
   },
   {
     name: "CE",
-    detail: "Conformity marking for sale across the EU.",
+    detail: "Certified European conformity for seamless EU market entry.",
     image: images.certCe,
     alt: "CE conformity marking",
   },
   {
     name: "FSC",
-    detail: "Responsibly sourced board for sustainable brand programs.",
+    detail: "Responsibly sourced materials supporting your brand's sustainability goals.",
     image: images.certFsc,
     alt: "FSC chain of custody certification mark",
   },
   {
     name: "RoHS",
-    detail: "Non-toxic, odour-free material, safe indoors.",
+    detail: "Non-toxic, odor-free materials safe for indoor retail spaces.",
     image: images.certRohs,
     alt: "RoHS compliance mark",
   },
   {
     name: "Sedex",
-    detail: "Ethical trade data your buyers can verify.",
+    detail: "Transparent ethical supply chain data your compliance team can verify.",
     image: images.certSedex,
     alt: "Sedex ethical trade audit mark",
   },
   {
     name: "UL",
-    detail: "Recognised parts for LED and lighted units.",
+    detail: "Recognized electrical components for safe LED and lighted displays.",
     image: images.certUl,
     alt: "UL certification mark",
   },

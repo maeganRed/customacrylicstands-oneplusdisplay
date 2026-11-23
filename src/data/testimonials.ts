@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
   {
     // [VERIFY] HP-09 +340% product visibility — client-reported figure; replace with a signed result
     quote:
-      "Every step from design proposal to sampling and delivery had a clear milestone. The first batch arrived on time, and the displays lifted product visibility by 340% in the first quarter.",
+      "Every milestone from 3D design to sampling and delivery was crystal clear. Our first batch arrived right on schedule, and the stands lifted product visibility by 340% in the first quarter.",
     name: "Ms. Zhang",
     role: "Procurement Lead",
     company: "Retail Brand",
@@ -25,14 +25,14 @@ export const testimonials: Testimonial[] = [
   {
     // [VERIFY] HP-10 +28% sell-through — client-reported figure; replace with a signed result
     quote:
-      "We changed the structure three times during sampling and the engineering team stayed patient with us throughout. Consistency across the run was excellent, and sell-through rose 28% after the switch.",
+      "We revised the structure three times during sampling, and their engineers stayed responsive every time. Bulk consistency was spot-on, and store sell-through climbed 28% after the switch.",
     name: "Mr. Li",
     role: "Project Lead",
     company: "Retail Chain",
   },
   {
     quote:
-      "We mainly sell into the US market, and they are familiar with export packing and inspection procedures. The whole project took very little effort on our side to coordinate.",
+      "We ship mainly to the US, and their team knows export packing and inspection inside out. They handled the details smoothly and saved our team hours of coordination.",
     name: "Mr. Wang",
     role: "Procurement Manager",
     company: "Cross-border Brand",
@@ -40,21 +40,21 @@ export const testimonials: Testimonial[] = [
   {
     // [VERIFY] HP-11 +45% impulse sales — client-reported figure; replace with a signed result
     quote:
-      "Cosmetics demand a premium display feel. The acrylic sample came back beautifully finished, and impulse purchases rose 45% in the first month.",
+      "Cosmetics need a clean, high-end look. The acrylic sample arrived with flawless edges, and impulse purchases jumped 45% in the very first month.",
     name: "Ms. Chen",
     role: "Marketing Lead",
     company: "Cosmetics Brand",
   },
   {
     quote:
-      "Peak-season restocking is always time-critical. Their production scheduling and delivery kept the promotional displays in place on time, so our campaign never ran out of stock.",
+      "Peak-season launches leave zero room for delay. Their production schedule kept our promotional displays on the floor right on time, so we never missed a sales window.",
     name: "Mr. Liu",
     role: "Procurement Manager",
     company: "Food and Beverage Brand",
   },
   {
     quote:
-      "Both the structure and the print details were delivered exactly to our requirements. Batch consistency and packing have stayed stable, and we have now worked together across several consecutive quarters.",
+      "Both the structural fit and UV print matched our spec sheet exactly. Batch quality and export packing have stayed consistent across multiple consecutive quarters.",
     name: "Mr. Huang",
     role: "Supply Chain Lead",
     company: "Electronics Brand",

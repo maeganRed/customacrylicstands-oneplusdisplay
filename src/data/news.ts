@@ -10,9 +10,9 @@ import { images } from "./images";
 export const news: NewsPost[] = [
   {
     slug: "acrylic-or-pvc-foam-board-display-stand",
-    title: "Acrylic or PVC Foam Board: Choosing the Right Material for a Display Stand",
+    title: "Acrylic vs. PVC Foam Board: How to Pick the Right Material for Your Retail Display",
     excerpt:
-      "The two materials we build with behave very differently in a store. A practical comparison of clarity, print, durability, freight and cost drivers — and which briefs each one suits.",
+      "Cast acrylic and PVC foam board perform very differently on the sales floor. Compare clarity, print quality, durability, freight weight, and cost drivers to match the right material to your brief.",
     date: "2026-09-18",
     category: "Material Guide",
     image: images.newsMaterial,
@@ -77,9 +77,9 @@ export const news: NewsPost[] = [
   },
   {
     slug: "moq-samples-and-lead-times",
-    title: "100 Sets, 2 Days, 12–15 Days: How Our Order Terms Actually Work",
+    title: "100 Sets, 2-Day Samples, 12–15 Day Bulk: How Our Factory Terms Work",
     excerpt:
-      "What the 100-set minimum covers, what a sample costs and when it is refunded, how long bulk production really takes, and why we quote a seven-day validity.",
+      "A clear breakdown of what our 100-set MOQ covers, how the US$100 sample refund works, what happens during 12–15 day mass production, and how to lock in your quote.",
     date: "2026-08-05",
     category: "Ordering",
     image: images.newsSampling,
@@ -141,9 +141,9 @@ export const news: NewsPost[] = [
   },
   {
     slug: "export-packing-container-load-rate",
-    title: "Packing Acrylic and PVC Displays for Export: Getting Past 90% Container Load Rate",
+    title: "Export Packing for Display Stands: How We Reach a 90%+ Container Load Rate",
     excerpt:
-      "Cartons, wooden crates, paper corner protection and the decision to flat-pack — how packing is planned for a display programme, and where the volume actually goes.",
+      "Flat-pack cartons, wooden crates, and corner protection—learn how smart structural packing cuts your ocean freight costs without risking transit damage.",
     date: "2026-06-24",
     category: "Shipping & Packing",
     image: images.newsPacking,
