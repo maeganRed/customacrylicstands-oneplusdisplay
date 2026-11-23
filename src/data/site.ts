@@ -83,7 +83,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "One Plus Display designs, samples and mass-produces every stand in our own factory — free 3D and graphic design included.",
+          "One Plus Display designs, samples and mass-produces every stand in our own factory in Dongguan.",
         primaryCta: {
           label: "Get a Free 3D Design & Quote",
           href: "/contact/",
@@ -91,15 +91,19 @@ export const site = {
         image: images.heroBg01,
       },
       {
-        badge: "One Plus Display · Cut, bent and diamond-polished in-house",
-        titleLine1: "Acrylic in Any Finish",
-        titleLine2: "Clear, Frosted, Black or Pantone-Matched",
+        badge: "One Plus Display · In-house design team, sample in 2 days",
+        titleLine1: "See It Before You Build It",
+        /* Lead with the design-and-sample offer: surface finishes are a
+           post-enquiry detail, while "24h 3D + 2-day sample" cuts the risk of
+           a first order and echoes the customization / order-terms sections.
+           The finishing keywords stay in the description below. */
+        titleLine2: "Free 3D Design in 24 Hours · Sample in 2 Days",
         qualifiers: [],
         highlights: [],
         description:
-          "Cast acrylic, fabricated start to finish on our own line in Dongguan.",
+          "Cast acrylic, cut, bent and diamond-polished in our own Dongguan line — clear, frosted, black or Pantone-matched. Send your size and artwork and we return a 3D render, then a physical sample you can hold.",
         primaryCta: {
-          label: "Request a Quote",
+          label: "Get My Free 3D Design",
           href: "/contact/",
         },
         image: images.heroBg02,
