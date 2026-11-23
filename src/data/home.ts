@@ -90,16 +90,42 @@ export const homeBrandFootprint = {
     "We manufacture display stands for well-known retail and FMCG brands — including Fortune 500 names — and they are stocked in stores and on shelves worldwide.",
 };
 
+/** One buying parameter, paired with a product photo for the home spec cards */
+interface SpecCard extends SpecItem {
+  image: string;
+  imageAlt: string;
+}
+
 /**
  * Procurement spec strip directly under the hero: the four parameters a buyer
- * screens a factory on, answered before the first section. Reuses `SpecItem`
- * from `../types`; no new component.
+ * screens a factory on, answered as four static product cards before the long
+ * copy starts. Reuses `SpecItem` from `../types`; no new component.
  */
-export const homeSpecStrip: SpecItem[] = [
-  { label: "Dimensions", value: "100% custom, ±1 mm" },
-  { label: "MOQ", value: "100 sets per design" },
-  { label: "Sample build", value: "2 days · photo + video approval" },
-  { label: "Bulk lead time", value: "12–15 days" },
+export const homeSpecStrip: SpecCard[] = [
+  {
+    label: "Dimensions",
+    value: "100% custom, ±1 mm",
+    image: images.productLighterCase1,
+    imageAlt: "Lockable acrylic display case in black and clear",
+  },
+  {
+    label: "MOQ",
+    value: "100 sets per design",
+    image: images.styleFloorStanding,
+    imageAlt: "Floor-standing acrylic display stand",
+  },
+  {
+    label: "Sample build",
+    value: "2 days · photo + video approval",
+    image: images.styleCountertop,
+    imageAlt: "Countertop acrylic display stand",
+  },
+  {
+    label: "Bulk lead time",
+    value: "12–15 days",
+    image: images.productLighterCase2,
+    imageAlt: "Lockable acrylic display case, detail view",
+  },
 ];
 
 /**

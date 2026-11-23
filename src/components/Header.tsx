@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Linkedin, Mail, Menu, Phone, X, Youtube } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import type { Category, NavItem } from "../types";
 import { mainNav } from "../data/navigation";
 import { industryCategories, styleCategories } from "../data/categories";
@@ -193,24 +193,6 @@ export default function Header({
               <Phone className="h-4 w-4" aria-hidden="true" />
               {site.contact.phone}
             </a>
-            {/* Icon-only social links, URLs kept in site.social */}
-            {site.social
-              .filter((link) => link.icon === "youtube" || link.icon === "linkedin")
-              .map((link) => {
-                const Icon = link.icon === "youtube" ? Youtube : Linkedin;
-                return (
-                  <a
-                    key={link.icon}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={link.label}
-                    className="flex items-center transition-colors hover:text-white"
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                );
-              })}
           </div>
         </div>
       </div>

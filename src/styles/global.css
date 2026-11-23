@@ -151,6 +151,26 @@
     @apply bg-primary-600 text-white;
   }
 
+  /* Everything a visitor can click shows the hand pointer. Disabled controls
+     keep the "not allowed" cursor; those selectors are equally or more
+     specific and come last, so they win over the rules above. */
+  a,
+  button,
+  [role="button"],
+  summary,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  [data-inquiry-open] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  :is(a, button, [role="button"])[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   /* Keep anchor targets clear of the sticky header */
   :where(section, div, article)[id] {
     scroll-margin-top: 6rem;

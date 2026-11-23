@@ -230,29 +230,34 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <Hero client:visible />
 
     <!-- 02a — Procurement spec strip: the four parameters a buyer screens a
-         factory on, answered in one row before the long copy starts -->
+         factory on, answered as four static product cards before the long copy -->
     <section
       class="border-y border-gray-200 bg-gray-50"
       aria-label="Order specifications at a glance"
     >
-      <div class="container-page py-6 md:py-8">
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-8">
+      <div class="container-page py-8 md:py-12">
+        <dl class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {
             homeSpecStrip.map((item, index) => (
-              <div
-                class:list={[
-                  "flex flex-col",
-                  index > 0 && "lg:border-l lg:border-gray-200 lg:pl-6",
-                ]}
-                data-animate
-                data-delay={index * 40}
-              >
-                <dt class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
-                  {item.label}
-                </dt>
-                <dd class="mt-1.5 font-display text-[15px] leading-snug font-bold text-gray-900 md:text-base">
-                  {item.value}
-                </dd>
+              <div class="card flex flex-col" data-animate data-delay={index * 40}>
+                <div class="aspect-4/3 overflow-hidden bg-gray-100">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={640}
+                    height={480}
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col p-4">
+                  <dt class="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+                    {item.label}
+                  </dt>
+                  <dd class="mt-1.5 font-display text-[15px] leading-snug font-bold text-gray-900 md:text-base">
+                    {item.value}
+                  </dd>
+                </div>
               </div>
             ))
           }
