@@ -70,10 +70,10 @@ export const homeFacts = {
  * brand footprint: the six marks, one sentence and the link for copies.
  */
 export const homeCertifications = {
-  eyebrow: "Certifications and compliance",
-  title: "**Pass Customs. Pass the Retail Audit.**",
+  eyebrow: "Certifications & Compliance",
+  title: "**Retail-Ready Compliance.** Zero Hold-Ups at Customs or Store Audits.",
   subtitle:
-    "The documents your customs broker, buying team and store audit ask for — current copies go out with every quote, and we tell you upfront if your program needs a standard we don't hold.",
+    "From global retail chains to boutique rollouts, your custom acrylic and PVC displays arrive fully backed by international safety and ethical manufacturing standards. Get audit-ready documentation with your quote — so you launch on schedule, without compliance bottlenecks.",
 };
 
 /**
@@ -134,7 +134,7 @@ export const homeSections = {
   },
   /** 05c — the link under the certification marks */
   certifications: {
-    cta: { label: "Request Certificate Copies", href: "/contact/" },
+    cta: { label: "Get Audit-Ready Certificate Pack", href: "/contact/" },
   },
   /** 05 — the process from idea to shelf, plus the factory tour */
   process: {
