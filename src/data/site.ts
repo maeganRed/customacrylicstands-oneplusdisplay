@@ -77,13 +77,13 @@ export const site = {
     ctaNote: "Sample in 2 days · Bulk in 12–15 days · 100 sets minimum",
     slides: [
       {
-        badge: "Custom display stand manufacturer since 2013",
+        badge: "One Plus Display · Custom display stand manufacturer since 2013",
         titleLine1: "Custom Acrylic Display Stands",
-        titleLine2: "Factory-Direct. MOQ 100 Sets.",
+        titleLine2: "Factory-Direct · MOQ 100 Sets",
         qualifiers: [],
         highlights: [],
         description:
-          "Designed, sampled and mass-produced in our own factory. Free 3D and graphic design.",
+          "One Plus Display designs, samples and mass-produces every stand in our own factory — free 3D and graphic design included.",
         primaryCta: {
           label: "Get a Free 3D Design & Quote",
           href: "/contact/",
@@ -91,13 +91,13 @@ export const site = {
         image: images.heroBg01,
       },
       {
-        badge: "Cast acrylic, cut, bent and polished in-house",
-        titleLine1: "Custom Acrylic",
-        titleLine2: "Display Stands",
+        badge: "One Plus Display · Cut, bent and diamond-polished in-house",
+        titleLine1: "Acrylic in Any Finish",
+        titleLine2: "Clear, Frosted, Black or Pantone-Matched",
         qualifiers: [],
         highlights: [],
         description:
-          "Clear, frosted, black or Pantone-matched — cut, heat-bent and diamond-polished on our own line.",
+          "Cast acrylic, fabricated start to finish on our own line in Dongguan.",
         primaryCta: {
           label: "Request a Quote",
           href: "/contact/",
@@ -105,9 +105,9 @@ export const site = {
         image: images.heroBg02,
       },
       {
-        badge: "PVC foam board, printed full color",
-        titleLine1: "PVC Foam Board",
-        titleLine2: "Display Stands",
+        badge: "One Plus Display · PVC foam board, printed full color",
+        titleLine1: "PVC Foam Board Displays",
+        titleLine2: "Printed Edge to Edge · Ships Flat",
         qualifiers: [],
         highlights: [],
         description:

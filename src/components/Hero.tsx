@@ -259,8 +259,9 @@ export default function Hero({
 
             <h1 className="text-3xl leading-[1.05] font-bold uppercase tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
               {slide.titleLine1}
-              <br />
-              <span className="text-gold-300">{slide.titleLine2}</span>
+              <span className="mt-2 block text-[18px] font-medium leading-[1.4] tracking-normal text-gold-300 normal-case md:mt-3 md:text-[26px]">
+                {slide.titleLine2}
+              </span>
             </h1>
 
             {/* Qualifying terms sit above the capability chips: they stay
