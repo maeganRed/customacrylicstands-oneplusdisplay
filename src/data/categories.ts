@@ -98,24 +98,14 @@ export const categories: Category[] = [
 
   /* ----------------------------- Industries ----------------------------- */
   {
-    slug: "cosmetics-displays",
-    name: "Cosmetics Displays",
-    shortName: "Cosmetics",
+    slug: "beauty-personal-care-displays",
+    name: "Beauty & Personal Care Displays",
+    shortName: "Beauty & Personal Care",
     group: "industry",
     description:
-      "Makeup and color cosmetics display stands: tester units, lipstick and palette racks, and gift-set trays for beauty halls and travel retail.",
-    image: images.industryCosmetics,
-    alt: "Cosmetics display stand with lipstick and palette testers",
-  },
-  {
-    slug: "skincare-displays",
-    name: "Skincare Displays",
-    shortName: "Skincare",
-    group: "industry",
-    description:
-      "Serum, cream and mask display stands with tester wells and shelf talkers for beauty retail, pharmacies and dermatology counters.",
-    image: images.industrySkincare,
-    alt: "Skincare display stand with serum and cream testers",
+      "Makeup, skincare, hair care and fragrance display stands: tester units, palette racks, serum and cream wells and gift-set trays, for beauty halls, pharmacies, travel retail and department stores.",
+    image: images.industryBeautyPersonalCare,
+    alt: "Beauty and personal care display stand with cosmetics and skincare testers",
   },
   {
     slug: "food-beverage-displays",
@@ -146,6 +136,16 @@ export const categories: Category[] = [
       "Mid-weight display stands for everyday home products that survive weekly restocking and store cleaning.",
     image: images.industryHouseholdGoods,
     alt: "Household goods display stand in a supermarket aisle",
+  },
+  {
+    slug: "jewelry-eyewear-displays",
+    name: "Jewelry & Eyewear Displays",
+    shortName: "Jewelry & Eyewear",
+    group: "industry",
+    description:
+      "Lockable acrylic cabinets, tray inserts and countertop stands for rings, watches, sunglasses and optical frames — velvet or suede liners, LED options and hinged locks.",
+    image: images.industryJewelryEyewear,
+    alt: "Jewelry and eyewear display stand with lockable acrylic cabinet",
   },
   {
     slug: "pharmacy-displays",

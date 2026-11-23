@@ -122,7 +122,7 @@ export const homeSections = {
   industries: {
     title: "**Who We Build For**: Eight Retail Sectors",
     subtitle:
-      "Display stands we build for cosmetics, skincare, food and beverage, electronics, household, pharmacy, pet supplies and vaping brands.",
+      "Display stands we build for beauty and personal care, food and beverage, electronics, household, pharmacy, pet supplies, vaping and jewelry brands.",
   },
   /** 04 — the featured builds */
   products: {

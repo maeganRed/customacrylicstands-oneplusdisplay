@@ -82,13 +82,15 @@ no component or data change.
 | `factory-strength-2.webp` | `placeholderFactoryStrength2` | Home — Factory strength, right column photo above the four key figures | 1200×900 (4:3) |
 | `factory-manufacturing.webp` | `placeholderFactoryManufacturing` | Home — Factory manufacturing, right card beside the capability chips | 1200×900 (4:3) |
 | `process-01.webp` … `process-06.webp` | `placeholderProcess01` … `placeholderProcess06` | Home — Production process cards, image on top of each step (`orderSteps[].image`) | 800×600 (4:3) |
-| `industry-cosmetics.webp` … `industry-e-cigarette.webp` (8 files) | `industryCosmetics` … `industryE-cigarette` → `images.ts` | Industry category tiles — home (`ProductCategories`), mega menu, each `/pop-retail-displays/[slug]/` industry listing (OG image) | 800×800 (1:1) |
+| `industry-beauty-personal-care.webp` … `industry-e-cigarette.webp` (8 files) | `industryBeautyPersonalCare` … `industryE-cigarette` → `images.ts` | Industry category tiles — home (`ProductCategories`), mega menu, each `/pop-retail-displays/[slug]/` industry listing (OG image) | 800×800 (1:1) |
 
-The eight industry placeholder files, one per sector (`cosmetics`,
-`skincare`, `food-beverage`, `electronics`, `household-goods`, `pharmacy`,
-`pet-supplies`, `e-cigarette`), follow the same rule as above: **overwrite the
-file with the same name** to drop in real photography — same size as the
-display-style tiles, so no component or data change is needed.
+The eight industry placeholder files, one per sector (`beauty-personal-care`,
+`food-beverage`, `electronics`, `household-goods`, `jewelry-eyewear`,
+`pharmacy`, `pet-supplies`, `e-cigarette`), follow the same rule as above:
+**overwrite the file with the same name** to drop in real photography — same
+size as the display-style tiles, so no component or data change is needed.
+The old `industry-skincare.webp` file is retained but no longer referenced
+after the cosmetics + skincare categories were merged.
 
 The remaining empty blocks are 2 KB (large) / under 1 KB (step), so they cost
 almost nothing over the wire. `loading="lazy"` plus a fixed `aspect-[4/3]`
