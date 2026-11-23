@@ -414,7 +414,6 @@ export const homeDefinition: HomeDefinition = {
   links: [
     { label: "About our factory", href: "/about-us/" },
     { label: "See the order process", href: "/order-process/" },
-    { label: "Browse display styles", href: "/pop-retail-displays/" },
   ],
   cta: { label: "Request a Quote", href: "/contact/" },
 };
