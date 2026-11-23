@@ -459,6 +459,31 @@ export const homeDefinition: HomeDefinition = {
    popdisplay.me's "YOUR FREE PACKAGE" block, minus the invented promises.
    -------------------------------------------------------------------------- */
 
+/**
+ * Four static product thumbnails above the quantity tiers inside the dark
+ * offer card. Drawn from existing product photography only; the four shots
+ * used by the spec strip above (Lighter Case 1 & 2, Floor-Standing and
+ * Countertop Displays) are deliberately left out.
+ */
+export const homeTierThumbnails: GalleryImage[] = [
+  {
+    src: images.productLighterCase3,
+    alt: "Lockable acrylic lighter display case on a retail counter",
+  },
+  {
+    src: images.styleLedLighted,
+    alt: "LED-lighted acrylic display cabinet with a lit yellow frame",
+  },
+  {
+    src: images.styleCollectibleToy,
+    alt: "Clear acrylic collectible display case with a printed backdrop",
+  },
+  {
+    src: images.styleSpinnerRotating,
+    alt: "Rotating pegboard display stands in red and purple",
+  },
+];
+
 export const homeOffer = {
   eyebrow: "Since 2013",
   title: "**One-Stop Custom Display Stands**: Design, Sample, Production and Shipping",
