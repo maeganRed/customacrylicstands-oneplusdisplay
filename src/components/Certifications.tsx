@@ -10,6 +10,12 @@ interface CertificationsProps {
   subtitle?: string;
   /** Bottom link, e.g. "Request certificate copies" */
   action?: { label: string; href: string };
+  /**
+   * When true the action link opens the site-wide quote dialog instead of
+   * navigating to its href. The href still points at /contact/ for no-JS
+   * visitors. Off by default so /about-us/ keeps its normal link behaviour.
+   */
+  actionInquiry?: boolean;
   /** `gray` — the home band between two white sections; `white` — about-us */
   tone?: "gray" | "white";
   /**
@@ -45,6 +51,7 @@ export default function Certifications({
   title = "Certifications & Compliance",
   subtitle,
   action,
+  actionInquiry = false,
   tone = "gray",
   variant = "band",
   showHeading = true,
@@ -90,6 +97,10 @@ export default function Certifications({
             <a
               href={action.href}
               className={large ? "btn-outline" : "nav-link text-sm"}
+              data-inquiry-open={actionInquiry ? "" : undefined}
+              data-inquiry-product={
+                actionInquiry ? "Audit-ready certificate pack" : undefined
+              }
             >
               {action.label}
             </a>
@@ -180,7 +191,14 @@ export default function Certifications({
 
         {action && (
           <div className="mt-8 flex justify-center">
-            <a href={action.href} className="btn-outline">
+            <a
+              href={action.href}
+              className="btn-outline"
+              data-inquiry-open={actionInquiry ? "" : undefined}
+              data-inquiry-product={
+                actionInquiry ? "Audit-ready certificate pack" : undefined
+              }
+            >
               {action.label}
             </a>
           </div>
