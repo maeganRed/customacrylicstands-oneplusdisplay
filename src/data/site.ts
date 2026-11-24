@@ -102,7 +102,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "We cut, bend, and diamond-polish cast acrylic in-house—clear, frosted, black, or Pantone-matched. Send your dimensions and artwork, and we will send a free 3D render first, then a real sample to test in your hands.",
+          "Send your dimensions and artwork. We cut, heat-bend and assemble each design in our own Dongguan workshop — clear, frosted, black or Pantone-matched — and you see a free 3D render first, then a real sample in your hands.",
         primaryCta: {
           label: "Claim My Free 3D Design",
           href: "/contact/",

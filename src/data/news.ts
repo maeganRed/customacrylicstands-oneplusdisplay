@@ -12,7 +12,7 @@ export const news: NewsPost[] = [
     slug: "acrylic-or-pvc-foam-board-display-stand",
     title: "Acrylic vs. PVC Foam Board: How to Pick the Right Material for Your Retail Display",
     excerpt:
-      "Cast acrylic and PVC foam board perform very differently on the sales floor. Compare clarity, print quality, durability, freight weight, and cost drivers to match the right material to your brief.",
+      "Acrylic and PVC foam board perform very differently on the sales floor. Compare clarity, print quality, durability, freight weight, and cost drivers to match the right material to your brief.",
     date: "2026-09-18",
     category: "Material Guide",
     image: images.newsMaterial,

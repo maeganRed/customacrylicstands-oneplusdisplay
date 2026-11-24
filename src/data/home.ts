@@ -192,7 +192,7 @@ export const homeWhy = {
     },
     {
       title: "Acrylic & PVC Combined in One Place",
-      body: "Mix cast acrylic and PVC foam board in a single display without managing two vendors—one quote, one production line, one shipment.",
+      body: "Mix acrylic and PVC foam board in a single display without managing two vendors—one quote, one production line, one shipment.",
     },
     {
       title: "Managed Quality & Global Freight",
@@ -318,7 +318,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "What is your minimum order quantity (MOQ)?",
     answer:
-      "Our MOQ is 100 sets per design for both cast acrylic and PVC foam board displays. We are a B2B wholesale factory and do not accept single-unit or retail orders.",
+      "Our MOQ is 100 sets per design for both acrylic and PVC foam board displays. We are a B2B wholesale factory and do not accept single-unit or retail orders.",
   },
   {
     question: "Can I order a physical sample before committing to a bulk order?",
@@ -349,12 +349,12 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Can you print our brand logo and full-color graphics on acrylic and PVC?",
     answer:
-      "Yes. We run direct-to-substrate UV flatbed printers for both cast acrylic and PVC foam board, matching colors to your Pantone references. We confirm all branding placement and print finishes on your drawing before production begins.",
+      "Yes. We run direct-to-substrate UV flatbed printers for both acrylic and PVC foam board, matching colors to your Pantone references. We confirm all branding placement and print finishes on your drawing before production begins.",
   },
   {
     question: "Do you work with acrylic, PVC foam board, or a mix of both?",
     answer:
-      "We work with cast acrylic and PVC foam board—individually or combined in one display. Mixing a sturdy PVC foam board body with clear acrylic shelves or headers is a popular way to balance visual appeal and budget. Tell us your product weight and display goal, and we will recommend the right thickness.",
+      "We work with acrylic and PVC foam board—individually or combined in one display. Mixing a sturdy PVC foam board body with clear acrylic shelves or headers is a popular way to balance visual appeal and budget. Tell us your product weight and display goal, and we will recommend the right thickness.",
   },
   {
     question: "Can you handle high-volume rollouts for retail chains?",
@@ -407,7 +407,7 @@ export const homeDefinition: HomeDefinition = {
   title:
     "Your One-Stop **Custom Display Stand Manufacturer** for Bulk B2B Orders",
   paragraph:
-    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom cast acrylic and PVC foam board display stands for global brands, wholesalers, and retail chains. One team manages your structural design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board display stands for global brands, wholesalers, and retail chains. One team manages your structural design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
   terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
     { label: "Tour our factory", href: "/about-us/" },
@@ -462,10 +462,9 @@ export const homeOffer = {
  */
 export const homeStatement = {
   eyebrow: "ONE PLUS DISPLAY · DONGGUAN, CHINA · SINCE 2013",
-  title:
-    "One factory. 23,000 m². Design, sampling, production, and shipping under one roof.",
+  title: "Every stand we build has one job: to sell what you put on it.",
   subtitle:
-    "Custom cast acrylic and PVC foam board displays—built in-house and delivered FOB, CIF, or DDP straight to your warehouse.",
+    "One factory in Dongguan, 23,000 m² — design, sampling, production and shipping under one roof, delivered FOB, CIF or DDP to your warehouse.",
   image: images.aboutAcrylicLine,
   alt: "Assembly line at the One Plus Display factory in Dongguan",
 };
