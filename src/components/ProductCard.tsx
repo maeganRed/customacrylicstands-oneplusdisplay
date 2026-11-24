@@ -59,25 +59,38 @@ export default function ProductCard({
 
   if (variant === "catalog") {
     return (
-      <a
-        href={href}
-        className="group block overflow-hidden rounded-xs bg-white text-primary-600 transition-shadow duration-200 hover:shadow-md"
-      >
-        <div className="aspect-square overflow-hidden bg-gray-100">
-          <img
-            src={cover.src}
-            alt={coverAlt}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        </div>
+      <div className="group flex flex-col overflow-hidden rounded-xs bg-white text-primary-600 transition-shadow duration-200 hover:shadow-md">
+        <a href={href} className="flex flex-1 flex-col">
+          <div className="aspect-square overflow-hidden bg-gray-100">
+            <img
+              src={cover.src}
+              alt={coverAlt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
 
-        <div className="px-4 pb-4 pt-1">
-          <h3 className="line-clamp-3 text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
-            {product.name}
-          </h3>
-        </div>
-      </a>
+          <div className="px-4 pb-4 pt-1">
+            <h3 className="line-clamp-3 text-center text-base font-semibold leading-snug text-gray-900 transition-colors group-hover:text-primary-600">
+              {product.name}
+            </h3>
+          </div>
+        </a>
+
+        {ctaLabel && (
+          <div className="px-4 pb-4">
+            <a
+              href={site.cta.primary.href}
+              data-inquiry-open
+              data-inquiry-product={product.name}
+              className="flex items-center justify-center gap-1.5 bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+            >
+              {ctaLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+      </div>
     );
   }
 
@@ -104,7 +117,7 @@ export default function ProductCard({
       </a>
 
       {ctaLabel && (
-        <div className="space-y-2 px-4 pb-4">
+        <div className="px-4 pb-4">
           <a
             href={site.cta.primary.href}
             data-inquiry-open
@@ -113,12 +126,6 @@ export default function ProductCard({
           >
             {ctaLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={href}
-            className="flex items-center justify-center gap-1.5 border border-primary-600 px-4 py-2 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50"
-          >
-            View Details
           </a>
         </div>
       )}
