@@ -25,7 +25,7 @@ export default function FaqAccordion({
   action,
 }: FaqAccordionProps) {
   return (
-    <section className="section" id="faq">
+    <section className="section scroll-mt-36" id="faq">
       <div className="container-page">
         <SectionHeader
           title={title}

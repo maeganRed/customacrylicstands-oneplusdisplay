@@ -1,11 +1,5 @@
 ---
-import {
-  ArrowRight,
-  Check,
-  Mail,
-  MessageCircle,
-  Star,
-} from "lucide-react";
+import { Eye, Timer, Truck, Wrench } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs.tsx";
 import ProductGallery from "./ProductGallery.tsx";
 import ProductCard from "./ProductCard.tsx";
@@ -17,7 +11,8 @@ import { categoryBySlug } from "../data/categories";
 import {
   productCta,
   productFaqsFor,
-  productQuickContact,
+  productFeatures,
+  productHighlights,
   productSpecNote,
 } from "../data/productPage";
 import { inquiryForm } from "../data/inquiry";
@@ -42,6 +37,13 @@ const breadcrumbs = [
   { label: product.name },
 ];
 
+/** Icon names stay as data keys; the components are resolved at render time */
+const highlightIcons = { eye: Eye, timer: Timer, truck: Truck, wrench: Wrench };
+const highlights = productHighlights.map((item) => ({
+  ...item,
+  Icon: highlightIcons[item.icon],
+}));
+
 /**
  * Specification lines are plain text: "Label: Value". Split on the first colon
  * so a value may still contain one; a line without a colon keeps its label.
@@ -55,7 +57,7 @@ const parseSpec = (line: string): SpecRow => {
 
 const specs = product.specs.map(parseSpec);
 
-/** Seven questions written from this product's title, used by the page and the schema */
+/** Five questions written from this product's title, used by the page and the schema */
 const faqs = productFaqsFor(product);
 
 /** Absolute URLs, required by the Product structured data */
@@ -93,25 +95,39 @@ const structuredData = [
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 <main class="flex-grow">
-  <!-- Breadcrumb strip -->
+  <!-- 01 — Breadcrumb strip -->
   <div class="border-b border-gray-100 bg-white">
     <div class="container-page py-2.5">
       <Breadcrumbs items={breadcrumbs} />
     </div>
   </div>
 
-  <!--
-    01 — Gallery, title, description and inquiry form in one viewport.
-    Three grid children on purpose: the quick-contact stack is placed back
-    into the gallery column on desktop (row 2), while the phone layout keeps
-    the original order — gallery, title, form, then the stack.
-  -->
-  <section class="container-page grid gap-6 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12 lg:gap-y-6 lg:py-8">
-    <div class="min-w-0 lg:col-start-1 lg:row-start-1">
+  <!-- 02 — Gallery + four highlights on the left, overview + inquiry form on the right -->
+  <section class="container-page grid gap-6 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12 lg:py-8">
+    <div class="min-w-0 space-y-4">
       <ProductGallery images={product.images} label={product.name} client:visible />
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {
+          highlights.map(({ Icon, title, description }) => (
+            <div class="flex items-start gap-3 rounded-xs border border-gray-200 bg-white p-4">
+              <Icon
+                className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              <div>
+                <p class="text-sm font-semibold text-gray-900">{title}</p>
+                <p class="mt-0.5 text-xs leading-relaxed text-gray-600">
+                  {description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </div>
 
-    <div class="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+    <div class="min-w-0">
       <p class="eyebrow text-primary-600">{product.categoryName}</p>
       <h1 class="mt-2 text-xl font-bold leading-snug text-gray-900 sm:text-2xl lg:text-[1.75rem]">
         {product.name}
@@ -248,71 +264,6 @@ const structuredData = [
         </form>
       </div>
     </div>
-
-    <!-- Quick contact under the photos: quote shortcut, references, direct channels -->
-    <div class="min-w-0 space-y-3 lg:col-start-1 lg:row-start-2">
-      <a
-        class="btn-primary animate-quote-glow min-h-14 w-full px-6 text-lg"
-        href={productQuickContact.quote.href}
-        data-inquiry-open
-        data-inquiry-product={product.name}
-        aria-haspopup="dialog"
-      >
-        {productQuickContact.quote.label}
-      </a>
-
-      <div class="flex items-center justify-center gap-1" aria-hidden="true">
-        {Array.from({ length: productQuickContact.stars }).map((_, index) => (
-          <Star key={index} className="h-4 w-4 fill-amber-400 text-amber-400" />
-        ))}
-      </div>
-
-      <div class="text-center">
-        <a
-          class="inline-flex items-center justify-center gap-1 text-sm font-semibold text-primary-600 hover:text-primary-700 hover:underline"
-          href={productQuickContact.referrals.href}
-        >
-          {productQuickContact.referrals.label}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <a class="btn-outline px-4 text-sm" href={`mailto:${productQuickContact.help.email}`}>
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          {productQuickContact.emailLabel}
-        </a>
-        <a
-          class="btn-outline px-4 text-sm"
-          href={site.contact.whatsappHref}
-          target="_blank"
-          rel="noopener"
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          {productQuickContact.whatsappLabel}
-        </a>
-      </div>
-
-      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-600">
-        {productQuickContact.points.map((point) => (
-          <li class="flex items-center gap-1.5">
-            <Check className="h-3.5 w-3.5 shrink-0 text-primary-600" aria-hidden="true" />
-            {point}
-          </li>
-        ))}
-      </ul>
-
-      <p class="border border-gray-200 bg-gray-50 p-3 text-xs leading-relaxed text-gray-600">
-        {productQuickContact.help.before}
-        <a
-          class="font-medium text-primary-600 underline hover:text-primary-700"
-          href={`mailto:${productQuickContact.help.email}`}
-        >
-          {productQuickContact.help.email}
-        </a>
-        {productQuickContact.help.after}
-      </p>
-    </div>
   </section>
 
   <script>
@@ -321,39 +272,73 @@ const structuredData = [
     initTelInputs();
   </script>
 
-  <!-- 02 — One product information card, full container width -->
-  <section class="section bg-gray-50">
+  <!-- 03 — Sticky section nav: hidden on phones, sticks 100px down for the fixed header -->
+  <nav
+    id="product-anchor-nav"
+    aria-label="Product sections"
+    class="sticky top-[100px] z-30 hidden border-b border-gray-200 bg-white md:block"
+  >
+    <div class="container-page flex h-11 items-center gap-8">
+      <a href="#features" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">Features</a>
+      <a href="#specifications" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">Specifications</a>
+      <a href="#faq" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- 04 — Product features -->
+  <section id="features" class="section scroll-mt-36">
     <div class="container-page">
-      <div
-        id="specifications"
-        class="scroll-mt-36 border border-gray-200 bg-white p-5 sm:p-8"
-      >
-        <div class="lg:grid lg:grid-cols-[2fr_3fr] lg:gap-x-12">
-          <div>
-            <h2 class="text-xl font-bold text-gray-900">Product Information</h2>
+      <SectionHeader
+        eyebrow="Product Features"
+        title="Built to Sell, Ship and Stand Up Fast"
+        subtitle="What this stand does for your rollout"
+        align="center"
+      />
 
-            <h3 class="mt-5 text-xs font-bold uppercase tracking-wider text-gray-500">
-              Overview
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-gray-700">{product.overview}</p>
-          </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          productFeatures.map((feature) => (
+            <article class="rounded-xs border border-gray-200 bg-white p-5 sm:p-6">
+              <h3 class="text-base font-semibold text-gray-900">{feature.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                {feature.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-          <div>
-            <h3 class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-500 lg:mt-0">
-              Specifications
-            </h3>
-            <dl class="mt-3 border-t border-gray-200">
-              {specs.map((row) => (
-                <div class="grid gap-1 border-b border-gray-200 py-3 sm:grid-cols-[200px_1fr] sm:gap-6">
-                  <dt class="text-sm font-medium text-gray-500">{row.label}</dt>
-                  <dd class="text-sm leading-relaxed text-gray-900">
+  <!-- 05 — Specifications -->
+  <section id="specifications" class="section scroll-mt-36 bg-gray-50">
+    <div class="container-page">
+      <div class="rounded-xs border border-gray-200 bg-white p-5 sm:p-8">
+        <SectionHeader
+          title="Specifications"
+          subtitle="Sample build shown. Every line can be re-cut, re-printed or re-specified before production."
+          align="center"
+        />
+
+        <table class="w-full border-collapse text-sm">
+          <tbody>
+            {
+              specs.map((row) => (
+                <tr class="border-b border-gray-200 last:border-b-0">
+                  <th
+                    scope="row"
+                    class="w-40 py-3 pr-4 text-left align-top font-medium text-gray-500 sm:w-56"
+                  >
+                    {row.label}
+                  </th>
+                  <td class="py-3 align-top leading-relaxed text-gray-900">
                     {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
 
         <p class="mt-4 text-sm italic text-gray-500">{productSpecNote}</p>
 
@@ -366,15 +351,15 @@ const structuredData = [
     </div>
   </section>
 
-  <!-- 03 — Seven questions written from this product's title -->
+  <!-- 06 — Five questions written from this product's title -->
   <FaqAccordion
     eyebrow="FAQ"
-    title="Questions About This Display"
-    subtitle="Seven questions on customizing this build, sampling it, printing your brand on it and shipping it to your market."
+    title="Common Questions"
+    subtitle="Customising, sampling, printing and shipping this build."
     items={faqs}
   />
 
-  <!-- 04 — Related models -->
+  <!-- 07 — Related models -->
   {
     related.length > 0 && (
       <section class="section bg-gray-50">
@@ -395,6 +380,34 @@ const structuredData = [
     )
   }
 
-  <!-- 05 — Inquiry CTA -->
+  <!-- 08 — Inquiry CTA -->
   <FinalCTA title={productCta.title} description={productCta.description} />
+
+  {/* Inline and last so every anchor target exists when it runs */}
+  <script is:inline>
+    (() => {
+      const nav = document.getElementById("product-anchor-nav");
+      if (!nav) return;
+      const links = [...nav.querySelectorAll('a[href^="#"]')];
+      const sections = links.map((a) => document.getElementById(a.hash.slice(1)));
+      if (sections.some((section) => !section)) return;
+      const sync = () => {
+        let active = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= 160) active = section;
+        }
+        for (const link of links) {
+          const on = link.hash === `#${active.id}`;
+          link.classList.toggle("border-primary-600", on);
+          link.classList.toggle("text-primary-600", on);
+          link.classList.toggle("border-transparent", !on);
+          link.classList.toggle("text-gray-600", !on);
+          if (on) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      };
+      window.addEventListener("scroll", sync, { passive: true });
+      sync();
+    })();
+  </script>
 </main>

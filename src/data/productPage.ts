@@ -1,28 +1,70 @@
-import type {
-  ArtworkGuideline,
-  FaqItem,
-  Product,
-  ProductValue,
-  SpecRow,
-} from "../types";
+import type { FaqItem, Product, ProductValue, SpecRow } from "../types";
 
 /**
- * Copy shared by every product page: the artwork rules, the reasons-to-buy
- * panel, the closing call to action, and the generator that writes the seven
- * product questions from the product title. The inquiry form wording lives in
- * `inquiry.ts`, because the pop-up quote dialog uses the same fields.
+ * Copy shared by every product page: the four highlights under the gallery,
+ * the four product features, the closing call to action, the specification
+ * small print, and the generator that writes five product questions from the
+ * product title. The inquiry form wording lives in `inquiry.ts`, because the
+ * pop-up quote dialog uses the same fields.
  *
- * Per-product content (photos, title, description, Overview, specification
- * lines) lives in `products.ts`. Nothing here repeats it, and this file
- * imports nothing but types, so the two can never form a circular dependency.
+ * Per-product content (photos, title, description, specification lines) lives
+ * in `products.ts`. Nothing here repeats it, and this file imports nothing but
+ * types, so the two can never form a circular dependency.
  */
 
 /** Small print under the specification table, shared by every product */
 export const productSpecNote =
   "Product photos are for reference only. Every stand can be customized in size, material, color, print and branding before the first production run.";
 
+/** Icon names are keys so this file stays free of component imports */
+export interface ProductHighlight {
+  icon: "truck" | "timer" | "eye" | "wrench";
+  title: string;
+  description: string;
+}
+
+/** Four short selling points in the 2×2 strip under the product gallery */
+export const productHighlights: ProductHighlight[] = [
+  { icon: "truck", title: "Ships Flat", description: "Knocks down to cut freight cost" },
+  {
+    icon: "timer",
+    title: "Fast Turnaround",
+    description: "Sample in 2 days, bulk in 12–15",
+  },
+  {
+    icon: "eye",
+    title: "Sells Your Brand",
+    description: "Full-colour print on every panel",
+  },
+  { icon: "wrench", title: "Easy Assembly", description: "No tools, up in minutes" },
+];
+
+/** Four feature cards that fill the Features section on every product page */
+export const productFeatures: ProductValue[] = [
+  {
+    title: "Flat-Pack Design, Lower Freight",
+    description:
+      "Every unit knocks down to panels and packs flat, so a 40HQ carries product instead of air — a container load rate above 90%, which is the difference between a display that ships profitably and one that does not.",
+  },
+  {
+    title: "2-Day Samples, 12–15 Day Bulk Runs",
+    description:
+      "A free 3D render comes back within 24 hours and a physical sample is built and photographed in 2 days. Once you sign the drawing, bulk production runs in 12–15 days.",
+  },
+  {
+    title: "Print That Sells From Across the Aisle",
+    description:
+      "Edge-to-edge UV or screen printing on a rigid, smooth board, colour-matched to your brand. Headers, shelves and side panels carry the campaign, not just a logo.",
+  },
+  {
+    title: "Tool-Free Assembly for Store Staff",
+    description:
+      "Cam locks, dowels and tab-and-slot joints let a store team stand the unit up in minutes — no tools, no glue, no instruction sheet.",
+  },
+];
+
 /**
- * The seven questions on every product page are generated from that product's
+ * The five questions on every product page are generated from that product's
  * own title, so a new upload gets keyword-relevant copy without anyone writing
  * FAQ text. The title is `Main product name - Custom subtitle`; the part before
  * the dash, with the wholesale prefix dropped, is the product phrase the
@@ -39,9 +81,9 @@ const productKeyword = (name: string): string => {
 };
 
 /**
- * Seven questions derived from the product title, its description and the
- * customization service: layout, materials, MOQ, sampling, print, packing and
- * trade terms. Every figure here is already published elsewhere on the site.
+ * Five questions derived from the product title, its description and the
+ * customization service: contents, layout, materials, MOQ and lead times.
+ * Every figure here is already published elsewhere on the site.
  */
 export function productFaqsFor(
   product: Pick<Product, "name" | "description">,
@@ -72,102 +114,14 @@ export function productFaqsFor(
       answer:
         "A standard sample is built in 2 days once dimensions and artwork are approved, and bulk production runs 12–15 days after sample approval. The sample is around US$100 depending on complexity and is refunded once your order reaches 100 sets.",
     },
-    {
-      question: "Can our logo, brand colors and campaign artwork be printed?",
-      answer:
-        "Yes. Send a vector PDF, AI or EPS file, or a bitmap at 300 DPI at final size, set up in CMYK with Pantone references where an exact match matters. A digital proof comes back for written sign-off before the first panel is printed, and the approved file becomes the reference for the batch.",
-    },
-    {
-      question: `How is the ${keyword} packed, and which trade terms do you quote?`,
-      answer:
-        "Cartons with paper corner protection for flat-packed and knock-down units, wooden crates with foam blocking for assembled acrylic, pallets optional, and a container load rate above 90%. Photos of the packed units are sent before the container is loaded, and we quote FOB, CIF or DDP.",
-    },
   ];
 }
-
-/** Artwork rules shown in the second tab. Generic for the whole catalogue. */
-export const artworkGuidelines: ArtworkGuideline[] = [
-  {
-    heading: "File Format and Resolution",
-    body: "Send a vector PDF, AI or EPS file. Bitmap artwork (JPEG, PNG) is accepted at 300 DPI or higher at final print size; anything below that is re-drawn as vector before we print.",
-  },
-  {
-    heading: "Bleed and Safe Zone",
-    body: "Add 3 mm (0.125 in) of bleed on all four sides and keep text, logos and barcodes at least 6 mm (0.25 in) inside the trim line, so nothing important is cut or wrapped around an edge.",
-  },
-  {
-    heading: "Color Mode",
-    body: "Set files up in CMYK. RGB artwork is converted before printing, and Pantone references are matched on press under a color-calibrated light — send the Pantone numbers with the file when an exact match matters.",
-  },
-  {
-    heading: "Fonts and Line Weights",
-    body: "Convert all text to outlines. Keep the smallest type at 6 pt or larger and every rule at 0.25 pt or thicker, or thin strokes break up once they are printed on acrylic or PVC foam board.",
-  },
-  {
-    heading: "Proofing",
-    body: "A digital proof comes back for sign-off before the first panel is printed. Nothing goes on the printer until you approve the proof in writing, and the approved file becomes the reference for the batch.",
-  },
-];
-
-/** Reasons-to-buy panel: factory, design, sample, delivery. */
-export const whyChooseUs: ProductValue[] = [
-  {
-    title: "Built on Our Own Floor",
-    description:
-      "Sheet cutting, edge polishing, UV printing and assembly run in one 23,000 m² plant, so the team that quotes your stand is the team that builds it.",
-  },
-  {
-    title: "Designed Before It Is Priced",
-    description:
-      "Send a product photo and the shelf it stands on. A 3D render comes back in 24 hours, revised until you sign the drawing — before any deposit.",
-  },
-  {
-    title: "Your Sample Sets the Standard",
-    description:
-      "The pre-production sample comes off the production line, not a separate bench. Once you approve it, that unit becomes the inspection reference for the whole run.",
-  },
-  {
-    title: "Packed for the Crossing",
-    description:
-      "Flat-packed or crated with paper corner protection, quoted FOB, CIF or DDP, with photos of the packed units sent before the container is loaded.",
-  },
-];
 
 /** Closing call to action, shared by every product page */
 export const productCta = {
   title: "Need Jack's Team to Review Your Stand Specification?",
   description:
     "Share your product size, target quantity, artwork status and the retail channel the stand ships to. Jack's team returns a structure plan, a free 3D render, a sample date and a factory-direct price from 100 sets.",
-};
-
-/**
- * Quick-contact stack that sits under the photos on every product page:
- * the quote shortcut (anchored to the form in the right column), the
- * references link, the two direct channels, three service points and an
- * escalation line.
- */
-export const productQuickContact = {
-  /**
-   * Opens the site-wide quote dialog through `data-inquiry-open`; the href is
-   * the no-JS fallback and must stay a real page.
-   */
-  quote: { label: "Get a Quick Quote & 3D Design", href: "/contact/" },
-  /** Decorative review stars above the references link */
-  stars: 6,
-  referrals: { label: "See Our Client Referrals", href: "/customer-testimonials/" },
-  emailLabel: "Email Us",
-  whatsappLabel: "WhatsApp",
-  points: ["Free Design", "24h Response", "MOQ 100 Units (test run)"],
-  /**
-   * [VERIFY] Seven@oneplusdisplay.com is a per-rep mailbox supplied by the
-   * client; site.contact.email (inquiry@) stays the address on every form.
-   * Confirm the mailbox is live before launch.
-   */
-  help: {
-    before: "Need help? Contact our experts at",
-    email: "Seven@oneplusdisplay.com",
-    after: "for custom solutions and bulk pricing.",
-  },
 };
 
 /** Key terms repeated beside the six order steps */
