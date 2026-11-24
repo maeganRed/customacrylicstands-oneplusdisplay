@@ -147,7 +147,7 @@ export const homeSections = {
   video: {
     title: "Walk Our Factory Floor Before You Order",
     subtitle:
-      "See our real CNC cutting, bending, UV printing, assembly, and QC lines in Dongguan—real floor footage, never stock video.",
+      "See our real production floor, UV printing, assembly, and QC inspection in Dongguan—real factory footage, never stock video.",
     cta: { label: "Watch More Factory Videos", href: "/videos/" },
   },
   /** 07 — customer programmes */
@@ -298,7 +298,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Are you a direct factory or a trading company?",
     answer:
-      "One Plus Display is a direct display stand manufacturer in Dongguan, China, operating a 23,000 m² facility since 2013. We own all cutting, bending, UV printing, assembly, and QC equipment in-house. Brands, retail chains, and agencies work directly with our engineers for factory pricing, faster drawing revisions, and direct production control.",
+      "One Plus Display is a direct display stand manufacturer in Dongguan, China, operating a 23,000 m² facility since 2013. We own all fabrication, UV printing, assembly, and QC lines in-house. Brands, retail chains, and agencies work directly with our engineers for factory pricing, faster drawing revisions, and direct production control.",
   },
   {
     question: "What types and sizes of custom display stands do you manufacture?",
@@ -328,12 +328,12 @@ export const homeFaq: FaqItem[] = [
   {
     question: "How fast can you make a custom sample?",
     answer:
-      "Standard acrylic or PVC foam board samples take 2 days after you approve the dimensions and artwork. Complex units with locks, LED lighting, or multi-part bonding take slightly longer, and we confirm the exact timeline before you pay.",
+      "Standard acrylic or PVC foam board samples take 2 days after you approve the dimensions and artwork. Complex units with locks, LED lighting, or multi-part structures take slightly longer, and we confirm the exact timeline before you pay.",
   },
   {
     question: "How long does bulk production take?",
     answer:
-      "Bulk production takes 12–15 days after sample approval and deposit receipt. Because UV printing, cutting, polishing, bonding, inspection, and packing all happen on our own factory floor, we keep your schedule tight and predictable.",
+      "Bulk production takes 12–15 days after sample approval and deposit receipt. Because printing, fabrication, assembly, inspection, and packing all happen on our own factory floor, we keep your schedule tight and predictable.",
   },
   {
     // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
@@ -365,7 +365,7 @@ export const homeFaq: FaqItem[] = [
     // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
     question: "How do you guarantee quality across a bulk order?",
     answer:
-      "Five full-time QC inspectors run three strict checkpoints: incoming material checks, in-line checks during cutting, bending, and assembly (±1 mm tolerance), and pre-shipment load, drop, and packing tests sampled to ISO 2859-1. We film and photograph every batch and send the report with your shipping documents.",
+      "Five full-time QC inspectors run three strict checkpoints: incoming material checks, in-line checks during fabrication and assembly (±1 mm tolerance), and pre-shipment load, drop, and packing tests sampled to ISO 2859-1. We film and photograph every batch and send the report with your shipping documents.",
   },
   {
     question: "Do you ship custom display stands internationally?",
@@ -407,7 +407,7 @@ export const homeDefinition: HomeDefinition = {
   title:
     "Your One-Stop **Custom Display Stand Manufacturer** for Bulk B2B Orders",
   paragraph:
-    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board display stands for global brands, wholesalers, and retail chains. One team manages your structural design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board display stands that help global brands, wholesalers, and retail chains stand out in-store. One team manages your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
   terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
     { label: "Tour our factory", href: "/about-us/" },
@@ -435,8 +435,7 @@ export const homeTierThumbnails: GalleryImage[] = [...categories]
 
 export const homeOffer = {
   eyebrow: "ZERO-RISK ORDERING SINCE 2013",
-  title:
-    "Your One-Stop Display Partner: **From Free 3D Design to Doorstep Delivery**",
+  title: "Your One-Stop Display Partner: From **Free 3D Design** to Doorstep Delivery",
   items: [
     "Free 3D render within 24 hours, built to your exact product size and artwork",
     "Unlimited free drawing revisions until you sign off on every detail",
@@ -462,9 +461,9 @@ export const homeOffer = {
  */
 export const homeStatement = {
   eyebrow: "ONE PLUS DISPLAY · DONGGUAN, CHINA · SINCE 2013",
-  title: "Every stand we build has one job: to sell what you put on it.",
+  title: "Built to stand out on the shelf. Manufactured under one 23,000 m² roof.",
   subtitle:
-    "One factory in Dongguan, 23,000 m² — design, sampling, production and shipping under one roof, delivered FOB, CIF or DDP to your warehouse.",
+    "Custom acrylic and PVC foam board displays—designed to sell your products and delivered FOB, CIF, or DDP straight to your warehouse.",
   image: images.aboutAcrylicLine,
   alt: "Assembly line at the One Plus Display factory in Dongguan",
 };

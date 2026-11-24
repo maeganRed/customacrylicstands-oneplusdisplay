@@ -70,7 +70,7 @@ export const orderSteps: OrderStep[] = [
   {
     step: "05",
     title: "Mass Production & QC",
-    text: "UV printing, cutting, bending, diamond polishing, and assembly run to ±1 mm tolerance, with dimensional checks at every single station.",
+    text: "Printing, fabrication, and assembly run to ±1 mm tolerance, with strict dimensional checks at every stage so every unit matches your approved sample.",
     bullets: [
       "12–15 days on our own factory floor",
       "Dimensional checks held to ±1 mm",

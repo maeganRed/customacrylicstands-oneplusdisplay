@@ -84,7 +84,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "Bring us your product and launch date. We handle 3D design, sampling, bulk production, and global shipping from our own Dongguan factory.",
+          "Turn crowded retail aisles into your brand's spotlight. Bring us your product and launch date—we handle 3D design, sampling, bulk production, and global shipping from our own Dongguan factory.",
         primaryCta: {
           label: "Get Your Free 3D Design & Quote",
           href: "/contact/",
@@ -102,7 +102,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "Send your dimensions and artwork. We cut, heat-bend and assemble each design in our own Dongguan workshop — clear, frosted, black or Pantone-matched — and you see a free 3D render first, then a real sample in your hands.",
+          "Make your products impossible to miss—in clear, frosted, black, or Pantone-matched finishes built around your brand identity. Send your dimensions and artwork to get a free 3D render first, then hold a real sample before you commit to bulk.",
         primaryCta: {
           label: "Claim My Free 3D Design",
           href: "/contact/",
@@ -116,7 +116,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "Rigid, lightweight foam board with direct UV printing. Flat-packed to reach a 90%+ container load rate and lower your shipping cost.",
+          "Turn seasonal promotions into high-impact brand zones. Full-color UV graphics on rigid, lightweight foam board—flat-packed for a 90%+ container load rate to cut your freight cost.",
         primaryCta: {
           label: "Get a Factory Quote",
           href: "/contact/",
