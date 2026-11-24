@@ -2,10 +2,10 @@ import type { FaqItem, Product, ProductValue, SpecRow } from "../types";
 
 /**
  * Copy shared by every product page: the four highlights under the gallery,
- * the four product features, the closing call to action, the specification
- * small print, and the generator that writes five product questions from the
- * product title. The inquiry form wording lives in `inquiry.ts`, because the
- * pop-up quote dialog uses the same fields.
+ * the trust row below them, the four product features, the closing call to
+ * action, the specification small print, and the generator that writes five
+ * product questions from the product title. The inquiry form wording lives
+ * in `inquiry.ts`, because the pop-up quote dialog uses the same fields.
  *
  * Per-product content (photos, title, description, specification lines) lives
  * in `products.ts`. Nothing here repeats it, and this file imports nothing but
@@ -20,24 +20,22 @@ export const productSpecNote =
 export interface ProductHighlight {
   icon: "truck" | "timer" | "eye" | "wrench";
   title: string;
-  description: string;
 }
 
-/** Four short selling points in the 2×2 strip under the product gallery */
+/** Four short labels in the 2×2 strip under the product gallery */
 export const productHighlights: ProductHighlight[] = [
-  { icon: "truck", title: "Ships Flat", description: "Knocks down to cut freight cost" },
-  {
-    icon: "timer",
-    title: "Fast Turnaround",
-    description: "Sample in 2 days, bulk in 12–15",
-  },
-  {
-    icon: "eye",
-    title: "Sells Your Brand",
-    description: "Full-colour print on every panel",
-  },
-  { icon: "wrench", title: "Easy Assembly", description: "No tools, up in minutes" },
+  { icon: "truck", title: "Ships Flat" },
+  { icon: "timer", title: "Fast Turnaround" },
+  { icon: "eye", title: "Brand-Ready Print" },
+  { icon: "wrench", title: "Tool-Free Assembly" },
 ];
+
+/** Trust row under the highlights: review stars, referrals link, service points */
+export const productTrust = {
+  stars: 6,
+  referrals: { label: "See Our Client Referrals", href: "/customer-testimonials/" },
+  points: ["Free Design", "24h Response", "MOQ 100 Units (test run)"],
+};
 
 /** Four feature cards that fill the Features section on every product page */
 export const productFeatures: ProductValue[] = [

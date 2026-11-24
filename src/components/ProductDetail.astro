@@ -1,5 +1,5 @@
 ---
-import { Eye, Timer, Truck, Wrench } from "lucide-react";
+import { ArrowRight, Check, Eye, Star, Timer, Truck, Wrench } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs.tsx";
 import ProductGallery from "./ProductGallery.tsx";
 import ProductCard from "./ProductCard.tsx";
@@ -14,6 +14,7 @@ import {
   productFeatures,
   productHighlights,
   productSpecNote,
+  productTrust,
 } from "../data/productPage";
 import { inquiryForm } from "../data/inquiry";
 import { categoryHref } from "../data/routes";
@@ -102,15 +103,15 @@ const structuredData = [
     </div>
   </div>
 
-  <!-- 02 — Gallery, overview + inquiry form, then the four highlights.
-       Mobile reads in DOM/order sequence; on lg the highlights move back under
+  <!-- 02 — Gallery, overview + inquiry form, then the four highlights and the
+       trust row. Mobile reads in DOM/order sequence; on lg they move back under
        the gallery via explicit grid placement. -->
   <section class="container-page grid gap-6 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12 lg:gap-y-4 lg:py-8">
     <div class="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
       <ProductGallery images={product.images} label={product.name} client:visible />
     </div>
 
-    <div class="order-2 min-w-0 lg:col-start-2 lg:row-start-1">
+    <div class="order-2 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
       <p class="eyebrow text-primary-600">{product.categoryName}</p>
       <h1 class="mt-2 text-xl font-bold leading-snug text-gray-900 sm:text-2xl lg:text-[1.75rem]">
         {product.name}
@@ -248,23 +249,53 @@ const structuredData = [
       </div>
     </div>
 
-    <div class="order-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-start-1 lg:row-start-2">
-      {
-        highlights.map(({ Icon, title, description }) => (
-          <div class="flex items-start gap-3 rounded-xs border border-gray-200 bg-white p-4">
-            <Icon
-              className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
-              aria-hidden="true"
-            />
-            <div>
-              <p class="text-sm font-semibold text-gray-900">{title}</p>
-              <p class="mt-0.5 text-xs leading-relaxed text-gray-600">
-                {description}
-              </p>
+    <div class="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+      <div class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+        {
+          highlights.map(({ Icon, title }) => (
+            <div class="flex items-center gap-2.5">
+              <Icon
+                className="h-5 w-5 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              <span class="text-sm leading-relaxed text-gray-700">{title}</span>
             </div>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
+
+      <div class="mt-5 flex flex-col items-center gap-3">
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          {Array.from({ length: productTrust.stars }).map((_, index) => (
+            <Star
+              key={index}
+              className="h-4 w-4 fill-amber-400 text-amber-400"
+            />
+          ))}
+        </div>
+
+        <a
+          class="inline-flex items-center justify-center gap-1 text-sm text-primary-600 hover:underline"
+          href={productTrust.referrals.href}
+        >
+          {productTrust.referrals.label}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+
+        <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-gray-600">
+          {
+            productTrust.points.map((point) => (
+              <li class="flex items-center gap-1.5">
+                <Check
+                  className="h-3.5 w-3.5 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
