@@ -411,20 +411,21 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
         style={`background-image:url('${homeStatement.image}')`}
       ></div>
       <div
-        class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/45 md:from-black/75 md:via-black/55 md:to-black/15"
+        class="absolute inset-0"
+        style="background: linear-gradient(to right, rgba(9,17,36,0.72) 0%, rgba(9,17,36,0.45) 55%, rgba(9,17,36,0.15) 100%)"
       ></div>
       <div class="container-page relative flex min-h-[440px] items-center py-28 md:min-h-[600px] md:py-40">
         <div class="max-w-[900px]">
-          <p class="text-xs tracking-[0.2em] text-white/70 uppercase">
+          <p class="text-xs tracking-[0.2em] text-white/85 uppercase drop-shadow-[0_1px_4px_rgba(8,15,32,0.5)]">
             {homeStatement.eyebrow}
           </p>
           <h2
             id="statement"
-            class="mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-white md:text-5xl lg:text-[56px]"
+            class="mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(8,15,32,0.5)] md:text-5xl lg:text-[56px]"
           >
             {homeStatement.title}
           </h2>
-          <p class="mt-6 max-w-[600px] text-base leading-relaxed text-white/80 md:text-lg">
+          <p class="mt-6 max-w-[600px] text-base leading-relaxed text-white/90 drop-shadow-[0_1px_6px_rgba(8,15,32,0.45)] md:text-lg">
             {homeStatement.subtitle}
           </p>
         </div>
