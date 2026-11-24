@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import type { Category, NavItem } from "../types";
 import { mainNav } from "../data/navigation";
@@ -7,23 +7,9 @@ import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
 
 /**
- * Presence of the header, driven by the scroll direction:
- * "full"    — top of the page: contact bar + nav bar, everything visible.
- * "compact" — reading mode: the contact bar has slid out of view, keeping the
- *             whole header laid out so nothing below shifts.
- * "hidden"  — scrolling downwards: the header sits above the viewport.
+ * The header stays pinned at the top of the page: the contact bar and the main
+ * navigation are always visible, no matter which way the user scrolls.
  */
-type HeaderMode = "full" | "compact" | "hidden";
-
-/* Height of the contact bar (py-2 + text-sm ≈ 36px = -translate-y-9). The
-   header slides up by exactly this much instead of collapsing the bar, so its
-   own height never changes — collapsing a sticky element would push the whole
-   page up. Change together with the bar's padding below. */
-const CONTACT_BAR_HEIGHT = 36;
-/** Downward travel before the header leaves the viewport */
-const HIDE_TRAVEL = 96;
-/** A short move upwards is enough to bring it straight back */
-const REVEAL_TRAVEL = 8;
 
 interface HeaderProps {
   nav?: NavItem[];
@@ -79,66 +65,8 @@ export default function Header({
   const [openSection, setOpenSection] = useState<string | null>(null);
   /* Read after hydration so the server and client markup stay identical */
   const [path, setPath] = useState("");
-  const [mode, setMode] = useState<HeaderMode>("full");
-
-  /* Mirror state for the scroll handler, which lives in a one-shot effect */
-  const modeRef = useRef<HeaderMode>("full");
-  /* Keeps the header in place while the pointer rests on it — scrolling with
-     the nav or a dropdown open must not pull it away. Refs, not state:
-     they gate the handler, they do not render anything. */
-  const hoverRef = useRef(false);
-  const drawerRef = useRef(false);
-
-  const applyMode = (next: HeaderMode): void => {
-    if (modeRef.current === next) return;
-    modeRef.current = next;
-    setMode(next);
-  };
 
   useEffect(() => setPath(window.location.pathname), []);
-
-  useEffect(() => {
-    drawerRef.current = mobileOpen;
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    /* Travel accumulated in the current scroll direction */
-    let travel = 0;
-
-    const onScroll = (): void => {
-      const y = window.scrollY;
-      const delta = y - lastY;
-      lastY = y;
-
-      /* Top of the page: the header is back to its full height */
-      if (y <= CONTACT_BAR_HEIGHT) {
-        travel = 0;
-        applyMode("full");
-        return;
-      }
-
-      /* Open drawer or pointer over the nav — the header stays put */
-      if (drawerRef.current || hoverRef.current) return;
-
-      travel = travel * delta > 0 ? travel + delta : delta;
-
-      if (travel > HIDE_TRAVEL) {
-        travel = 0;
-        applyMode("hidden");
-      } else if (travel < -REVEAL_TRAVEL || modeRef.current === "full") {
-        /* Scrolling up reveals it at once; anything below the contact bar
-           drops that bar, even before the header has hidden itself */
-        travel = 0;
-        applyMode("compact");
-      }
-    };
-
-    /* Restored scroll position after a reload */
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   /** An item is highlighted when it, one of its children, or a `match` prefix owns the page */
   const isItemActive = (item: NavItem): boolean =>
@@ -154,26 +82,8 @@ export default function Header({
     setOpenSection(null);
   };
 
-  const compact = mode !== "full";
-
   return (
-    <header
-      onMouseEnter={() => {
-        hoverRef.current = true;
-      }}
-      onMouseLeave={() => {
-        hoverRef.current = false;
-      }}
-      className={`sticky top-0 z-50 border-b border-gray-200 bg-white transition-transform duration-300 ease-out ${
-        /* Sliding up by the contact bar's height keeps it out of view while
-           the layout box stays exactly the same */
-        mode === "hidden"
-          ? "-translate-y-full"
-          : compact
-            ? "translate-y-0 md:-translate-y-9"
-            : "translate-y-0"
-      }`}
-    >
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
       {/* Top info bar */}
       <div className="hidden bg-navy-900 py-2 text-sm text-white/70 md:block">
         {/* Right-aligned: the enlarged logo block covers the left side of this bar */}
@@ -205,17 +115,10 @@ export default function Header({
               top bar (36px) + main bar (4rem/64px) = 100px: the full header.
               Corner radii are half the block height, keeping both ends
               semicircular — change them together with the height.
-              Change -mt-9 together with the top bar padding.
-              Once the contact bar has slid away the block shrinks back to the
-              nav bar alone (4rem/64px, radii 2rem), staying flush with the
-              header's bottom edge while the bar slides out behind it. */}
+              Change -mt-9 together with the top bar padding. */}
           <a
             href="/"
-            className={`relative z-10 flex shrink-0 items-center justify-center md:border md:border-gray-200 md:bg-white md:px-6 md:transition-all md:duration-300 md:ease-out ${
-              compact
-                ? "md:h-16 md:rounded-tl-[2rem] md:rounded-br-[2rem]"
-                : "md:-mt-9 md:h-[6.25rem] md:self-start md:rounded-tl-[3.125rem] md:rounded-br-[3.125rem]"
-            }`}
+            className="relative z-10 flex shrink-0 items-center justify-center md:border md:border-gray-200 md:bg-white md:px-6 md:transition-all md:duration-300 md:ease-out md:-mt-9 md:h-[6.25rem] md:self-start md:rounded-tl-[3.125rem] md:rounded-br-[3.125rem]"
             aria-label={site.name}
           >
             <img
@@ -223,9 +126,7 @@ export default function Header({
               alt={site.logo.alt}
               width={1443}
               height={301}
-              className={`h-9 w-auto transition-[height] duration-300 ease-out ${
-                compact ? "md:h-11" : "md:h-14"
-              }`}
+              className="h-9 w-auto transition-[height] duration-300 ease-out md:h-14"
             />
           </a>
 
