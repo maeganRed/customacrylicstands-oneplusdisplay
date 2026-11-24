@@ -10,7 +10,7 @@ import { site } from "./site";
  * data. The phone number stays in the header and footer only; the panel
  * keeps four channels (email, WhatsApp, address, website).
  * Figures (13 years, 23,000 m², MOQ 100 sets) are the ones already on file in
- * `site.ts` and `home2.ts` — nothing new is claimed here.
+ * `site.ts` and `home.ts` — nothing new is claimed here.
  */
 
 export interface ContactChannel {

@@ -4,7 +4,7 @@ import { images } from "./images";
 /**
  * /quality/ page content: the full batch quality record moved off the home
  * page (3 inspection gates, 6 tests, test-video placeholders, report note).
- * The home2 preview carries only a one-line summary and links here.
+ * The home page carries only a brief quality summary and links here.
  *
  * Shapes mirror the `QualityGate` / `QualityTest` interfaces in `home.ts`
  * (kept local so the old home page's import chain stays untouched); the two

@@ -19,9 +19,9 @@ import { certifications } from "../data/certifications";
 import { featuredProducts } from "../data/products";
 import { styleCategories } from "../data/categories";
 import { categoryHref, productHref } from "../data/routes";
-import { home2BrandLogos } from "../data/home2";
 import {
   homeBrandFootprint,
+  homeBrandLogos,
   homeCertifications,
   homeCta,
   homeCustomizationRows,
@@ -384,7 +384,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
         </div>
         <ul class="grid grid-cols-3 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6 lg:gap-5">
           {
-            home2BrandLogos.map((brand) => (
+            homeBrandLogos.map((brand) => (
               <li
                 class="group flex items-center justify-center overflow-hidden rounded-xs border border-gray-200 bg-white px-1 py-3 transition-colors duration-200 hover:border-primary-200 md:py-4"
               >

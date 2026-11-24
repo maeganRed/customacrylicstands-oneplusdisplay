@@ -79,7 +79,7 @@ export const homeCertifications = {
 /**
  * Brand footprint under the certificate block: the retail and FMCG brands
  * whose stores and shelves carry our stands. The 24 logos live in
- * `home2BrandLogos` (the same single source of truth the /home2/ preview uses),
+ * `homeBrandLogos`, the single source of truth for the brand list,
  * so the list is never written twice.
  */
 export const homeBrandFootprint = {
@@ -88,6 +88,46 @@ export const homeBrandFootprint = {
   subtitle:
     "From Fortune 500 FMCG leaders to fast-growing retail chains, global buyers rely on our factory to put their products front and center in stores across North America, Europe, and Australia.",
 };
+
+/* --------------------------------------------------------------------------
+   02b — Brand footprint: 24 customer logos in a pure-CSS marquee, modelled
+   on the group's Chinese site (id=brands). International brands first,
+   domestic brands last. NOTE: showing these logos on the English site is a
+   public claim of client relationships — see docs/copy-claims-review.md.
+   -------------------------------------------------------------------------- */
+
+export interface BrandLogo {
+  /** Brand name; also used as the img alt text */
+  name: string;
+  src: string;
+}
+
+export const homeBrandLogos: BrandLogo[] = [
+  { name: "Lay's", src: images.brandLays },
+  { name: "Sam's Club", src: images.brandSamsClub },
+  { name: "M&M's", src: images.brandMnMs },
+  { name: "Colgate", src: images.brandColgate },
+  { name: "Coca-Cola", src: images.brandCocaCola },
+  { name: "POP MART", src: images.brandPopMart },
+  { name: "RELX", src: images.brandRelx },
+  { name: "Walmart", src: images.brandWalmart },
+  { name: "NIVEA", src: images.brandNivea },
+  { name: "Costco", src: images.brandCostco },
+  { name: "Champion", src: images.brandChampion },
+  { name: "Disney", src: images.brandDisney },
+  { name: "Fanta", src: images.brandFanta },
+  { name: "Oreo", src: images.brandOreo },
+  { name: "Pokémon", src: images.brandPokemon },
+  { name: "Caterpillar", src: images.brandCaterpillar },
+  { name: "Kinder", src: images.brandKinder },
+  { name: "L'Oréal", src: images.brandLOreal },
+  { name: "Red Bull", src: images.brandRedBull },
+  { name: "Monster Energy", src: images.brandMonster },
+  { name: "LEGO", src: images.brandLego },
+  { name: "Malawangzi", src: images.brandMalawangzi },
+  { name: "Chengde Lulu", src: images.brandChengdeLulu },
+  { name: "Yunnan Baiyao", src: images.brandYunnanBaiyao },
+];
 
 /**
  * Headings and CTAs for every home page section, kept together so the page

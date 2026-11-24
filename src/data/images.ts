@@ -161,9 +161,9 @@ export const images = {
   brandChengdeLulu: "/images/brands/brand-20.webp",
   brandYunnanBaiyao: "/images/brands/brand-21.webp",
 
-  // Capability-strip icons (the home2 preview). The sample-validation icon
-  // is the original file from the group's Chinese site; the other three are
-  // inline SVG paths stored in `home2.ts`.
+  // Capability-strip icons. The sample-validation icon is the original file
+  // from the group's Chinese site; the other three are defined as inline
+  // SVG paths in the page data.
   iconSampleValidation: "/images/icons/cardboard-display-stand.svg",
 
   // Social preview
