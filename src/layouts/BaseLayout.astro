@@ -64,8 +64,8 @@ const ogImage = new URL(image, site.url).href;
   <body class="flex min-h-screen flex-col">
     <slot />
 
-    <!-- Back-to-top: fades in past 600px, hides when the footer is in view
-         so it never sits on top of footer links on small screens -->
+    <!-- Back-to-top: fades in past 600px and stays visible all the way to
+         the bottom, so it is always clickable -->
     <button
       id="back-to-top"
       type="button"
@@ -93,8 +93,6 @@ const ogImage = new URL(image, site.url).href;
         if (!btn) return;
 
         const SHOW_AFTER = 600;
-        const footer = document.querySelector("footer");
-        let footerVisible = false;
 
         /* Opacity alone is not enough: a hidden button must also ignore taps. */
         const setVisible = (visible) => {
@@ -108,18 +106,8 @@ const ogImage = new URL(image, site.url).href;
         const update = () => {
           const scrollY =
             window.scrollY || document.documentElement.scrollTop || 0;
-          setVisible(scrollY > SHOW_AFTER && !footerVisible);
+          setVisible(scrollY > SHOW_AFTER);
         };
-
-        if (footer && "IntersectionObserver" in window) {
-          new IntersectionObserver(
-            ([entry]) => {
-              footerVisible = entry.isIntersecting;
-              update();
-            },
-            { threshold: 0 },
-          ).observe(footer);
-        }
 
         window.addEventListener("scroll", update, { passive: true });
         /* The html rule (scroll-behavior: smooth) handles the animation and
