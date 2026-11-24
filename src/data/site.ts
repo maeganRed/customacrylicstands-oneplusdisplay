@@ -103,7 +103,7 @@ export const site = {
           label: "Get My Free 3D Design",
           href: "/contact/",
         },
-        image: images.heroMediaPvc,
+        image: images.heroBg03,
       },
       {
         badge: "One Plus Display · Co-Packing & Pre-Filled Display Service",
