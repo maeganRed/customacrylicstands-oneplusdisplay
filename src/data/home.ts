@@ -99,11 +99,12 @@ export const homeBrandFootprint = {
  * risk reversal reads as a labelled package rather than another paragraph.
  */
 export const homeSections = {
-  /** 02 — design, sampling and production as three capability cards */
+  /** 02 — design, prototyping, production and shipping as four capability cards */
   customization: {
-    title: "**Design, Sampling, and Bulk Production** — All Under One Roof",
+    title:
+      "**Concept Design, Prototyping, Production & Shipping** — All Under One Roof",
     subtitle:
-      "No middlemen and no outsourced workshops. Every stage of your display project runs on our own factory floor.",
+      "No middlemen and no outsourced workshops. Every stage of your display project—from initial concept to global delivery—is managed directly by our team.",
     cta: {
       label: "Start Your Custom Display Project",
       href: "/contact/",
@@ -211,7 +212,8 @@ export const homeWhyStats: Stat[] = [
 ];
 
 /* --------------------------------------------------------------------------
-   02 — Customisation as three capability cards: design, sampling, production
+   02 — Customisation as four capability cards: design, prototyping,
+   production and shipping
    -------------------------------------------------------------------------- */
 
 export interface CustomizationRow {
@@ -224,18 +226,18 @@ export interface CustomizationRow {
 
 export const homeCustomizationRows: CustomizationRow[] = [
   {
-    label: "01 · DESIGN",
-    title: "Structural & Graphic Engineering",
-    body: "We calculate shelf load, structure, and material costs around your product and store channel, then deliver production-ready drawings. Print-ready graphic layout support is included.",
+    label: "01 · CONCEPT DESIGN",
+    title: "Concept, Structure & Graphic Design",
+    body: "We calculate shelf load, structure, and material costs around your product and store channel, then deliver a free 3D render in 24 hours and production-ready drawings. Print-ready graphic layout support is included.",
     image: {
       src: images.placeholderProcess02,
       alt: "3D render of a custom acrylic display stand beside its itemized factory quotation",
     },
   },
   {
-    label: "02 · SAMPLING",
-    title: "2-Day Sample Before Bulk Runs",
-    body: "Validate the structure, size, and finish with a 24-hour 3D render and a 2-day physical sample. We catch and fix every detail before mass production starts.",
+    label: "02 · PROTOTYPING",
+    title: "2-Day Prototyping Before Bulk Runs",
+    body: "Validate the structure, size, and finish with a physical prototype built on our own line in 2 days. We catch and fix every detail before mass production starts.",
     image: {
       src: images.aboutLaminating,
       alt: "One Plus Display sample room holding approved custom display prototypes",
@@ -243,11 +245,20 @@ export const homeCustomizationRows: CustomizationRow[] = [
   },
   {
     label: "03 · PRODUCTION",
-    title: "High-Volume In-House Output",
-    body: "Our 23,000 m² facility produces 350,000+ displays per month. Strict in-line checks and pre-shipment inspections ensure every carton matches your signed sample.",
+    title: "High-Volume In-House Production",
+    body: "Our 23,000 m² facility produces 350,000+ displays per month to ±1 mm tolerance. Strict in-line checks and pre-shipment inspections ensure every carton matches your signed sample.",
     image: {
       src: images.factory,
       alt: "Cutting and printing equipment running on the One Plus Display factory floor",
+    },
+  },
+  {
+    label: "04 · SHIPPING",
+    title: "Export Packing & Global Shipping",
+    body: "Flat-packed for a 90%+ container load rate or shipped pre-assembled in wooden crates, backed by load and drop test videos. Delivered FOB, CIF, or DDP straight to your warehouse.",
+    image: {
+      src: images.factoryPvcProcess,
+      alt: "Finished display batch staged for packing on the One Plus Display factory floor",
     },
   },
 ];
