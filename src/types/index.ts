@@ -200,13 +200,6 @@ export interface FaqItem {
   answer: string;
 }
 
-/** One tab of the product page information panel */
-export interface ProductTab {
-  /** DOM id and deep-link hash, e.g. "specifications" */
-  id: string;
-  label: string;
-}
-
 /** One artwork-preparation rule shown in the Artwork Guidelines panel */
 export interface ArtworkGuideline {
   heading: string;

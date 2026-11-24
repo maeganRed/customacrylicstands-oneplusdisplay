@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs.tsx";
 import ProductGallery from "./ProductGallery.tsx";
-import ProductTabs from "./ProductTabs.tsx";
 import ProductCard from "./ProductCard.tsx";
 import SectionHeader from "./SectionHeader.tsx";
 import FaqAccordion from "./FaqAccordion.tsx";
@@ -16,17 +15,12 @@ import FinalCTA from "./FinalCTA.tsx";
 import { relatedProducts } from "../data/products";
 import { categoryBySlug } from "../data/categories";
 import {
-  artworkGuidelines,
   productCta,
   productFaqsFor,
-  productOrderTerms,
   productQuickContact,
   productSpecNote,
-  productTabs,
-  whyChooseUs,
 } from "../data/productPage";
 import { inquiryForm } from "../data/inquiry";
-import { orderSteps } from "../data/orderProcess";
 import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
 import type { Product, SpecRow } from "../types";
@@ -327,18 +321,44 @@ const structuredData = [
     initTelInputs();
   </script>
 
-  <!-- 02 — Product Details (Overview first) / Artwork Guidelines / Order Process / Why Choose -->
-  <ProductTabs
-    client:idle
-    tabs={productTabs}
-    overview={product.overview}
-    specs={specs}
-    note={productSpecNote}
-    artwork={artworkGuidelines}
-    whyChoose={whyChooseUs}
-    steps={orderSteps}
-    terms={productOrderTerms}
-  />
+  <!-- 02 — One product information card, aligned with the inquiry column above -->
+  <section class="bg-gray-50 py-6 lg:py-8">
+    <div class="container-page lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12">
+      <div
+        id="specifications"
+        class="scroll-mt-36 border border-gray-200 bg-white p-5 sm:p-8 lg:col-start-2"
+      >
+        <h2 class="text-xl font-bold text-gray-900">Product Information</h2>
+
+        <h3 class="mt-5 text-xs font-bold uppercase tracking-wider text-gray-500">
+          Overview
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-gray-700">{product.overview}</p>
+
+        <h3 class="mt-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+          Specifications
+        </h3>
+        <dl class="mt-3 border-t border-gray-200">
+          {specs.map((row) => (
+            <div class="grid gap-1 border-b border-gray-200 py-3 sm:grid-cols-[200px_1fr] sm:gap-6">
+              <dt class="text-sm font-medium text-gray-500">{row.label}</dt>
+              <dd class="text-sm leading-relaxed text-gray-900">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <p class="mt-4 text-sm italic text-gray-500">{productSpecNote}</p>
+
+        <p class="mt-6 border-t border-gray-100 pt-4 text-xs text-gray-500">
+          <a class="underline hover:text-primary-600" href="/order-process/">
+            See the full order process →
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- 03 — Seven questions written from this product's title -->
   <FaqAccordion

@@ -2,29 +2,20 @@ import type {
   ArtworkGuideline,
   FaqItem,
   Product,
-  ProductTab,
   ProductValue,
   SpecRow,
 } from "../types";
 
 /**
- * Copy shared by every product page: the four information tabs, the artwork
- * rules, the reasons-to-buy panel, the closing call to action, and the
- * generator that writes the seven product questions from the product title.
- * The inquiry form wording lives in `inquiry.ts`, because the pop-up quote
- * dialog uses the same fields.
+ * Copy shared by every product page: the artwork rules, the reasons-to-buy
+ * panel, the closing call to action, and the generator that writes the seven
+ * product questions from the product title. The inquiry form wording lives in
+ * `inquiry.ts`, because the pop-up quote dialog uses the same fields.
  *
  * Per-product content (photos, title, description, Overview, specification
  * lines) lives in `products.ts`. Nothing here repeats it, and this file
  * imports nothing but types, so the two can never form a circular dependency.
  */
-
-export const productTabs: ProductTab[] = [
-  { id: "specifications", label: "Product Details" },
-  { id: "artwork-guidelines", label: "Artwork Guidelines" },
-  { id: "order-process", label: "Order Process" },
-  { id: "why-choose", label: "Why Choose One Plus Display" },
-];
 
 /** Small print under the specification table, shared by every product */
 export const productSpecNote =
