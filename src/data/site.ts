@@ -98,7 +98,7 @@ export const site = {
            post-enquiry detail, while "24h 3D + 2-day sample" cuts the risk of
            a first order and echoes the customization / order-terms sections.
            The finishing keywords stay in the description below. */
-        titleLine2: "Free 3D Render in 24 Hours · Physical Sample in 2 Days",
+        titleLine2: "Free 3D Render in 24 Hours · Physical Sample in 2 Days",
         qualifiers: [],
         highlights: [],
         description:
