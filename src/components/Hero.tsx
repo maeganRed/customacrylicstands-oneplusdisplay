@@ -211,13 +211,13 @@ export default function Hero({
           className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 md:animate-hero-kenburns ${
             bg.frontIsA ? "opacity-100" : "opacity-0"
           }`}
-          style={{ backgroundImage: `url(${bg.a})` }}
+          style={{ backgroundImage: `url("${bg.a}")` }}
         />
         <div
           className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 md:animate-hero-kenburns ${
             bg.frontIsA ? "opacity-0" : "opacity-100"
           }`}
-          style={{ backgroundImage: bg.b ? `url(${bg.b})` : undefined }}
+          style={{ backgroundImage: bg.b ? `url("${bg.b}")` : undefined }}
         />
         {/* Phone: the photo fades into the navy grid along its lower edge.
             Desktop: the original left-to-right wash that keeps copy legible. */}

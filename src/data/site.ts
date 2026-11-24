@@ -78,13 +78,13 @@ export const site = {
       "Free 3D render in 24h · Sample in 2 days · Bulk in 12–15 days · MOQ 100 sets",
     slides: [
       {
-        badge: "One Plus Display · Direct Custom Display Factory Since 2013",
-        titleLine1: "Custom Acrylic & PVC Display Stands",
+        badge: "One Plus Display · Direct Acrylic Display Factory Since 2013",
+        titleLine1: "Custom Acrylic Display Stands",
         titleLine2: "Factory-Direct One-Stop Service · MOQ 100 Sets",
         qualifiers: [],
         highlights: [],
         description:
-          "Turn crowded retail aisles into your brand's spotlight. Bring us your product and launch date—we handle 3D design, sampling, bulk production, and global shipping from our own Dongguan factory.",
+          "Turn crowded retail aisles into your brand's spotlight. Send your product dimensions and launch date—we handle 3D design, 2-day sampling, bulk production, and global shipping from our Dongguan factory.",
         primaryCta: {
           label: "Get Your Free 3D Design & Quote",
           href: "/contact/",
@@ -92,22 +92,18 @@ export const site = {
         image: images.heroBg01,
       },
       {
-        badge: "One Plus Display · In-House Engineering · 2-Day Prototyping",
-        titleLine1: "See Your Display Before You Order",
-        /* Lead with the design-and-sample offer: surface finishes are a
-           post-enquiry detail, while "24h 3D + 2-day sample" cuts the risk of
-           a first order and echoes the customization / order-terms sections.
-           The finishing keywords stay in the description below. */
-        titleLine2: "Free 3D Render in 24 Hours · Physical Sample in 2 Days",
+        badge: "One Plus Display · PVC Foam Board (Sintra / Foamex / Forex)",
+        titleLine1: "Custom PVC Foam Board Displays",
+        titleLine2: "Full-Color UV Print · Rigid, Lightweight & Ships Flat",
         qualifiers: [],
         highlights: [],
         description:
-          "Make your products impossible to miss—in clear, frosted, black, or Pantone-matched finishes built around your brand identity. Send your dimensions and artwork to get a free 3D render first, then hold a real sample before you commit to bulk.",
+          "Built from durable PVC foam board (Sintra / Foamex) for retail promotions and trade shows. Crisp edge-to-edge printing on a rigid, smooth surface—flat-packed for a 90%+ container load rate to lower your freight cost.",
         primaryCta: {
-          label: "Claim My Free 3D Design",
+          label: "Get My Free 3D Design",
           href: "/contact/",
         },
-        image: images.heroBg02,
+        image: images.heroMediaPvc,
       },
       {
         badge: "One Plus Display · Co-Packing & Pre-Filled Display Service",
@@ -116,7 +112,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "Save your stores hours of setup. Ship your merchandise to our factory — we assemble your custom displays, load your products, and pack them securely for direct delivery to the sales floor.",
+          "Save your stores hours of setup. Ship your merchandise to our Dongguan factory—we assemble your custom stands, load your products, and pack them securely for direct floor-ready delivery.",
         primaryCta: {
           label: "Get a Pre-Filled Display Quote",
           href: "/contact/",
