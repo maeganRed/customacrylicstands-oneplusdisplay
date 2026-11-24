@@ -16,18 +16,17 @@ import type { FaqItem, Product, ProductValue, SpecRow } from "../types";
 export const productSpecNote =
   "Product photos are for reference only. Every stand can be customized in size, material, color, print and branding before the first production run.";
 
-/** Icon names are keys so this file stays free of component imports */
+/** A short label in the 2×2 strip under the product gallery */
 export interface ProductHighlight {
-  icon: "truck" | "timer" | "eye" | "wrench";
   title: string;
 }
 
 /** Four short labels in the 2×2 strip under the product gallery */
 export const productHighlights: ProductHighlight[] = [
-  { icon: "truck", title: "Ships Flat" },
-  { icon: "timer", title: "Fast Turnaround" },
-  { icon: "eye", title: "Brand-Ready Print" },
-  { icon: "wrench", title: "Tool-Free Assembly" },
+  { title: "Ships Flat" },
+  { title: "Fast Turnaround" },
+  { title: "Brand-Ready Print" },
+  { title: "Tool-Free Assembly" },
 ];
 
 /** Trust row under the highlights: review stars, referrals link, service points */

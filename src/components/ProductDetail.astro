@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Check, Eye, Star, Timer, Truck, Wrench } from "lucide-react";
+import { ArrowRight, Check, CircleCheck, Star } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs.tsx";
 import ProductGallery from "./ProductGallery.tsx";
 import ProductCard from "./ProductCard.tsx";
@@ -37,13 +37,6 @@ const breadcrumbs = [
   },
   { label: product.name },
 ];
-
-/** Icon names stay as data keys; the components are resolved at render time */
-const highlightIcons = { eye: Eye, timer: Timer, truck: Truck, wrench: Wrench };
-const highlights = productHighlights.map((item) => ({
-  ...item,
-  Icon: highlightIcons[item.icon],
-}));
 
 /**
  * Specification lines are plain text: "Label: Value". Split on the first colon
@@ -252,9 +245,9 @@ const structuredData = [
     <div class="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
       <div class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
         {
-          highlights.map(({ Icon, title }) => (
+          productHighlights.map(({ title }) => (
             <div class="flex items-center gap-2.5">
-              <Icon
+              <CircleCheck
                 className="h-5 w-5 shrink-0 text-primary-600"
                 aria-hidden="true"
               />
@@ -332,7 +325,13 @@ const structuredData = [
         {
           productFeatures.map((feature) => (
             <article class="rounded-xs border border-gray-200 bg-white p-5 sm:p-6">
-              <h3 class="text-base font-semibold text-gray-900">{feature.title}</h3>
+              <div class="flex items-center gap-2.5">
+                <CircleCheck
+                  className="h-6 w-6 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                <h3 class="text-base font-semibold text-gray-900">{feature.title}</h3>
+              </div>
               <p class="mt-2 text-sm leading-relaxed text-gray-600">
                 {feature.description}
               </p>
