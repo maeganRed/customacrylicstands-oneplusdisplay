@@ -110,15 +110,15 @@ export const site = {
         image: images.heroBg02,
       },
       {
-        badge: "One Plus Display · Direct UV Print · Flat-Pack Ready",
-        titleLine1: "Custom PVC Foam Board Displays",
-        titleLine2: "Full-Color Edge-to-Edge Print · Ships Flat to Cut Freight",
+        badge: "One Plus Display · Co-Packing & Pre-Filled Display Service",
+        titleLine1: "Pre-Filled, Retail-Ready Displays",
+        titleLine2: "We Load Your Products · Unbox and Sell",
         qualifiers: [],
         highlights: [],
         description:
-          "Turn seasonal promotions into high-impact brand zones. Full-color UV graphics on rigid, lightweight foam board—flat-packed for a 90%+ container load rate to cut your freight cost.",
+          "Save your stores hours of setup. Ship your merchandise to our factory — we assemble your custom displays, load your products, and pack them securely for direct delivery to the sales floor.",
         primaryCta: {
-          label: "Get a Factory Quote",
+          label: "Get a Pre-Filled Display Quote",
           href: "/contact/",
         },
         image: images.factoryPvcProcess,
