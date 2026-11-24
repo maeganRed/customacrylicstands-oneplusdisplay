@@ -527,8 +527,8 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
       action={homeSections.products.cta}
     />
 
-    <!-- 05 — Customisation as three capability cards: design, sampling and
-         production, each on our own floor -->
+    <!-- 05 — Customisation as four capability cards: design, prototyping,
+         production and shipping, each on our own floor -->
     <section class="section bg-gray-50" id="customization">
       <div class="container-page">
         <SectionHeader
@@ -537,7 +537,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
           align="center"
         />
 
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {
             homeCustomizationRows.map((card) => (
               <article class="card flex flex-col overflow-hidden transition-shadow duration-200 hover:border-primary-200 hover:shadow-md">
