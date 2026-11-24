@@ -34,7 +34,7 @@ export default function FaqAccordion({
       className={compact ? "scroll-mt-36 bg-gray-100 py-12 md:py-24" : "section scroll-mt-36"}
       id="faq"
     >
-      <div className="container-page">
+      <div className={compact ? "container-detail" : "container-page"}>
         {compact ? (
           <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
             {title}
@@ -51,7 +51,7 @@ export default function FaqAccordion({
         <div
           className={
             compact
-              ? "mt-8 max-w-3xl space-y-3 md:mt-10 md:space-y-4"
+              ? "mt-8 space-y-3 md:mt-10 md:space-y-4"
               : "mx-auto max-w-3xl space-y-3"
           }
         >
