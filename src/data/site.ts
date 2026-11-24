@@ -111,7 +111,7 @@ export const site = {
       },
       {
         badge: "One Plus Display · Co-Packing & Pre-Filled Display Service",
-        titleLine1: "Pre-Filled, Retail-Ready Displays",
+        titleLine1: "Pre-Filled, Retail‑Ready Displays",
         titleLine2: "We Load Your Products · Unbox and Sell",
         qualifiers: [],
         highlights: [],
