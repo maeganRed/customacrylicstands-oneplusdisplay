@@ -223,9 +223,6 @@ export default function Hero({
             legible. On phones the photo stacks above the copy, so it needs no
             scrim — only the short bottom fade below it. */}
         <div className="absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-navy-950/45 md:via-navy-950/55 md:to-navy-950/80" />
-        {/* Phone only: a small fade at the very bottom so the banner eases into
-            the navy copy block below without dimming the photo itself. */}
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-navy-950 md:hidden" />
       </div>
 
       {/* Mouse-only drag surface: above the photo, below the copy, so the
