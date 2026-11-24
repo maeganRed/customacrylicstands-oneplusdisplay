@@ -31,12 +31,12 @@ export default function FaqAccordion({
 
   return (
     <section
-      className={compact ? "scroll-mt-36 py-12 md:py-16" : "section scroll-mt-36"}
+      className={compact ? "scroll-mt-36 bg-gray-100 py-12 md:py-24" : "section scroll-mt-36"}
       id="faq"
     >
       <div className="container-page">
         {compact ? (
-          <h2 className="mb-5 text-2xl font-bold tracking-tight text-gray-900 md:text-[28px]">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
             {title}
           </h2>
         ) : (
@@ -49,13 +49,20 @@ export default function FaqAccordion({
         )}
 
         <div
-          className={compact ? "max-w-3xl space-y-2" : "mx-auto max-w-3xl space-y-3"}
+          className={
+            compact
+              ? "mt-8 max-w-3xl space-y-3 md:mt-10 md:space-y-4"
+              : "mx-auto max-w-3xl space-y-3"
+          }
         >
           {items.map((item) => (
-            <details key={item.question} className="card group">
+            <details
+              key={item.question}
+              className={compact ? "group rounded-xs bg-white p-6 shadow-sm md:p-8" : "card group"}
+            >
               <summary
-                className={`flex cursor-pointer list-none items-center justify-between gap-4 px-5 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden ${
-                  compact ? "py-3 text-[15px]" : "py-4"
+                className={`flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden ${
+                  compact ? "text-base md:text-[17px]" : "px-5 py-4"
                 }`}
               >
                 {item.question}
@@ -67,7 +74,7 @@ export default function FaqAccordion({
               <p
                 className={
                   compact
-                    ? "px-5 pb-4 text-sm md:text-[15px] leading-relaxed text-gray-600"
+                    ? "pt-3 text-sm md:text-[15px] leading-relaxed text-gray-600"
                     : "px-5 pb-5 text-base leading-[1.7] text-gray-600"
                 }
               >

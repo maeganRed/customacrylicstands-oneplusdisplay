@@ -312,22 +312,22 @@ const structuredData = [
   </nav>
 
   <!-- 04 — Product features -->
-  <section id="features" class="scroll-mt-36 py-12 md:py-16">
+  <section id="features" class="scroll-mt-36 bg-gray-100 py-12 md:py-24">
     <div class="container-page">
-      <h2 class="mb-5 text-2xl font-bold tracking-tight text-gray-900 md:text-[28px]">
+      <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
         Built to Sell, Ship and Stand Up Fast
       </h2>
 
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="mt-8 grid gap-5 sm:gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
         {
           productFeatures.map((feature) => (
-            <article class="rounded-xs border border-gray-200 bg-white p-5">
+            <article class="rounded-xs bg-white p-6 shadow-sm sm:p-7 md:p-9">
               <div class="flex items-center gap-2.5">
                 <CircleCheck
                   className="h-6 w-6 shrink-0 text-primary-600"
                   aria-hidden="true"
                 />
-                <h3 class="text-base font-semibold text-gray-900">{feature.title}</h3>
+                <h3 class="text-lg md:text-xl font-semibold text-gray-900">{feature.title}</h3>
               </div>
               <p class="mt-2 text-sm md:text-[15px] leading-relaxed text-gray-600">
                 {feature.description}
@@ -340,13 +340,13 @@ const structuredData = [
   </section>
 
   <!-- 05 — Specifications -->
-  <section id="specifications" class="scroll-mt-36 bg-gray-50 py-12 md:py-16">
+  <section id="specifications" class="scroll-mt-36 bg-gray-100 py-12 md:py-24">
     <div class="container-page">
-      <div class="rounded-xs border border-gray-200 bg-white p-5 sm:p-8">
-        <h2 class="mb-5 text-2xl font-bold tracking-tight text-gray-900 md:text-[28px]">
-          Specifications
-        </h2>
+      <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
+        Specifications
+      </h2>
 
+      <div class="mt-8 rounded-xs bg-white p-6 shadow-sm md:mt-10 md:p-9">
         <table class="w-full border-collapse text-sm">
           <tbody>
             {
@@ -354,11 +354,11 @@ const structuredData = [
                 <tr class="border-b border-gray-200 last:border-b-0">
                   <th
                     scope="row"
-                    class="w-40 py-2.5 pr-4 text-left align-top text-sm font-normal text-gray-500 sm:w-56"
+                    class="w-40 py-3 pr-4 text-left align-top text-sm font-normal text-gray-500 sm:w-56"
                   >
                     {row.label}
                   </th>
-                  <td class="py-2.5 align-top text-sm md:text-[15px] text-gray-900">
+                  <td class="py-3 align-top text-sm md:text-[15px] text-gray-900">
                     {row.value}
                   </td>
                 </tr>
@@ -384,7 +384,7 @@ const structuredData = [
   <!-- 07 — Related models -->
   {
     related.length > 0 && (
-      <section class="section bg-gray-50">
+      <section class="section bg-gray-100">
         <div class="container-page">
           <SectionHeader
             title="Related models"
