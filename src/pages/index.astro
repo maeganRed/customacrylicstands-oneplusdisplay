@@ -55,7 +55,8 @@ const organizationSchema = {
   legalName: site.legalName,
   url: site.url,
   logo: new URL(site.logo.src, site.url).href,
-  description: site.seo.defaultDescription,
+  description:
+    "Factory-direct custom acrylic and PVC foam board promotional display stands for retail stores. MOQ 100 sets, free 3D design in 24h, 2-day sample, 12–15 day bulk, and co-packing shipped FOB/CIF/DDP.",
   slogan: "Factory-direct custom acrylic and PVC display manufacturing",
   foundingDate: "2013",
   numberOfEmployees: { "@type": "QuantitativeValue", value: 150 },
@@ -104,8 +105,9 @@ const webPageSchema = {
   "@type": "WebPage",
   "@id": `${site.url}/#webpage`,
   url: new URL("/", site.url).href,
-  name: site.seo.defaultTitle,
-  description: site.seo.defaultDescription,
+  name: "Custom Acrylic & PVC Promotional Display Stands for Retail",
+  description:
+    "Factory-direct custom acrylic and PVC foam board promotional display stands for retail stores. MOQ 100 sets, free 3D design in 24h, 2-day sample, 12–15 day bulk, and co-packing shipped FOB/CIF/DDP.",
   isPartOf: { "@id": websiteId },
   about: { "@id": organizationId },
   inLanguage: "en",
@@ -222,7 +224,10 @@ const factTitleSegments = homeFacts.title.split(/\*\*(.+?)\*\*/g);
 const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 ---
 
-<BaseLayout description={site.seo.defaultDescription}>
+<BaseLayout
+  title="Custom Acrylic & PVC Promotional Display Stands for Retail"
+  description="Factory-direct custom acrylic and PVC foam board promotional display stands for retail stores. MOQ 100 sets, free 3D design in 24h, 2-day sample, 12–15 day bulk, and co-packing shipped FOB/CIF/DDP."
+>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <Header client:load />

@@ -416,9 +416,9 @@ export interface HomeDefinition {
 
 export const homeDefinition: HomeDefinition = {
   title:
-    "Your One-Stop **Custom Display Stand Manufacturer** for Bulk B2B Orders",
+    "Factory-Direct **Custom Acrylic & PVC Foam Board Promotional Display Stands** for Retail Stores",
   paragraph:
-    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board display stands that help global brands, wholesalers, and retail chains stand out in-store. One team manages your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board promotional display stands for retail stores, global brands, and wholesalers. One team manages your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
   terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
     { label: "Tour our factory", href: "/about-us/" },
