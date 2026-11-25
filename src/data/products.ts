@@ -155,6 +155,11 @@ export const products: Product[] = [
         answer:
           "Yes. We can send the full order to your warehouse, split it per store, or deliver to mall receiving docks, packed the way each site receives stock.",
       },
+      {
+        question: "Can you supply documents for our procurement team?",
+        answer:
+          "Yes. We send a quotation with FOB, CIF or DDP terms, a packing list per shipment and a material specification sheet, so your vendor onboarding can proceed while the sample is in review.",
+      },
     ],
   }),
   defineProduct({
