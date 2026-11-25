@@ -144,6 +144,12 @@ export interface Product {
    */
   specs: string[];
   /**
+   * Optional titled blocks for the specification table, in display order.
+   * Each `labels` entry must match a label parsed from `specs`, so the two
+   * stay in sync. Products without this field render a flat table.
+   */
+  specGroups?: SpecGroup[];
+  /**
    * Per-product small print under the specification table. When omitted the
    * page uses the shared note in `data/productPage.ts`.
    */
@@ -219,6 +225,13 @@ export interface GalleryImage {
 export interface SpecRow {
   label: string;
   value: string;
+}
+
+/** One titled block in the specification table, e.g. BUILD / ORDER DETAILS */
+export interface SpecGroup {
+  title: string;
+  /** Spec labels belonging to this block, in display order */
+  labels: string[];
 }
 
 /** One heading + body block, shared by product details and article bodies */

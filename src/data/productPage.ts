@@ -20,7 +20,7 @@ import type {
 
 /** Small print under the specification table, shared by every product */
 export const productSpecNote =
-  "Product photos are for reference only. Every stand can be customized in size, material, color, print and branding before the first production run.";
+  "Product photos are for reference only. All display stands can be customized in structure or graphic design.";
 
 /** Four short labels in the 2×2 strip under the product gallery */
 export const productHighlights: ProductHighlight[] = [

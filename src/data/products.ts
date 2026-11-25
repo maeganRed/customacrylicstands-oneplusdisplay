@@ -68,19 +68,21 @@ export const products: Product[] = [
     specs: [
       "Size: Custom — sample shown 380 W × 300 D × 620 H mm",
       "Material: 3 / 5 / 8 mm cast acrylic, PVC foam board or a mix",
-      "Shelves: Any count; five clear trays shown, spacing set on the drawing",
       "Print: UV print or screen print on top, sides and header",
-      "Frame: Black, clear, white or any Pantone matched acrylic",
-      "Lock: Keyed cam lock standard; barrel lock or padlock tab on request",
-      "Load: 20–55 kg per shelf, set by span and material",
+      "Options: LED strip lighting, tinted door, barrel lock, printed header",
       "Design: Free 3D concept, structure and graphics drawing, revised until signed",
       "MOQ: 100 sets per design",
       "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
       "Packaging: Flat-pack, pre-assembled or pre-filled with your product",
       "Delivery: Your warehouse, single stores or mall receiving docks; FOB, CIF or DDP",
     ],
-    specNote:
-      "Photos show one build; size, material, print and locking are set per order.",
+    specGroups: [
+      { title: "BUILD", labels: ["Size", "Material", "Print", "Options"] },
+      {
+        title: "ORDER DETAILS",
+        labels: ["Design", "MOQ", "Lead time", "Packaging", "Delivery"],
+      },
+    ],
     images: [
       {
         src: images.productLighterCase1,
@@ -182,8 +184,6 @@ export const products: Product[] = [
       "Print & finishing: UV print or applied graphics on the header and side panels; polished edges",
       "Build detail: Four shelves on laser-cut brackets at a 50 mm pitch, rear cable channel, knock-down fittings",
       "Options: Printed side panels, castors, locking castors, header toggles, spare print panels",
-      // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      "Load per shelf: 20–55 kg, set by shelf span and material",
       "MOQ: 100 sets per design",
       "Sample build: 2 days, bulk production 12–15 days after approval",
       "Packaging & shipping: Knock-down carton with corner protection, assembles in under 3 minutes without tools; pallet optional, FOB / CIF / DDP",
@@ -228,8 +228,6 @@ export const products: Product[] = [
       "Print & finishing: Full-color UV flatbed direct to board, matte laminate on shelf fronts and header",
       "Build detail: Folded double-wall base, slot-and-tab joints, three shelves on through-cut slots",
       "Options: Castors, printed header, shelf dividers, pallet display kit, spare print panels",
-      // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      "Load per shelf: 20–55 kg, set by shelf span and material",
       "MOQ: 100 sets per design",
       "Sample build: 2 days, bulk production 12–15 days after approval",
       "Packaging & shipping: Flat-packed carton, 10 units per carton with shelves nested in the base; pallet optional, FOB / CIF / DDP",
