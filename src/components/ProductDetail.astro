@@ -111,19 +111,33 @@ const structuredData = [
     </div>
   </div>
 
-  <!-- 02 — Gallery, overview + inquiry form, then the four highlights and the
-       trust row. Mobile reads in DOM/order sequence; on lg they move back under
-       the gallery via explicit grid placement. -->
+  <!-- 02 — Gallery, overview + inquiry form, then the trust row. The four
+       highlights sit under the description in the right column; on mobile the
+       DOM order reads gallery → title → description → highlights → form → trust. -->
   <section class="container-page grid gap-6 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12 lg:gap-y-4 lg:py-8">
     <div class="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
       <ProductGallery images={product.images} label={product.name} client:visible />
     </div>
 
     <div class="order-2 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-      <h1 class="text-xl font-bold leading-snug text-gray-900 sm:text-2xl lg:text-[1.75rem]">
+      <h1 class="text-[21px] font-bold leading-[1.35] text-gray-900 lg:text-2xl">
         {product.title ?? product.name}
       </h1>
       <p class="mt-3 text-sm leading-relaxed text-gray-600">{product.description}</p>
+
+      <div class="mt-4 mb-5 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+        {
+          highlights.map(({ title }) => (
+            <div class="flex items-center gap-2.5">
+              <CircleCheck
+                className="h-5 w-5 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              <span class="text-sm font-medium text-gray-700">{title}</span>
+            </div>
+          ))
+        }
+      </div>
 
       <div class="mt-5 border border-gray-200 bg-gray-50 p-4 sm:p-5">
         <form
@@ -204,20 +218,6 @@ const structuredData = [
     </div>
 
     <div class="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
-      <div class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-        {
-          highlights.map(({ title }) => (
-            <div class="flex items-center gap-2.5">
-              <CircleCheck
-                className="h-5 w-5 shrink-0 text-primary-600"
-                aria-hidden="true"
-              />
-              <span class="text-sm font-medium text-gray-700">{title}</span>
-            </div>
-          ))
-        }
-      </div>
-
       <div class="mt-5 flex flex-col items-center gap-3">
         <div class="flex items-center justify-center gap-1" aria-hidden="true">
           {Array.from({ length: productTrust.stars }).map((_, index) => (
