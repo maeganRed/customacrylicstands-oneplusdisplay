@@ -13,6 +13,10 @@ interface Props {
   /** Social preview image path, defaults to the hero image */
   image?: string;
   noindex?: boolean;
+  /** Open Graph type; product and article detail pages override "website" */
+  ogType?: string;
+  /** ISO date emitted as article:published_time on article pages */
+  publishedTime?: string;
 }
 
 const {
@@ -20,6 +24,8 @@ const {
   description = site.seo.defaultDescription,
   image = site.seo.ogImage,
   noindex = false,
+  ogType = "website",
+  publishedTime,
 } = Astro.props;
 
 const pageTitle = title
@@ -49,7 +55,8 @@ const ogImage = new URL(image, site.url).href;
     <meta name="theme-color" content={site.themeColor} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

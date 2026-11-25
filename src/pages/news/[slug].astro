@@ -30,7 +30,13 @@ const breadcrumbs = [
 ];
 ---
 
-<BaseLayout title={post.title} description={post.excerpt} image={post.image}>
+<BaseLayout
+  title={post.title}
+  description={post.excerpt}
+  image={post.image}
+  ogType="article"
+  publishedTime={post.date}
+>
   <Header client:load />
 
   <main class="flex-grow">
@@ -112,7 +118,7 @@ const breadcrumbs = [
         </div>
 
         <div class="mt-12 flex justify-center">
-          <ShareBar shareText="Share this article" />
+          <ShareBar shareText="Share this article" shareTitle={post.title} shareImage={post.image} />
         </div>
 
         <AuthorCard />

@@ -116,7 +116,12 @@ const pageTitle = meta.title.endsWith(titleSuffix)
   : meta.title;
 ---
 
-<BaseLayout title={pageTitle} description={meta.description} image={meta.image}>
+<BaseLayout
+  title={pageTitle}
+  description={meta.description}
+  image={meta.image}
+  ogType={props.kind === "product" ? "product" : "website"}
+>
   <Header client:load />
 
   {props.kind === "product" && <ProductDetail product={props.product} />}

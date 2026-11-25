@@ -1,9 +1,16 @@
 ---
 interface Props {
   shareText?: string;
+  /** SSR fallback for the page title (no site suffix); the script refreshes it from og:title. */
+  shareTitle?: string;
+  /** SSR fallback for the cover image; relative paths resolve against site.url. */
+  shareImage?: string;
 }
 
-const { shareText = "Share" } = Astro.props;
+const { shareText = "Share", shareTitle = "", shareImage = "" } = Astro.props;
+const shareImageHref = shareImage
+  ? new URL(shareImage, Astro.site ?? Astro.url).href
+  : "";
 ---
 
 <style>
@@ -24,7 +31,12 @@ const { shareText = "Share" } = Astro.props;
   }
 </style>
 
-<div class="flex flex-col items-center gap-3" data-share-bar>
+<div
+  class="flex flex-col items-center gap-3"
+  data-share-bar
+  data-share-title={shareTitle}
+  data-share-image={shareImageHref}
+>
   <span class="share-label text-[11px] uppercase tracking-[0.12em] text-gray-400">{shareText}</span>
 
   <div class="flex items-center justify-center gap-3">
@@ -95,7 +107,28 @@ const { shareText = "Share" } = Astro.props;
 <script>
 const CHECK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>',enc=encodeURIComponent;
 const open=(u:string)=>window.open(u,"_blank",`width=600,height=500,left=${Math.max(0,(screen.width-600)/2)},top=${Math.max(0,(screen.height-500)/2)},noopener,noreferrer`);
-document.querySelectorAll("[data-share-bar]").forEach((bar)=>{
+const meta=(sel:string)=>document.querySelector<HTMLMetaElement>(sel)?.content?.trim()||"";
+/** Read the current page's social data at runtime; OG tags win over DOM fallbacks. */
+const readPage=()=>{
+  const raw=meta('meta[property="og:title"]')||meta('meta[name="twitter:title"]')||document.querySelector("h1")?.textContent?.trim()||document.title;
+  const title=raw.replace(/\s*\|\s*One Plus Display$/,"").trim();
+  const description=(meta('meta[property="og:description"]')||meta('meta[name="twitter:description"]')||meta('meta[name="description"]')).slice(0,160);
+  const image=meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]');
+  const canonical=meta('meta[property="og:url"]');
+  let url=location.href;
+  if(canonical){
+    try{
+      const c=new URL(canonical,location.href);
+      /* Production uses the canonical link (drops tracking params); local/preview stays local. */
+      if(c.hostname===location.hostname)url=c.href;
+    }catch{}
+  }
+  return {title,description,image,url};
+};
+type ShareData={title:string;text:string;url:string};
+/** Reserved for a future native-share button; deliberately no 7th button is rendered. */
+const shareData=new WeakMap<HTMLElement,ShareData>();
+document.querySelectorAll<HTMLElement>("[data-share-bar]").forEach((bar)=>{
   const cb=bar.querySelector('[data-share="copy"]');
   if(!(cb instanceof HTMLElement))return;
   const st=bar.querySelector("[data-share-status]"),icon=cb.innerHTML;
@@ -113,16 +146,26 @@ document.querySelectorAll("[data-share-bar]").forEach((bar)=>{
     let ok=false;try{ok=document.execCommand("copy")}catch{}
     el.remove();if(ok)done();
   };
+  /** Refresh the data attributes and the native-share payload from the live page. */
+  const refresh=()=>{
+    const d=readPage();
+    bar.dataset.shareTitle=d.title;
+    if(d.image)bar.dataset.shareImage=d.image;
+    shareData.set(bar,{title:d.title,text:d.description,url:d.url});
+    return d;
+  };
+  refresh();
+  if("share" in navigator)bar.dataset.nativeShare="true";
   bar.addEventListener("click",(e)=>{
     const el=e.target instanceof Element?e.target.closest("[data-share]"):null;
     if(!(el instanceof HTMLElement)||!bar.contains(el))return;
-    const u=location.href,t=document.title;
+    const d=refresh(),u=d.url,t=d.title;
     const urls:Record<string,string>={
-      whatsapp:"https://wa.me/?text="+enc(t+" "+u),
+      whatsapp:"https://wa.me/?text="+enc(t+"\n"+u),
       linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+enc(u),
       x:"https://x.com/intent/post?text="+enc(t)+"&url="+enc(u),
       facebook:"https://www.facebook.com/sharer/sharer.php?u="+enc(u),
-      email:"mailto:?subject="+enc(t)+"&body="+enc(t+"\n"+u),
+      email:"mailto:?subject="+enc(t)+"&body="+enc(t+"\n\n"+d.description+"\n\n"+u),
     };
     const k=el.dataset.share||"";
     if(k==="copy")paste(u);else if(k==="email")location.href=urls.email;else if(urls[k])open(urls[k]);

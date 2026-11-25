@@ -241,7 +241,11 @@ const structuredData = [
 
     <div class="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
       <div class="mt-5 flex justify-center">
-        <ShareBar shareText="Share this product" />
+        <ShareBar
+          shareText="Share this product"
+          shareTitle={product.meta?.title ?? product.name}
+          shareImage={product.images[0]?.src}
+        />
       </div>
 
       <div class="mt-5 flex flex-col items-center gap-3">
