@@ -46,13 +46,13 @@ export const products: Product[] = [
     name: "Custom Lockable Acrylic Lighter Display Case Featuring 5 Clear Tray Shelves Black Acrylic Panels Printed Header and a Key Lock",
     // Pinned: the title was rewritten but the published URL must not change
     slug: "wholesale-lockable-acrylic-lighter-display-case-custom-black-clear-commercial-cabinet",
-    // v2 copy: headline and page meta are written for this build alone
+    // v2.2 copy: headline and page meta speak to brand owners and decision makers
     title:
-      "Custom Lockable Acrylic Lighter Display Case for Smoke Shops and Convenience Stores",
+      "Custom Acrylic Lighter Display Cabinet Built To Carry Your Brand In Store",
     meta: {
-      title: "Custom Acrylic Lighter Display Case | One Plus Display",
+      title: "Custom Acrylic Lighter Display Cabinet | One Plus Display",
       description:
-        "Custom lockable acrylic lighter display cases built to your shelf count, print and counter size. Free 3D design, samples in 2 days, MOQ 100 sets.",
+        "Acrylic lighter display cabinets for retail brands, designed around your brand book and built for chain stores. Free 3D design, samples in 2 days.",
     },
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
@@ -62,22 +62,22 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "Smoke shops, vape counters and gift stores lose lighter sales to messy trays. This lockable acrylic case keeps a full range on show and in place, with clear trays cut to your shelf spacing and a black frame that takes printed branding. We build it to your size, then design, sample, produce and ship it to your door.",
+      "A cabinet in a chain store either supports the brand or fights it. We build the lighter case around your brand book, from the acrylic mix and shelf layout to the printed panels, and confirm it as a physical sample before anything goes into production. One factory, one schedule, delivered to your warehouse or stores.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
-      "Size: Custom — sample shown 380 W × 300 D × 620 H mm",
-      "Material: 3 / 5 / 8 mm cast acrylic, PVC foam board or a mix",
-      "Shelves: Any count; five clear trays shown, spacing set on the drawing",
-      "Print: UV print or screen print on top, sides and header",
-      "Frame: Black, clear, white or any Pantone matched acrylic",
-      "Lock: Keyed cam lock standard; barrel lock or padlock tab on request",
-      "Load: 20–55 kg per shelf, set by span and material",
-      "Design: Free 3D concept and structural drawing, revised until signed",
-      "MOQ: 100 sets per design",
-      "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
-      "Packaging: Flat-pack or pre-assembled, corner protection, carton per set",
-      "Shipping: Quoted FOB, CIF or DDP to your named address",
+      "Size — Custom — sample shown 380 W × 300 D × 620 H mm",
+      "Material — 3 / 5 / 8 mm cast acrylic, PVC foam board or a mix",
+      "Shelves — Any count; five clear trays shown, spacing set on the drawing",
+      "Print — UV print or screen print on top, sides and header",
+      "Frame — Black, clear, white or any Pantone matched acrylic",
+      "Lock — Keyed cam lock standard; barrel lock or padlock tab on request",
+      "Load — 20–55 kg per shelf, set by span and material",
+      "Design — Free 3D concept, structure and graphics drawing, revised until signed",
+      "MOQ — 100 sets per design",
+      "Lead time — Sample 2 days, bulk 12–15 days after drawing approval",
+      "Packaging — Flat-pack, pre-assembled or pre-filled with your product",
+      "Delivery — Your warehouse, individual stores or mall receiving docks; FOB, CIF or DDP",
     ],
     specNote:
       "Photos show one build; size, material, print and locking are set per order.",
@@ -100,45 +100,45 @@ export const products: Product[] = [
       },
     ],
     featured: true,
-    // v2 per-product copy: custom-first highlights, feature cards and FAQ.
+    // v2.2 per-product copy: brand-owner priorities — brand in store, sample first, one supplier.
     highlights: [
-      { title: "Any Shelf Count" },
-      { title: "Printed Top And Sides" },
-      { title: "Keyed Or Barrel Lock" },
-      { title: "Acrylic Or PVC" },
+      { title: "Brand-Led Design" },
+      { title: "Sample First" },
+      { title: "One Factory One Schedule" },
+      { title: "Store-Ready Delivery" },
     ],
     features: [
       {
-        title: "Designed To Your Counter",
+        title: "Designed With Your Team",
         description:
-          "Send a photo of your counter and the lighter range you carry. We return a 3D drawing in 24 hours with shelf spacing, print areas and a size that fits the space.",
+          "Your brand book sets the colours, type and logo placement. We turn it into a structure and a printed stand, then walk your team through the 3D drawing before a single sheet is cut.",
       },
       {
-        title: "Sample In Two Days",
+        title: "A Sample You Can Hold",
         description:
-          "We build one unit in two days, send photos and a short assembly video, then ship it if you want to check the lock and print in person.",
+          "Two days after the drawing is approved, a full unit exists with your print on it. Your team checks the finish against the brand book, not against a rendering.",
       },
       {
-        title: "Built In One Factory",
+        title: "One Factory One Schedule",
         description:
-          "Cutting, polishing, printing and assembly all happen under one roof in Dongguan, so a 100-set run is ready in 12 to 15 days without waiting on outside suppliers.",
+          "Cutting, printing and assembly stay in our Dongguan plant. That means one contact, one quality standard and a 12 to 15 day bulk lead time that does not depend on outside suppliers.",
       },
       {
-        title: "Packed For The Trip",
+        title: "Delivery Matched To The Rollout",
         description:
-          "Units ship flat or pre-assembled, with corner protection and a carton per set. We quote FOB, CIF or DDP and deliver to the address your buyer gives us.",
+          "Flat-pack, pre-assembled or pre-filled and shipped to a warehouse, a group of stores or mall receiving docks. Packaging is chosen for how each site takes delivery.",
       },
     ],
     faqs: [
       {
-        question: "Can I change the size and shelf count?",
+        question: "How involved do we need to be in design?",
         answer:
-          "Yes. Send the counter width and the lighters you carry, and we set the height, depth and shelf spacing on the drawing before anything is cut.",
+          "Not much after the brief. Send the brand book, product photos and store shots; we handle structure and graphics, then ask for approval on the drawing and sample.",
       },
       {
-        question: "How does the sampling process work?",
+        question: "What if our stores need different sizes?",
         answer:
-          "We build one unit in two days, send photos and a short assembly video, then ship it if you want to check the lock and print in person.",
+          "One design can ship in two or three sizes. We keep a shared structure and let the width and shelf count change per store, so the brand look stays identical.",
       },
       {
         question: "What is the minimum order and price?",
@@ -146,14 +146,14 @@ export const products: Product[] = [
           "MOQ is 100 sets per design. Price depends on size, material, print coverage and lock type, and is quoted FOB, CIF or DDP.",
       },
       {
-        question: "How long does bulk production take?",
+        question: "How long does a custom order take?",
         answer:
-          "12 to 15 days after you sign the drawing. Print-heavy orders or Pantone matching can add a few days, so we confirm the date in the quote.",
+          "Sample in two days, bulk in 12 to 15 days after you sign the drawing. Printing and Pantone matching can add a few days, confirmed in the quote.",
       },
       {
-        question: "Can you print our logo and ship to our store?",
+        question: "Can you deliver to our stores directly?",
         answer:
-          "Yes. Logo and artwork go on the top, sides and header, and we can ship to your warehouse or direct to individual stores with pre-loaded product.",
+          "Yes. We can send the full order to your warehouse, split it per store, or deliver to mall receiving docks, packed the way each site receives stock.",
       },
     ],
   }),
