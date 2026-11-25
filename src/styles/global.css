@@ -51,42 +51,6 @@
   --radius-card: 2px;
   --spacing-section: 4rem;
 
-  /* Hero motion: slow background drift, rise-in copy/media and the dwell
-     progress bar. `--hero-dwell` is set inline by Hero so the bar and the
-     autoplay timer share a single source of truth. */
-  --animate-hero-kenburns: hero-kenburns 14s ease-in-out infinite alternate;
-  --animate-hero-rise: hero-rise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  --animate-hero-progress: hero-progress var(--hero-dwell, 8s) linear forwards;
-
-  @keyframes hero-kenburns {
-    from {
-      transform: scale(1);
-    }
-    to {
-      transform: scale(1.04);
-    }
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-progress {
-    from {
-      width: 0;
-    }
-    to {
-      width: 100%;
-    }
-  }
-
   /* Quote dialog: the overlay fades in, the panel rises a few pixels.
      Same easing curve as the hero copy, so the motion reads as one system. */
   --animate-overlay-in: overlay-in 0.18s ease-out both;
@@ -436,15 +400,110 @@
   background: var(--color-primary-600);
 }
 
+/* Hero carousel: Splide's unlayered core CSS needs unlayered overrides here,
+   just like the product gallery above. */
+/* Splide's own `.splide` rule is unlayered and would beat Tailwind's layered
+   `md:absolute`, so the desktop position lives here too. */
+.splide.hero-splide {
+  visibility: visible;
+}
+
+@media (min-width: 768px) {
+  .splide.hero-splide {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.hero-splide .splide__track {
+  height: 100%;
+}
+
+/* Without JS the first slide still fills the frame; Splide's own dots stay
+   hidden because the hero keeps its original custom dots. */
+.hero-splide:not(.is-initialized) .splide__slide {
+  width: 100%;
+}
+
+.hero-splide .splide__pagination {
+  display: none;
+}
+
+/* Ken Burns and the copy's rise-in only run on the visible slide. Losing
+   .is-active drops the animation, so the old photo resets to scale(1). */
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-slide .hero-photo {
+  transform: scale(1);
+}
+
+.hero-slide .hero-copy > * {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .hero-slide.is-active .hero-photo {
+    animation: hero-kenburns 14s ease-in-out infinite alternate;
+  }
+}
+
+.hero-slide.is-active .hero-copy > * {
+  animation: hero-rise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-slide.is-active .hero-copy > *:nth-child(2) {
+  animation-delay: 180ms;
+}
+.hero-slide.is-active .hero-copy > *:nth-child(3) {
+  animation-delay: 300ms;
+}
+.hero-slide.is-active .hero-copy > *:nth-child(4) {
+  animation-delay: 420ms;
+}
+.hero-slide.is-active .hero-copy > *:nth-child(5) {
+  animation-delay: 560ms;
+}
+.hero-slide.is-active .hero-copy > *:nth-child(6) {
+  animation-delay: 700ms;
+}
+.hero-slide.is-active .hero-copy > *:nth-child(7) {
+  animation-delay: 840ms;
+}
+
+/* Splide's autoplay:playing rate lands on the dots wrapper as a CSS variable;
+   this fill is the only progress element on the page. */
+.hero-dot-fill {
+  transform: scaleX(var(--hero-progress, 0));
+  transform-origin: left center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  /* Hero motion is decorative — keep the cross-fades, drop the movement */
-  .animate-hero-kenburns,
-  .animate-hero-rise,
-  .animate-hero-progress {
+  /* Hero motion is decorative — keep the cross-fade, drop the movement.
+     Splide already pauses autoplay under this media query. */
+  .hero-slide.is-active .hero-photo,
+  .hero-slide.is-active .hero-copy > * {
     animation: none;
   }
 
