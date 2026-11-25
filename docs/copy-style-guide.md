@@ -70,52 +70,37 @@
 
 ## 5. CTA 文案规范（2026-11 定稿）
 
-> 基准样例来自竞品内页 CTA，用户确认"言辞与语气"可直接沿用：
+> 收尾 CTA 用一句直白的联系指令 + 一段简短的交付说明，全站共用同一句，不再按页换宾语。
 >
-> `Need Harvey's Team to Review Your Display Project?`
-> `Share your product size, estimated quantity, target retail channel, artwork status and timeline. PopDisplay can help with structure planning, free 3D rendering, sampling and factory-direct production from 100+ units.`
+> `Contact Our Team For A Free Custom POP Display Plan`
+> `Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.`
 >
-> 它的力量来自三件事：标题把 CTA 写成一个"要不要请团队审一下"的问句；配文第一句是买家必须交出的资料清单；第二句是我方对应的能力清单，并落到起订量。全程没有形容词、口号与感叹号。
+> 好处：标题不绕弯、不问句、不浮夸；配文第一句列买家要给的三项资料，第二句列我方三项交付，并落到起订量。全程没有形容词、口号与感叹号。
 
 ### 5.1 公式
 
-**一个问句标题 + 一段三要素配文 + 一组不变按钮。**
+**一句直白联系标题 + 一段两句式配文 + 一组不变按钮。**
 
-**标题**：`Need Jack's Team to Review Your {subject}?`
+**标题**：`Contact Our Team For A Free Custom POP Display Plan`
 
-- 骨架固定，12 词以内；`{subject}` 按页面语境替换，不写空泛的 "project"。
-- 同一 `{subject}` 全站最多出现两次，其余必须换宾语（见 5.2），避免十余个内页标题雷同。
-- 禁祈使句（Send your…）、口号式（Ready to…）、悬念句、对仗句、感叹号与双关。
-- `Jack's Team` 是品牌人物 IP，保留 `Jack's` 所有格与 `Team` 大写；不得换成外部公司名或竞品人名。
+- 固定文案，全站复用；不按页面替换宾语，也不写第二套版本。
+- 12 词以内，陈述句，不用问句、感叹号、口号式或双关（禁 "Need … to Review …?"、"Ready to …"、"Send your …"）。
+- 不保留 `Jack's Team` 人物 IP 的所有格问句句式。
 
-**配文**：2–3 句、45 词以内，按顺序覆盖三要素：
+**配文**：2 句、25 词以内，按顺序覆盖两点：
 
-1. **买家信息清单** —— `Share your …` / `Tell us …`：product size / estimated quantity / target retail channel / artwork status / timeline（可按页换成 destination market / ship date / rollout timeline）。列出 3–5 项，让买家一眼对照手上资料是否齐全。
-2. **我方能力清单** —— structure planning / free 3D rendering / sampling / factory-direct production，四项齐或按页裁剪，但至少含渲染与量产。
-3. **起订量** —— 一律 `from 100 sets`，与 FAQ、order terms、页脚同口径；禁出现 `100+ units` 等第二套数字。
+1. **买家信息清单** —— `Tell us your …`：product size / target quantity / market，三项，让买家一眼对照手上资料是否齐全。
+2. **我方交付清单** —— `We reply with …`：a 3D render / a sample date / a price from 100 sets；起订量一律 `from 100 sets`，与 FAQ、order terms、页脚同口径；禁出现 `100+ units` 等第二套数字。
 
-句式不锁死，三要素必须齐。禁形容词营销词（seamless / world-class / cutting-edge）、禁 bullet 勾选清单（信息清单已进配文，重复即冗余）、禁第二个动作指令。
+句式不锁死，两要素必须齐。禁形容词营销词（seamless / world-class / cutting-edge）、禁 bullet 勾选清单（信息清单已进配文，重复即冗余）、禁第二个动作指令。
 
 **按钮**：主 `Request a Quote`，次 `Email the Factory`；区块内只此一组。
 
 **内页与首页的区别**：内页 CTA 只用「标题 + 配文」两行，不带勾选清单；首页 `homeCta` / `home2Cta` 的 bullets 与 footnote 保留现状，不受本节约束。
 
-### 5.2 宾语分配（防撞题）
+### 5.2 宾语分配（已废止）
 
-| 页面 | 标题 |
-| --- | --- |
-| 兜底 / 客户评价 / 产品目录 | Need Jack's Team to Review Your Display Project? |
-| About | Need Jack's Team to Review Your Display Program? |
-| 产品质量 | Need Jack's Team to Review Your Test Standard? |
-| 产品详情 | Need Jack's Team to Review Your Stand Specification? |
-| 案例索引 | Need Jack's Team to Review Your Rollout Plan? |
-| 案例详情 | Need Jack's Team to Review Your Next Program? |
-| 新闻详情 | Need Jack's Team to Review Your Project Spec? |
-| FAQ | Need Jack's Team to Review Your Situation Directly? |
-| 订单流程总览 | Need Jack's Team to Review Your Timeline? |
-| 订单流程分阶段 | Need Jack's Team to Review Your Order at This Stage? |
-| 视频页 | Need Jack's Team to Review Your Production Plan? |
-| Jack Li 页 | Need Jack's Team to Review Your Inspection Plan? |
+全站 CTA 统一使用 5.1 的固定标题与配文，不再按页面分配宾语；旧的逐页问句标题全部下线。
 
 ### 5.3 正反例（防回退）
 
@@ -153,5 +138,5 @@ Hero → 公司简介 → What We Manufacture → End-to-End Manufacturing Proce
 | Thirteen years, one step at a time | State-of-the-Art Manufacturing Facilities |
 | One roof, one quote, one team on your file | Serving Global Markets with Local Expertise |
 | The marks behind the way we build | Frequently Asked Questions |
-| Tell Us What You Need to Display | Need Jack's Team to Review Your Display Program? |
+| Tell Us What You Need to Display | Contact Our Team For A Free Custom POP Display Plan |
 | Four product families: acrylic cases, PVC units, cabinets, lighted units | Factory-direct custom display programs for brands, wholesalers and retail chains — built to your product size, artwork and store requirements |

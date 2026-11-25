@@ -175,7 +175,7 @@ export const faqGroups: FaqGroup[] = [
 
 /** Closing call to action on the FAQ page */
 export const faqCta = {
-  title: "Need Jack's Team to Review Your Situation Directly?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, quantity, retail channel and artwork status, and ask anything this page leaves open. Jack's team answers with a structure plan, a free 3D render and a factory-direct quote from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };

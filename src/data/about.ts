@@ -341,8 +341,8 @@ export const aboutSections = {
       "Straight answers to the questions buyers ask most before starting a custom display project — and if yours is not covered, our team replies within one business day.",
   },
   cta: {
-    title: "Need Jack's Team to Review Your Display Program?",
+    title: "Contact Our Team For A Free Custom POP Display Plan",
     description:
-      "Share your product, the retail channel it sells in, your artwork status and the units you need per run. Jack's team covers structure planning, free 3D rendering, sampling and factory-direct production from 100 sets.",
+      "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
   },
 };

@@ -273,9 +273,9 @@ export const jackLi = {
 
   /* 10 — Closing CTA */
   cta: {
-    title: "Need Jack's Team to Review Your Inspection Plan?",
+    title: "Contact Our Team For A Free Custom POP Display Plan",
     description:
-      "Share your product size, target quantity, artwork status and ship date. Jack's team returns the structure plan, the 3D render, the sample schedule and the inspection checks your order will run, from 100 sets.",
+      "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
     footnote: "Bulk B2B orders only · FOB, CIF or DDP",
     primary: { label: "Request a Quote", href: "/contact/" },
     secondary: {

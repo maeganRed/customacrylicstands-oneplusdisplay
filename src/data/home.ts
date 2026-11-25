@@ -317,9 +317,9 @@ export const homeVideo = {
 
 /** Closing call to action on the /videos/ page only */
 export const videosPageCta = {
-  title: "Need Jack's Team to Review Your Production Plan?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, target quantity and timeline, and name the process you want to see. Jack's team films that line for your product, plans the structure, renders it free and quotes factory-direct from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
 
 /* --------------------------------------------------------------------------

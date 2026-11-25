@@ -206,14 +206,14 @@ export const orderTerms: { label: string; value: string }[] = [
 
 /** Closing call to action on the process overview */
 export const orderProcessCta = {
-  title: "Need Jack's Team to Review Your Timeline?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, estimated quantity, artwork status and the date you need the units in store. Jack's team plans the structure, renders it free, builds the sample in 2 days and runs factory-direct production from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
 
 /** Closing call to action shared by the per-stage pages */
 export const orderStageCta = {
-  title: "Need Jack's Team to Review Your Order at This Stage?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, quantity, artwork status and destination market. Jack's team shows where your order sits in the process, what happens next, and quotes factory-direct from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };

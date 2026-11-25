@@ -117,9 +117,9 @@ export function productFaqsFor(
 
 /** Closing call to action, shared by every product page */
 export const productCta = {
-  title: "Need Jack's Team to Review Your Stand Specification?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, target quantity, artwork status and the retail channel the stand ships to. Jack's team returns a structure plan, a free 3D render, a sample date and a factory-direct price from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
 
 /** Key terms repeated beside the six order steps */

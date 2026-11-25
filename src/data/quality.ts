@@ -102,7 +102,7 @@ export const qualityVideos = [
 
 /** Closing call to action for the quality page */
 export const qualityCta = {
-  title: "Need Jack's Team to Review Your Test Standard?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, target quantity, artwork status and the checks your buyer requires. Jack's team covers structure planning, free 3D rendering, sampling and factory-direct production from 100 sets, with the inspection report travelling with your shipment.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };

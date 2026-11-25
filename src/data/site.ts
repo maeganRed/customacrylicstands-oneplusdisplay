@@ -123,9 +123,9 @@ export const site = {
   },
 
   cta: {
-    title: "Need Jack's Team to Review Your Display Project?",
+    title: "Contact Our Team For A Free Custom POP Display Plan",
     description:
-      "Share your product size, estimated quantity, target retail channel, artwork status and timeline. Jack's team handles structure planning, free 3D rendering, sampling and factory-direct production from 100 sets.",
+      "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
     primary: { label: "Request a Quote", href: "/contact/" },
     secondary: { label: "Email the Factory", href: "mailto:inquiry@oneplusdisplay.com" },
   },

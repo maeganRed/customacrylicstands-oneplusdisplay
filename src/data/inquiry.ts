@@ -58,7 +58,7 @@ export const quantitySelect = {
  */
 export const quoteDialog = {
   eyebrow: "Request a quote",
-  title: "Need Jack's Team to Review Your Display Build?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   subtitle:
     "Send the details below and Jack's team replies within one business day with a free 3D render, pricing and lead time.",
   points: [

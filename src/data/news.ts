@@ -215,7 +215,7 @@ export const relatedNews = (slug: string, limit = 3): NewsPost[] =>
 
 /** Closing call to action on a news article */
 export const newsCta = {
-  title: "Need Jack's Team to Review Your Project Spec?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, estimated quantity, retail channel and artwork status. Jack's team replies with a structure plan, a free 3D render and a factory-direct quote from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };

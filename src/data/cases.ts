@@ -389,14 +389,14 @@ export const relatedCases = (slug: string, limit = 3): CaseStudy[] =>
 
 /** Closing call to action on the case study index */
 export const casesIndexCta = {
-  title: "Need Jack's Team to Review Your Rollout Plan?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your market, target volume, artwork status and rollout timeline. Jack's team plans the structure, renders it free, samples it and runs factory-direct production from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
 
 /** Closing call to action on a single case study */
 export const caseDetailCta = {
-  title: "Need Jack's Team to Review Your Next Program?",
+  title: "Contact Our Team For A Free Custom POP Display Plan",
   description:
-    "Share your product size, estimated quantity, retail channel and timeline. Jack's team maps the structure, renders it free, samples it and produces factory-direct from 100 sets.",
+    "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
