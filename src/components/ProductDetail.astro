@@ -53,14 +53,14 @@ const specs = product.specs.map(parseSpec);
 
 /* Specification table cell classes. Base = <=640px, md = desktop. */
 const specCell =
-  "break-words border-b border-gray-200 px-3 py-3 text-left align-top leading-[1.8] md:px-5 md:py-[15px]";
+  "break-words border-b border-gray-200 px-3 py-3 text-left align-top leading-[1.8] md:px-5 md:py-[17px]";
 const specTh = (bg: string) =>
-  `${specCell} ${bg} w-[108px] min-w-[92px] font-semibold text-gray-900 text-[0.85rem] md:w-[170px] md:min-w-[132px] md:text-[0.9rem]`;
-const specTd = `${specCell} text-gray-600 text-[0.9rem] md:text-[0.95rem]`;
+  `${specCell} ${bg} w-[108px] min-w-[92px] font-semibold text-gray-900 text-[15px] md:w-[200px] md:min-w-[160px] md:text-base`;
+const specTd = `${specCell} text-gray-600 text-base md:text-[17px]`;
 /* The note row sets its own cell size/colour: the shared cell classes would
-   otherwise win over the row-level text-[0.88rem] / text-gray-500. */
-const specNoteTh = `${specCell} bg-gray-100 w-[108px] min-w-[92px] font-semibold text-gray-500 text-[0.88rem] md:w-[170px] md:min-w-[132px]`;
-const specNoteTd = `${specCell} bg-gray-100 text-gray-500 text-[0.88rem]`;
+   otherwise win over the row-level text size / text-gray-500. */
+const specNoteTh = `${specCell} bg-gray-100 w-[108px] min-w-[92px] font-semibold text-gray-500 text-[15px] md:w-[200px] md:min-w-[160px]`;
+const specNoteTd = `${specCell} bg-gray-100 text-gray-500 text-[15px] md:text-base`;
 
 /** Five questions written from this product's title, used by the page and the schema */
 const faqs = productFaqsFor(product);
@@ -325,7 +325,7 @@ const structuredData = [
   <!-- 04 — Product features -->
   <section id="features" class="scroll-mt-36 bg-gray-100 py-12 md:py-24">
     <div class="container-detail">
-      <h2 class="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
+      <h2 class="text-center text-xl font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-[22px]">
         Built to Sell, Ship and Stand Up Fast
       </h2>
 
@@ -334,12 +334,12 @@ const structuredData = [
           productFeatures.map((feature) => (
             <article class="rounded-xs bg-white p-6 shadow-sm sm:p-7 md:p-9">
               <div class="flex items-start gap-2.5">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-600">
-                  <Check className="h-4 w-4 text-white" aria-hidden="true" />
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-600">
+                  <Check className="h-[18px] w-[18px] text-white" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 class="text-lg md:text-xl font-semibold text-gray-900">{feature.title}</h3>
-                  <p class="mt-2 text-sm md:text-[15px] leading-relaxed text-gray-600">
+                  <h3 class="text-[22px] md:text-2xl font-semibold text-gray-900">{feature.title}</h3>
+                  <p class="mt-2 text-base md:text-[17px] leading-relaxed text-gray-600">
                     {feature.description}
                   </p>
                 </div>
@@ -354,11 +354,11 @@ const structuredData = [
   <!-- 05 — Specifications -->
   <section id="specifications" class="scroll-mt-36 py-12 md:py-24">
     <div class="container-detail">
-      <h2 class="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
+      <h2 class="text-center text-xl font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-[22px]">
         Specifications
       </h2>
 
-      <div class="mx-auto mt-8 w-full max-w-[860px] overflow-hidden rounded-xs border border-gray-200 bg-white md:mt-10">
+      <div class="mx-auto mt-8 w-full overflow-hidden rounded-xs border border-gray-200 bg-white md:mt-10">
         <table class="w-full border-collapse">
           <tbody class="[&>tr:nth-child(odd):not(.spec-note)>td]:bg-[#fafbfd] [&>tr:last-child>td]:border-b-0 [&>tr:last-child>th]:border-b-0">
             {
@@ -371,7 +371,7 @@ const structuredData = [
                 </tr>
               ))
             }
-            <tr class="spec-note bg-gray-100 text-gray-500 text-[0.88rem]">
+            <tr class="spec-note bg-gray-100 text-gray-500 text-[15px] md:text-base">
               <th scope="row" class={specNoteTh}>PS</th>
               <td class={specNoteTd}>{productSpecNote}</td>
             </tr>
@@ -379,7 +379,7 @@ const structuredData = [
         </table>
       </div>
 
-      <p class="mx-auto mt-6 w-full max-w-[860px] text-xs text-gray-500">
+      <p class="mx-auto mt-6 w-full text-xs text-gray-500">
         <a class="underline hover:text-primary-600" href="/order-process/">
           See the full order process →
         </a>

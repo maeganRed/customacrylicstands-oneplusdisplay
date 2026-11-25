@@ -36,7 +36,7 @@ export default function FaqAccordion({
     >
       <div className={compact ? "container-detail" : "container-page"}>
         {compact ? (
-          <h2 className="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
+          <h2 className="text-center text-xl font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-[22px]">
             {title}
           </h2>
         ) : (
@@ -62,7 +62,7 @@ export default function FaqAccordion({
             >
               <summary
                 className={`flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden ${
-                  compact ? "text-base md:text-[17px]" : "px-5 py-4"
+                  compact ? "text-[17px] md:text-[19px]" : "px-5 py-4"
                 }`}
               >
                 {item.question}
@@ -74,7 +74,7 @@ export default function FaqAccordion({
               <p
                 className={
                   compact
-                    ? "pt-3 text-sm md:text-[15px] leading-relaxed text-gray-600"
+                    ? "pt-3 text-base md:text-[17px] leading-relaxed text-gray-600"
                     : "px-5 pb-5 text-base leading-[1.7] text-gray-600"
                 }
               >
