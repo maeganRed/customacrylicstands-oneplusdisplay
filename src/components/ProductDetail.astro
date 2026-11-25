@@ -107,10 +107,18 @@ const structuredData = [
 ---
 
 <style>
-  /* Zebra striping on the value cells only: odd rows turn white, even rows
-     keep the card's #f6f8fb tint. The dark label column never picks it up. */
-  .spec-table tbody tr:nth-child(odd) > td {
-    background: #fff;
+  /* Whole-row bands: the navy label cell and the value cell alternate together
+     so each row reads as one strip. Row 1 (A) is the default — navy #12294d +
+     pale brand #e9eef7. Even rows (B, including PS at row 10) step the label
+     up to #1b3563 and the value to the card's #f6f8fb grey. */
+  .spec-table tbody tr > td {
+    background: #e9eef7;
+  }
+  .spec-table tbody tr:nth-child(even) > th {
+    background: #1b3563;
+  }
+  .spec-table tbody tr:nth-child(even) > td {
+    background: #f6f8fb;
   }
 </style>
 
