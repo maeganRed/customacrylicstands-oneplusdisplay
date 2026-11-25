@@ -7,8 +7,6 @@
 
 /** Fields and small print of the inquiry form */
 export const inquiryForm = {
-  title: "Request pricing for this display",
-  note: "Send your requirements and our export team replies within one business day.",
   /** Optional field hints (the labels themselves live in the markup) */
   qtyHint: "e.g. 100 sets",
   countryHint: "e.g. United States / Los Angeles",
@@ -22,6 +20,15 @@ export const inquiryForm = {
   productLabel: "Quoting:",
   privacy:
     "By submitting you agree that we may process these details to answer your inquiry. We do not share contact data with third parties.",
+  /** Small print above the submit button on the inline product-detail form.
+      Rendered as text + linked label + trailing period, in one line. */
+  detailPrivacy: {
+    beforeLink:
+      "We value your privacy and will only use your contact details to reach you in accordance with our ",
+    linkLabel: "Privacy Policy",
+    href: "/privacy-policy/",
+    afterLink: ".",
+  },
   directLabel: "Prefer to write directly?",
 };
 

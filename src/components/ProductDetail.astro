@@ -122,14 +122,11 @@ const structuredData = [
       <p class="mt-3 text-sm leading-relaxed text-gray-600">{product.description}</p>
 
       <div class="mt-5 border border-gray-200 bg-gray-50 p-4 sm:p-5">
-        <h2 class="text-base font-semibold text-gray-900">{inquiryForm.title}</h2>
-        <p class="mt-1 text-xs leading-relaxed text-gray-600">{inquiryForm.note}</p>
-
         <form
           action={`mailto:${site.contact.email}`}
           method="post"
           enctype="text/plain"
-          class="mt-4 space-y-3"
+          class="space-y-3"
         >
           <input type="hidden" name="product" value={product.name} />
 
@@ -195,9 +192,10 @@ const structuredData = [
               required></textarea>
           </div>
 
+          <p class="text-left text-sm leading-relaxed text-gray-500">{inquiryForm.detailPrivacy.beforeLink}<a class="nav-link" href={inquiryForm.detailPrivacy.href}>{inquiryForm.detailPrivacy.linkLabel}</a>{inquiryForm.detailPrivacy.afterLink}</p>
+
           <button type="submit" class="btn-primary w-full">{inquiryForm.submit}</button>
 
-          <p class="text-[11px] leading-snug text-gray-500">{inquiryForm.privacy}</p>
           <p class="text-[11px] leading-snug text-gray-500">
             {inquiryForm.directLabel}
             <a class="font-medium underline hover:text-primary-600" href={`mailto:${site.contact.email}`}>
