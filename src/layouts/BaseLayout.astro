@@ -37,6 +37,10 @@ const ogImage = new URL(image, site.url).href;
 <html lang={site.locale}>
   <head>
     <meta charset="UTF-8" />
+    <!-- Marker for the reveal styles: without JS nothing is ever hidden -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -185,6 +189,34 @@ const ogImage = new URL(image, site.url).href;
             rect.left + rect.width / 2,
             rect.top + rect.height / 2,
           );
+        });
+      })();
+    </script>
+
+    <!-- Scroll reveal: fade blocks in once as they enter the viewport -->
+    <script is:inline>
+      (() => {
+        const items = document.querySelectorAll("[data-reveal]");
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((el) => el.classList.add("is-in"));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.05, rootMargin: "0px 0px -40px" },
+        );
+        /* React islands must hydrate before a class is added inside them,
+           otherwise hydration sees a className it did not render. */
+        items.forEach((el) => {
+          const island = el.closest("astro-island[ssr]");
+          if (island) island.addEventListener("astro:hydrate", () => observer.observe(el), { once: true });
+          else observer.observe(el);
         });
       })();
     </script>

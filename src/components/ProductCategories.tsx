@@ -58,6 +58,7 @@ export default function ProductCategories({
             {styles.map((style) => (
               <article
                 key={style.slug}
+                data-reveal
                 className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
               >
                 <a href={categoryHref(style)} className="flex flex-1 flex-col">
@@ -103,6 +104,7 @@ export default function ProductCategories({
               {industries.map((industry) => (
                 <article
                   key={industry.slug}
+                  data-reveal
                   className="card group flex flex-col transition-shadow duration-200 hover:border-primary-200 hover:shadow-md"
                 >
                   <a href={categoryHref(industry)} className="flex flex-1 flex-col">

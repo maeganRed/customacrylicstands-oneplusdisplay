@@ -62,7 +62,7 @@ export default function CaseStudies({
 
         <div className="grid gap-8 md:grid-cols-3">
           {grid.map((item) => (
-            <article key={item.slug} className="card group">
+            <article key={item.slug} data-reveal className="card group">
               <a
                 href={`/case-studies/${item.slug}/`}
                 className="flex h-full flex-col"

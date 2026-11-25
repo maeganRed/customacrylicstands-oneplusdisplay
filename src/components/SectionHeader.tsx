@@ -110,7 +110,7 @@ export default function SectionHeader({
 
   if (align === "center") {
     return (
-      <div className="mb-12 text-center">
+      <div data-reveal className="mb-12 text-center">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <Heading className={titleClass}>{renderTitle(title, tone)}</Heading>
         {accentBar("center")}
@@ -123,7 +123,7 @@ export default function SectionHeader({
   }
 
   return (
-    <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+    <div data-reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
       <div>
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <Heading className={titleClass}>{renderTitle(title, tone)}</Heading>

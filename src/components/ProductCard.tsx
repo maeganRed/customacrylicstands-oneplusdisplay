@@ -59,7 +59,7 @@ export default function ProductCard({
 
   if (variant === "catalog") {
     return (
-      <div className="group flex flex-col overflow-hidden rounded-xs bg-white text-primary-600 transition-shadow duration-200 hover:shadow-md">
+      <div data-reveal className="group flex flex-col overflow-hidden rounded-xs bg-white text-primary-600 transition-shadow duration-200 hover:shadow-md">
         <a href={href} className="flex flex-1 flex-col">
           <div className="aspect-square overflow-hidden bg-gray-100">
             <img
@@ -98,7 +98,7 @@ export default function ProductCard({
     /* The tile is a container, not a link: the photo and the title keep one
        link to the product page, while the quote action below is a sibling, so
        pressing it opens the dialog instead of following the card. */
-    <article className="group flex flex-col overflow-hidden rounded-xs border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
+    <article data-reveal className="group flex flex-col overflow-hidden rounded-xs border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
       <a href={href} className="flex flex-1 flex-col">
         <div className="aspect-square overflow-hidden bg-gray-100">
           <img

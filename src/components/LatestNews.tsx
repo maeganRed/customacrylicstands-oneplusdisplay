@@ -32,7 +32,7 @@ export default function LatestNews({
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <article key={post.slug} className="card group">
+            <article key={post.slug} data-reveal className="card group">
               <a
                 href={`/news/${post.slug}/`}
                 className="flex h-full flex-col"

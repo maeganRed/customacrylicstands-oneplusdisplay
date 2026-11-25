@@ -61,7 +61,7 @@ export default function ProcessSteps({
 
         <ol className="space-y-10">
           {steps.map((step) => (
-            <li key={step.step} className="border-t border-gray-200 pt-6">
+            <li key={step.step} data-reveal className="border-t border-gray-200 pt-6">
               <div className="flex items-baseline gap-4">
                 <span className="text-sm font-bold tracking-widest text-primary-600">
                   {step.step}
@@ -105,6 +105,7 @@ export default function ProcessSteps({
         {steps.map((step) => (
           <li
             key={step.step}
+            data-reveal
             className={
               dark
                 ? `flex flex-col overflow-hidden rounded-xs border border-white/10 bg-white/[0.05] transition-colors hover:border-gold-300/40 ${CARD_WIDTH}`

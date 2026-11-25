@@ -58,6 +58,7 @@ export default function FaqAccordion({
           {items.map((item, index) => (
             <details
               key={item.question}
+              data-reveal
               className={compact ? "group rounded-xs bg-white p-6 shadow-sm md:p-8" : "card group"}
             >
               <summary
