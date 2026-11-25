@@ -56,16 +56,17 @@ const specs = product.specs.map(parseSpec);
 const highlights = product.highlights ?? productHighlights;
 const features = product.features ?? productFeatures;
 
-/* Specification table cell classes. Base = <=640px, md = desktop. */
+/* Specification table cell classes. Base = phones, md = desktop.
+   Border-free: spacing and text colour carry the hierarchy. */
 const specCell =
-  "break-words border-b border-gray-200 px-3 py-3 text-left align-top leading-[1.8] md:px-5 md:py-[17px]";
-const specTh = (bg: string) =>
-  `${specCell} ${bg} w-[108px] min-w-[92px] font-semibold text-gray-900 text-[15px] md:w-[200px] md:min-w-[160px] md:text-base`;
-const specTd = `${specCell} text-gray-600 text-base md:text-[17px]`;
-/* The note row sets its own cell size/colour: the shared cell classes would
-   otherwise win over the row-level text size / text-gray-500. */
-const specNoteTh = `${specCell} bg-gray-100 w-[108px] min-w-[92px] font-semibold text-gray-500 text-[15px] md:w-[200px] md:min-w-[160px]`;
-const specNoteTd = `${specCell} bg-gray-100 text-gray-500 text-[15px] md:text-base`;
+  "break-words px-3 py-3 text-left align-top leading-[1.7] md:px-5 md:py-3.5";
+const specTh = `${specCell} w-[108px] min-w-[92px] font-medium text-[14px] text-gray-500 md:w-[170px] md:min-w-[132px] md:text-[15px]`;
+const specTd = `${specCell} text-[15.5px] text-gray-800 md:text-[17px]`;
+/* The note row is quieter, with its own top/bottom spacing and no dividers. */
+const specNoteCell =
+  "break-words px-3 pb-0 pt-3 text-left align-top leading-[1.7] text-[13px] text-gray-400 md:px-5 md:pb-0 md:pt-3 md:text-[14px]";
+const specNoteTh = `${specNoteCell} w-[108px] min-w-[92px] font-medium md:w-[170px] md:min-w-[132px]`;
+const specNoteTd = specNoteCell;
 
 /** Per-product questions when supplied, otherwise five written from the title; used by the page and the schema */
 const faqs = product.faqs ?? productFaqsFor(product);
@@ -309,32 +310,26 @@ const structuredData = [
         Specifications
       </h2>
 
-      <div data-reveal class="mx-auto mt-8 w-full overflow-hidden rounded-xs border border-gray-200 bg-white md:mt-10">
+      <div data-reveal class="mx-auto mt-8 w-full max-w-[860px] rounded-xs bg-white md:mt-10">
         <table class="w-full border-collapse">
-          <tbody class="[&>tr:nth-child(odd):not(.spec-note)>td]:bg-[#fafbfd] [&>tr:last-child>td]:border-b-0 [&>tr:last-child>th]:border-b-0">
+          <tbody class="[&>tr:first-child>th]:pt-4 [&>tr:first-child>td]:pt-4 md:[&>tr:first-child>th]:pt-[18px] md:[&>tr:first-child>td]:pt-[18px] [&>tr:last-child>th]:pb-0 [&>tr:last-child>td]:pb-0">
             {
               specs.map((row) => (
                 <tr>
-                  <th scope="row" class={specTh("bg-gray-50")}>
+                  <th scope="row" class={specTh}>
                     {row.label}
                   </th>
                   <td class={specTd}>{row.value}</td>
                 </tr>
               ))
             }
-            <tr class="spec-note bg-gray-100 text-gray-500 text-[15px] md:text-base">
+            <tr class="spec-note">
               <th scope="row" class={specNoteTh}>PS</th>
               <td class={specNoteTd}>{product.specNote ?? productSpecNote}</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <p class="mx-auto mt-6 w-full text-xs text-gray-500">
-        <a class="underline hover:text-primary-600" href="/order-process/">
-          See the full order process →
-        </a>
-      </p>
     </div>
   </section>
 
