@@ -48,10 +48,10 @@ const thumbOptions: Options = {
 
 /**
  * Product photo carousel: a Splide main slider synced to a thumbnail
- * navigator, with GLightbox as the full-screen viewer. Clicking any photo
- * opens the whole product gallery at the photo that was clicked. Mouse,
- * touch and pen behave the same. The only client-side behaviour in the
- * product hero, hydrated with client:visible.
+ * navigator, with GLightbox as the full-screen viewer. Hovering a thumbnail
+ * (mouse/pen) swaps the main photo; click, tap and drag still work so touch
+ * users keep full control. Clicking any photo opens the whole gallery.
+ * The only client-side behaviour in the product hero, hydrated with client:visible.
  */
 export default function ProductGallery({ images, label }: ProductGalleryProps) {
   const shots = useMemo<Shot[]>(
@@ -162,7 +162,7 @@ export default function ProductGallery({ images, label }: ProductGalleryProps) {
         <Splide
           options={thumbOptions}
           aria-label={`${label} gallery thumbnails`}
-          className="min-w-0"
+          className="product-gallery-thumbs min-w-0"
           onMounted={(splide: SplideCore) => {
             mainSplide.current?.sync(splide);
           }}
@@ -171,13 +171,12 @@ export default function ProductGallery({ images, label }: ProductGalleryProps) {
             <SplideSlide key={shot.src}>
               <button
                 type="button"
+                onMouseEnter={() => mainSplide.current?.go(index)}
                 onClick={() => openViewer(index)}
                 aria-label={`Show image ${index + 1}: ${shot.alt}`}
                 aria-pressed={index === activeIndex}
                 className={`block h-full w-full cursor-pointer overflow-hidden rounded-xs border-2 transition-colors ${
-                  index === activeIndex
-                    ? "border-primary-600"
-                    : "border-gray-200 opacity-60 hover:opacity-100"
+                  index === activeIndex ? "border-primary-600" : "border-gray-200"
                 }`}
               >
                 <img

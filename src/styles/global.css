@@ -360,6 +360,13 @@
 
 /* ProductGallery: Splide's own theme is unlayered, so its arrows and dots are
    restyled here too — layered Tailwind utilities cannot override it. */
+/* Splide's `--nav` theme paints its own 3px black border on the active
+   thumbnail slide (unlayered). The thumbnail button already carries the one
+   accent border, so cancel the theme's border here — same unlayered tier. */
+.product-gallery-thumbs.splide .splide__track--nav > .splide__list > .splide__slide {
+  border: 0;
+}
+
 .product-gallery-controls .splide__arrow {
   width: 2.75rem;
   height: 2.75rem;
