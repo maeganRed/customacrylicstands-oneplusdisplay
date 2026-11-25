@@ -83,7 +83,7 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-[0_2px_12px_rgba(9,17,36,0.08)]">
       {/* Top info bar */}
       <div className="hidden bg-navy-900 py-2 text-sm text-white/70 md:block">
         {/* Right-aligned: the enlarged logo block covers the left side of this bar */}
