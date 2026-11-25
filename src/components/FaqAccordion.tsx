@@ -36,7 +36,7 @@ export default function FaqAccordion({
     >
       <div className={compact ? "container-detail" : "container-page"}>
         {compact ? (
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
+          <h2 className="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
             {title}
           </h2>
         ) : (

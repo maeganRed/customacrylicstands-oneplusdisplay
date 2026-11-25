@@ -304,7 +304,7 @@ const structuredData = [
     aria-label="Product sections"
     class="sticky top-[100px] z-30 hidden border-b border-gray-200 bg-white md:block"
   >
-    <div class="container-page flex h-11 items-center gap-8">
+    <div class="container-page flex h-11 items-center justify-center gap-8">
       <a href="#features" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">Features</a>
       <a href="#specifications" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">Specifications</a>
       <a href="#faq" class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">FAQ</a>
@@ -314,7 +314,7 @@ const structuredData = [
   <!-- 04 — Product features -->
   <section id="features" class="scroll-mt-36 bg-gray-100 py-12 md:py-24">
     <div class="container-detail">
-      <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
+      <h2 class="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
         Built to Sell, Ship and Stand Up Fast
       </h2>
 
@@ -322,16 +322,17 @@ const structuredData = [
         {
           productFeatures.map((feature) => (
             <article class="rounded-xs bg-white p-6 shadow-sm sm:p-7 md:p-9">
-              <div class="flex items-center gap-2.5">
-                <CircleCheck
-                  className="h-6 w-6 shrink-0 text-primary-600"
-                  aria-hidden="true"
-                />
-                <h3 class="text-lg md:text-xl font-semibold text-gray-900">{feature.title}</h3>
+              <div class="flex items-start gap-2.5">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-600">
+                  <Check className="h-4 w-4 text-white" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 class="text-lg md:text-xl font-semibold text-gray-900">{feature.title}</h3>
+                  <p class="mt-2 text-sm md:text-[15px] leading-relaxed text-gray-600">
+                    {feature.description}
+                  </p>
+                </div>
               </div>
-              <p class="mt-2 text-sm md:text-[15px] leading-relaxed text-gray-600">
-                {feature.description}
-              </p>
             </article>
           ))
         }
@@ -342,7 +343,7 @@ const structuredData = [
   <!-- 05 — Specifications -->
   <section id="specifications" class="scroll-mt-36 bg-gray-100 py-12 md:py-24">
     <div class="container-detail">
-      <h2 class="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
+      <h2 class="text-center text-base font-semibold uppercase tracking-[0.14em] text-gray-500 md:text-lg">
         Specifications
       </h2>
 
@@ -385,7 +386,7 @@ const structuredData = [
   {
     related.length > 0 && (
       <section class="section bg-gray-100">
-        <div class="container-detail">
+        <div class="container-page">
           <SectionHeader
             title="Related models"
             subtitle="Other builds from the same category, plus models buyers often compare."
