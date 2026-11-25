@@ -119,6 +119,16 @@ export interface Product {
    * existing link alive after a title rewrite.
    */
   slug: string;
+  /**
+   * Per-product H1 override. When omitted the H1 falls back to `name`, so
+   * other products keep their published headline and card label.
+   */
+  title?: string;
+  /**
+   * Per-product page meta override, given as the final <title> and meta
+   * description. When omitted they are derived from `name` / `description`.
+   */
+  meta?: { title: string; description: string };
   /** Primary category: always the slug of a `style` category */
   categorySlug: string;
   categoryName: string;
@@ -133,6 +143,11 @@ export interface Product {
    * markup. The page splits on the first colon and renders two columns.
    */
   specs: string[];
+  /**
+   * Per-product small print under the specification table. When omitted the
+   * page uses the shared note in `data/productPage.ts`.
+   */
+  specNote?: string;
   /** Product photos: the first one is the card image and the share image */
   images: GalleryImage[];
   featured?: boolean;

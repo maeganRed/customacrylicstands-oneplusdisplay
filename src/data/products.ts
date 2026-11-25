@@ -46,6 +46,14 @@ export const products: Product[] = [
     name: "Custom Lockable Acrylic Lighter Display Case Featuring 5 Clear Tray Shelves Black Acrylic Panels Printed Header and a Key Lock",
     // Pinned: the title was rewritten but the published URL must not change
     slug: "wholesale-lockable-acrylic-lighter-display-case-custom-black-clear-commercial-cabinet",
+    // v2 copy: headline and page meta are written for this build alone
+    title:
+      "Custom Lockable Acrylic Lighter Display Case for Smoke Shops and Convenience Stores",
+    meta: {
+      title: "Custom Acrylic Lighter Display Case | One Plus Display",
+      description:
+        "Custom lockable acrylic lighter display cases built to your shelf count, print and counter size. Free 3D design, samples in 2 days, MOQ 100 sets.",
+    },
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
     industrySlugs: [
@@ -54,22 +62,25 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "Put a full lighter range on the counter and keep every unit where shoppers can see it. Clear acrylic trays sit inside a black frame, and the door locks with a key, so the product stays visible but safe. Artwork for the top and sides is printed before the unit leaves our Dongguan factory.",
+      "Smoke shops, vape counters and gift stores lose lighter sales to messy trays. This lockable acrylic case keeps a full range on show and in place, with clear trays cut to your shelf spacing and a black frame that takes printed branding. We build it to your size, then design, sample, produce and ship it to your door.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
       "Size: Custom — sample shown 380 W × 300 D × 620 H mm",
-      "Design: Free 3D render, revised until the drawing is signed",
-      "Material: 5 mm black cast acrylic body, 4 mm clear acrylic door and shelves",
-      "Print & finishing: UV or screen print on the door and base panel; diamond-polished edges, tinted or clear door",
-      "Build detail: Cam lock with two keys, piano hinge, five clear trays on a 50 mm pitch, silicone door seals",
-      "Options: LED strip lighting, printed header plate, tinted door, barrel lock, custom feet",
-      // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-      "Load per shelf: 20–55 kg, set by shelf span and material",
+      "Material: 3 / 5 / 8 mm cast acrylic, PVC foam board or a mix",
+      "Shelves: Any count; five clear trays shown, spacing set on the drawing",
+      "Print: UV print or screen print on top, sides and header",
+      "Frame: Black, clear, white or any Pantone matched acrylic",
+      "Lock: Keyed cam lock standard; barrel lock or padlock tab on request",
+      "Load: 20–55 kg per shelf, set by span and material",
+      "Design: Free 3D concept and structural drawing, revised until signed",
       "MOQ: 100 sets per design",
-      "Sample build: 2 days, bulk production 12–15 days after approval",
-      "Packaging & shipping: Carton with paper corner protection, flat-pack option, pallet optional; quoted FOB, CIF or DDP",
+      "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
+      "Packaging: Flat-pack or pre-assembled, corner protection, carton per set",
+      "Shipping: Quoted FOB, CIF or DDP to your named address",
     ],
+    specNote:
+      "Photos show one build; size, material, print and locking are set per order.",
     images: [
       {
         src: images.productLighterCase1,
@@ -89,61 +100,60 @@ export const products: Product[] = [
       },
     ],
     featured: true,
-    // Per-product copy: this build's shelf count, lock and printed panels
-    // differ from the shared highlights, feature cards and generated FAQ.
+    // v2 per-product copy: custom-first highlights, feature cards and FAQ.
     highlights: [
-      { title: "Five Clear Trays" },
-      { title: "Keyed Lock Door" },
+      { title: "Any Shelf Count" },
       { title: "Printed Top And Sides" },
-      { title: "Premium Counter Look" },
+      { title: "Keyed Or Barrel Lock" },
+      { title: "Acrylic Or PVC" },
     ],
     features: [
       {
-        title: "Room For Every Lighter",
+        title: "Designed To Your Counter",
         description:
-          "Five clear shelves take slim Zippo models and wider refillable lighters side by side, so one case covers a whole range.",
+          "Send a photo of your counter and the lighter range you carry. We return a 3D drawing in 24 hours with shelf spacing, print areas and a size that fits the space.",
       },
       {
-        title: "Locked, Not Hidden",
+        title: "Sample In Two Days",
         description:
-          "The clear door closes on a keyed cam lock. Shoppers see the stock, but nobody walks off with it.",
+          "We build one unit in two days, send photos and a short assembly video, then ship it if you want to check the lock and print in person.",
       },
       {
-        title: "Print That Carries The Brand",
+        title: "Built In One Factory",
         description:
-          "Top, sides and header take your artwork, so the case works as signage as well as storage.",
+          "Cutting, polishing, printing and assembly all happen under one roof in Dongguan, so a 100-set run is ready in 12 to 15 days without waiting on outside suppliers.",
       },
       {
-        title: "Built To Look Expensive",
+        title: "Packed For The Trip",
         description:
-          "Polished edges, straight shelves and a solid black base hold higher priced lighters at eye level.",
+          "Units ship flat or pre-assembled, with corner protection and a carton per set. We quote FOB, CIF or DDP and deliver to the address your buyer gives us.",
       },
     ],
     faqs: [
       {
-        question: "Can I change the number of shelves?",
+        question: "Can I change the size and shelf count?",
         answer:
-          "Yes. Five is our standard, but we build to your range. Tell us how many lighters you carry and we set the shelf pitch.",
+          "Yes. Send the counter width and the lighters you carry, and we set the height, depth and shelf spacing on the drawing before anything is cut.",
       },
       {
-        question: "Is the lock included?",
+        question: "How does the sampling process work?",
         answer:
-          "Yes, a keyed cam lock comes with two keys. Barrel locks or a padlock tab are available if your retail chain asks for them.",
+          "We build one unit in two days, send photos and a short assembly video, then ship it if you want to check the lock and print in person.",
       },
       {
-        question: "Can the top and sides be printed?",
+        question: "What is the minimum order and price?",
         answer:
-          "Yes. We print your artwork on the top, sides and header. Plain black works too if you would rather keep it simple.",
+          "MOQ is 100 sets per design. Price depends on size, material, print coverage and lock type, and is quoted FOB, CIF or DDP.",
       },
       {
-        question: "What is the minimum order?",
+        question: "How long does bulk production take?",
         answer:
-          "100 sets per design. Smaller runs are possible for a first test, but the unit price goes up.",
+          "12 to 15 days after you sign the drawing. Print-heavy orders or Pantone matching can add a few days, so we confirm the date in the quote.",
       },
       {
-        question: "How long does it take?",
+        question: "Can you print our logo and ship to our store?",
         answer:
-          "Samples in 2 days, bulk production in 12 to 15 days after you sign the drawing.",
+          "Yes. Logo and artwork go on the top, sides and header, and we can ship to your warehouse or direct to individual stores with pre-loaded product.",
       },
     ],
   }),

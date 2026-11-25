@@ -6,6 +6,7 @@ import CataloguePage from "../../components/CataloguePage.astro";
 import ProductDetail from "../../components/ProductDetail.astro";
 import { industryCategories, styleCategories } from "../../data/categories";
 import { products, productsByCategory, productsByIndustry } from "../../data/products";
+import { site } from "../../data/site";
 import type { Category, Product } from "../../types";
 
 /**
@@ -61,8 +62,9 @@ const sectorName = (name: string): string =>
 const meta =
   props.kind === "product"
     ? {
-        title: props.product.name,
-        description: props.product.description,
+        title: props.product.meta?.title ?? props.product.name,
+        description:
+          props.product.meta?.description ?? props.product.description,
         image: props.product.images[0]?.src,
       }
     : props.kind === "industry"
@@ -102,9 +104,19 @@ const listing =
           activeSlug: props.category.slug,
         }
       : null;
+
+/**
+ * BaseLayout appends the site suffix to `title`. A per-product meta override
+ * already carries the final title, so strip the suffix here rather than let
+ * it appear twice. Other pages pass a bare title and are left untouched.
+ */
+const titleSuffix = ` | ${site.seo.titleSuffix}`;
+const pageTitle = meta.title.endsWith(titleSuffix)
+  ? meta.title.slice(0, -titleSuffix.length)
+  : meta.title;
 ---
 
-<BaseLayout title={meta.title} description={meta.description} image={meta.image}>
+<BaseLayout title={pageTitle} description={meta.description} image={meta.image}>
   <Header client:load />
 
   {props.kind === "product" && <ProductDetail product={props.product} />}
