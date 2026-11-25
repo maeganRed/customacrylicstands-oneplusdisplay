@@ -495,6 +495,27 @@
   transform-origin: left center;
 }
 
+/* FAQ accordion: native <details> keeps the answers in the static HTML and
+   still works with no JS. Chrome skips rendering details-content while the
+   panel is closed, so opt back in to let the grid row interpolate. */
+details::details-content {
+  content-visibility: visible;
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+details[open] .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -505,6 +526,11 @@
   .hero-slide.is-active .hero-photo,
   .hero-slide.is-active .hero-copy > * {
     animation: none;
+  }
+
+  /* FAQ panels snap open instead of gliding */
+  .faq-answer {
+    transition: none;
   }
 
   /* The dialog simply appears; it must not animate over the page */
