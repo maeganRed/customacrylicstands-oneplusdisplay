@@ -174,7 +174,7 @@
   }
 
   /* Content shell for the product detail sections below the hero. Mirrors
-     .container-page exactly so these sections align with Related models. */
+     .container-page exactly so these sections align with Related Products. */
   .container-detail {
     width: 100%;
     max-width: 1280px;

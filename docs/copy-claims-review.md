@@ -192,7 +192,7 @@ npm run build                       # 成功产出 dist/
 
 ## 十一、2026-11 卡片标题居中、产品 FAQ 改为标题衍生的 7 条
 
-- 产品卡片标题全站居中：`ProductCard` 删除 `titleAlign` 参数，default / catalog / compact 三种变体一律 `text-center`，规格小字同步居中；`Related models` 区块标题改为 `align="center"`（标题、副标题、蓝色短横与 View all 链接一起居中）。
+- 产品卡片标题全站居中：`ProductCard` 删除 `titleAlign` 参数，default / catalog / compact 三种变体一律 `text-center`，规格小字同步居中；`Related Products` 区块标题改为 `align="center"`（标题、副标题、蓝色短横与 View all 链接一起居中）。
 - 产品页 FAQ 由 10 条两组（3 条产品 + 7 条订购）改为**单组 7 条**，取消 `About this product` / `Ordering & customization` 分组标题；`FaqAccordion` 的 `groups` 分支删除，全站只用 `items`。
 - 7 条问答由 `productPage.ts` 的 `productFaqsFor(product)` 生成：取标题 `Wholesale` 之后、` - ` 之前的主标题作为关键词短语（如 `lockable acrylic lighter display case`），与产品 `description`、定制服务（3D 渲染、样品、印刷、包装）组合；`Product.faqs` 覆盖字段与三款产品手写 FAQ 一并删除，新品上传零文案。
 - 数字口径全部复用既有登记：100 套起订、样品 3 个工作日、批量 12–15 天、样品约 US$100、300 DPI、装柜率 90%+、FOB / CIF / DDP、3D 渲染一个工作日内。**本轮未新增任何业绩数字**，无需新 HP 编号。

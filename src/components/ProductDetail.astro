@@ -403,16 +403,16 @@ const structuredData = [
   <!-- 06 — Per-product questions, else five written from the title -->
   <FaqAccordion title="FAQ" items={faqs} variant="compact" />
 
-  <!-- 07 — Related models -->
+  <!-- 07 — Related products -->
   {
     related.length > 0 && (
       <section class="section">
         <div class="container-page">
           <SectionHeader
-            title="Related models"
-            subtitle="Other builds from the same category, plus models buyers often compare."
+            title="Related Products"
+            subtitle="Every stand is built in our own factory, with a free 3D render and a 100 set minimum."
             align="center"
-            action={{ label: "View all models", href: "/pop-retail-displays/" }}
+            action={{ label: "View all products", href: "/pop-retail-displays/" }}
           />
           <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (

@@ -432,7 +432,7 @@ export const productsByIndustry = (slug: string): Product[] =>
 export const productBySlug = (slug: string): Product | undefined =>
   products.find((product) => product.slug === slug);
 
-/** Models shown as "Related models": same style first, then the rest of the catalogue */
+/** Products shown as "Related Products": same style first, then the rest of the catalogue */
 export const relatedProducts = (slug: string, limit = 3): Product[] => {
   const current = productBySlug(slug);
   const others = products.filter((product) => product.slug !== slug);
