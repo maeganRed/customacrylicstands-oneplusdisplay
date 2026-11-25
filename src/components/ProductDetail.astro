@@ -66,8 +66,8 @@ const specTd = `${specCell} text-gray-600 text-base md:text-[17px]`;
 const specNoteTh = `${specCell} bg-gray-100 w-[108px] min-w-[92px] font-semibold text-gray-500 text-[15px] md:w-[200px] md:min-w-[160px]`;
 const specNoteTd = `${specCell} bg-gray-100 text-gray-500 text-[15px] md:text-base`;
 
-/** Five questions written from this product's title, used by the page and the schema */
-const faqs = productFaqsFor(product);
+/** Per-product questions when supplied, otherwise five written from the title; used by the page and the schema */
+const faqs = product.faqs ?? productFaqsFor(product);
 
 /** Absolute URLs, required by the Product structured data */
 const absolute = (path: string) => new URL(path, site.url).href;
@@ -337,7 +337,7 @@ const structuredData = [
     </div>
   </section>
 
-  <!-- 06 — Five questions written from this product's title -->
+  <!-- 06 — Per-product questions, else five written from the title -->
   <FaqAccordion title="FAQ" items={faqs} variant="compact" />
 
   <!-- 07 — Related models -->

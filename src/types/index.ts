@@ -143,6 +143,12 @@ export interface Product {
    */
   highlights?: ProductHighlight[];
   features?: ProductValue[];
+  /**
+   * Per-product FAQ override. When omitted the page generates five questions
+   * from the product title in `data/productPage.ts`, so other products keep
+   * the shared copy. Also feeds the page's FAQPage structured data.
+   */
+  faqs?: FaqItem[];
 }
 
 export interface CaseStudy {

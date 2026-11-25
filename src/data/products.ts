@@ -11,8 +11,8 @@ import { images } from "./images";
  *   matches the title and the card, menu, sitemap and canonical tag follow it.
  *   An entry may pin an explicit slug to keep an existing link after a title
  *   rewrite; the card, menu, sitemap and canonical tag still follow that slug.
- * - `faqs` is optional; without it the page uses the three default questions
- *   in `productPage.ts`.
+ * - `faqs` is optional; without it the page generates five questions from the
+ *   product title in `productPage.ts`.
  *
  * Specifications are one line each, written as "Label: Value". No markup, no
  * nested objects — the page splits on the first colon and renders a two-column
@@ -54,7 +54,7 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "Lockable acrylic lighter display cases give premium lighters such as Zippo a secure, high end home. Five clear acrylic tray shelves hold dozens of lighters in neat rows, while black acrylic side, top and base panels frame the merchandise and keep attention on it. The front opens like a door and locks with a key, so stock stays protected without being hidden. Artwork on the header and sides turns each unit into a billboard for your label. Free 3D design, samples in 2 days, bulk in 12 to 15 days.",
+      "Put a full lighter range on the counter and keep every unit where shoppers can see it. Clear acrylic trays sit inside a black frame, and the door locks with a key, so the product stays visible but safe. Artwork for the top and sides is printed before the unit leaves our Dongguan factory.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
@@ -90,33 +90,60 @@ export const products: Product[] = [
     ],
     featured: true,
     // Per-product copy: this build's shelf count, lock and printed panels
-    // differ from the shared highlight strip and feature cards.
+    // differ from the shared highlights, feature cards and generated FAQ.
     highlights: [
-      { title: "5 Clear Tray Shelves" },
-      { title: "Lockable with Keys" },
-      { title: "Printed Header & Sides" },
-      { title: "Premium Brand Look" },
+      { title: "Five Clear Trays" },
+      { title: "Keyed Lock Door" },
+      { title: "Printed Top And Sides" },
+      { title: "Premium Counter Look" },
     ],
     features: [
       {
-        title: "Five Clear Trays Built for Lighter Counts",
+        title: "Room For Every Lighter",
         description:
-          "Each of the five transparent shelves is cut and polished to hold rows of lighters, from slim Zippo models to wider refillable units, so one case merchandises a full brand range without shelving gaps.",
+          "Five clear shelves take slim Zippo models and wider refillable lighters side by side, so one case covers a whole range.",
       },
       {
-        title: "Lockable Door, Stock You Can Trust",
+        title: "Locked, Not Hidden",
         description:
-          "The clear front panel opens on a full length door and closes on a keyed cam lock, with a spare key supplied. Lighters stay visible to shoppers but out of reach, which is what most retailers ask for before they put premium stock on the floor.",
+          "The clear door closes on a keyed cam lock. Shoppers see the stock, but nobody walks off with it.",
       },
       {
-        title: "Black Frame, Brand Print on Top and Sides",
+        title: "Print That Carries The Brand",
         description:
-          "Black acrylic side, top and base panels frame the clear body and give your artwork a solid backdrop. Headers, side panels and the top plate can be printed with your brand, so the unit works as a sign as well as a display.",
+          "Top, sides and header take your artwork, so the case works as signage as well as storage.",
       },
       {
-        title: "Built to Carry Value, Not Just Product",
+        title: "Built To Look Expensive",
         description:
-          "Rounded polished edges, levelled shelves and clean joints make a case that reads as premium in store, supporting lighters with a higher retail price and lifting perceived value beside the counter.",
+          "Polished edges, straight shelves and a solid black base hold higher priced lighters at eye level.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I change the number of shelves?",
+        answer:
+          "Yes. Five is our standard, but we build to your range. Tell us how many lighters you carry and we set the shelf pitch.",
+      },
+      {
+        question: "Is the lock included?",
+        answer:
+          "Yes, a keyed cam lock comes with two keys. Barrel locks or a padlock tab are available if your retail chain asks for them.",
+      },
+      {
+        question: "Can the top and sides be printed?",
+        answer:
+          "Yes. We print your artwork on the top, sides and header. Plain black works too if you would rather keep it simple.",
+      },
+      {
+        question: "What is the minimum order?",
+        answer:
+          "100 sets per design. Smaller runs are possible for a first test, but the unit price goes up.",
+      },
+      {
+        question: "How long does it take?",
+        answer:
+          "Samples in 2 days, bulk production in 12 to 15 days after you sign the drawing.",
       },
     ],
   }),
