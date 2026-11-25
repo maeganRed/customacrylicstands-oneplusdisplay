@@ -51,6 +51,17 @@ const parseSpec = (line: string): SpecRow => {
 
 const specs = product.specs.map(parseSpec);
 
+/* Specification table cell classes. Base = <=640px, md = desktop. */
+const specCell =
+  "break-words border-b border-gray-200 px-3 py-3 text-left align-top leading-[1.8] md:px-5 md:py-[15px]";
+const specTh = (bg: string) =>
+  `${specCell} ${bg} w-[108px] min-w-[92px] font-semibold text-gray-900 text-[0.85rem] md:w-[170px] md:min-w-[132px] md:text-[0.9rem]`;
+const specTd = `${specCell} text-gray-600 text-[0.9rem] md:text-[0.95rem]`;
+/* The note row sets its own cell size/colour: the shared cell classes would
+   otherwise win over the row-level text-[0.88rem] / text-gray-500. */
+const specNoteTh = `${specCell} bg-gray-100 w-[108px] min-w-[92px] font-semibold text-gray-500 text-[0.88rem] md:w-[170px] md:min-w-[132px]`;
+const specNoteTd = `${specCell} text-gray-500 text-[0.88rem]`;
+
 /** Five questions written from this product's title, used by the page and the schema */
 const faqs = productFaqsFor(product);
 
@@ -347,35 +358,32 @@ const structuredData = [
         Specifications
       </h2>
 
-      <div class="mt-8 rounded-xs bg-white p-6 shadow-sm md:mt-10 md:p-9">
-        <table class="w-full border-collapse text-sm">
-          <tbody>
+      <div class="mx-auto mt-8 w-full max-w-[860px] overflow-hidden rounded-xs border border-gray-200 bg-white md:mt-10">
+        <table class="w-full border-collapse">
+          <tbody class="[&>tr:nth-child(odd):not(.spec-note)>td]:bg-[#fafbfd] [&>tr:last-child>td]:border-b-0 [&>tr:last-child>th]:border-b-0">
             {
               specs.map((row) => (
-                <tr class="border-b border-gray-200 last:border-b-0">
-                  <th
-                    scope="row"
-                    class="w-40 py-3 pr-4 text-left align-top text-sm font-normal text-gray-500 sm:w-56"
-                  >
+                <tr>
+                  <th scope="row" class={specTh("bg-gray-50")}>
                     {row.label}
                   </th>
-                  <td class="py-3 align-top text-sm md:text-[15px] text-gray-900">
-                    {row.value}
-                  </td>
+                  <td class={specTd}>{row.value}</td>
                 </tr>
               ))
             }
+            <tr class="spec-note bg-gray-100 text-gray-500 text-[0.88rem]">
+              <th scope="row" class={specNoteTh}>PS</th>
+              <td class={specNoteTd}>{productSpecNote}</td>
+            </tr>
           </tbody>
         </table>
-
-        <p class="mt-4 text-sm italic text-gray-500">{productSpecNote}</p>
-
-        <p class="mt-6 border-t border-gray-100 pt-4 text-xs text-gray-500">
-          <a class="underline hover:text-primary-600" href="/order-process/">
-            See the full order process →
-          </a>
-        </p>
       </div>
+
+      <p class="mx-auto mt-6 w-full max-w-[860px] text-xs text-gray-500">
+        <a class="underline hover:text-primary-600" href="/order-process/">
+          See the full order process →
+        </a>
+      </p>
     </div>
   </section>
 
