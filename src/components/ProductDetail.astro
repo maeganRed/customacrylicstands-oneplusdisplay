@@ -26,6 +26,7 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const displayTitle = product.title ?? product.name;
 const related = relatedProducts(product.slug);
 const category = categoryBySlug(product.categorySlug);
 const breadcrumbs = [
@@ -35,7 +36,7 @@ const breadcrumbs = [
     label: product.categoryName,
     href: category ? categoryHref(category) : undefined,
   },
-  { label: product.name },
+  { label: displayTitle },
 ];
 
 /**
@@ -76,7 +77,7 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: displayTitle,
     description: product.description,
     image: product.images.map((image) => absolute(image.src)),
     url: absolute(Astro.url.pathname),
@@ -121,7 +122,7 @@ const structuredData = [
 
     <div class="order-2 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
       <h1 class="text-[21px] font-bold leading-[1.35] text-gray-900 lg:text-2xl">
-        {product.title ?? product.name}
+        {displayTitle}
       </h1>
       <p class="mt-3 text-sm leading-relaxed text-gray-600">{product.description}</p>
 
