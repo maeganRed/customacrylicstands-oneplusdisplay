@@ -74,7 +74,7 @@ export const products: Product[] = [
       "MOQ: 100 sets per design",
       "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
       "Packaging: Flat-pack, pre-assembled or pre-filled with your product",
-      "Delivery: Your warehouse, single stores or mall receiving docks; FOB, CIF or DDP",
+      "Delivery: Your warehouse, single stores or mall docks; FOB, CIF or DDP",
     ],
     specGroups: [
       { title: "BUILD", labels: ["Size", "Material", "Print", "Options"] },
