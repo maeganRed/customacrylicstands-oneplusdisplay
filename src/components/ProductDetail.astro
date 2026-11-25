@@ -60,7 +60,7 @@ const features = product.features ?? productFeatures;
 
 /* Specification table cells. Base = phones, md = desktop. Border-free rows on
    a tinted card: uppercase labels stay legible, values carry the reading. */
-const specCell = "break-words px-3 py-3 text-left align-top leading-[1.6] md:px-5";
+const specCell = "break-words px-4 py-3 text-left align-top leading-[1.6] md:px-6 md:py-3.5";
 const specTh = `${specCell} w-[100px] min-w-[90px] text-[12px] font-medium uppercase tracking-[0.06em] text-gray-500 md:w-[132px] md:min-w-[120px] md:text-[13px]`;
 const specTd = `${specCell} text-[15px] text-gray-900 md:text-[16px]`;
 /** Values buyers compare first are emphasised by weight, never by colour. */
@@ -68,7 +68,7 @@ const specStrongTd = `${specTd} font-semibold text-gray-900`;
 const strongSpecLabels = new Set(["MOQ", "Lead time"]);
 /* The note row sits below the table, in one quiet grey, no rule or fill. */
 const specNoteCell =
-  "break-words px-3 pb-0 pt-4 text-left align-top text-[13px] leading-[1.6] text-gray-500 md:px-5";
+  "break-words px-4 pb-0 pt-4 text-left align-top text-[13px] leading-[1.6] text-gray-500 md:px-6";
 const specNoteTh = `${specNoteCell} w-[100px] min-w-[90px] font-medium md:w-[132px] md:min-w-[120px]`;
 const specNoteTd = specNoteCell;
 
@@ -106,6 +106,16 @@ const structuredData = [
   },
 ];
 ---
+
+<style>
+  /* Zebra striping for the specification table only: odd rows turn white,
+     even rows keep the card's #f6f8fb tint. The 10th (PS) row is even, so it
+     stays on the tint and never picks up a white fill. */
+  .spec-table tbody tr:nth-child(odd) > th,
+  .spec-table tbody tr:nth-child(odd) > td {
+    background: #fff;
+  }
+</style>
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
@@ -339,8 +349,8 @@ const structuredData = [
               class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
             />
           </div>
-          <div class="mt-6 rounded-md bg-[#f6f8fb] px-4 py-3.5 md:px-8 md:py-6 lg:mt-0">
-            <table class="w-full border-collapse">
+          <div class="mt-6 overflow-hidden rounded-md bg-[#f6f8fb] lg:mt-0">
+            <table class="spec-table w-full border-collapse">
               <tbody>
                 {
                   groups
