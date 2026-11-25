@@ -19,6 +19,7 @@ import {
 import { inquiryForm } from "../data/inquiry";
 import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
+import { images } from "../data/images";
 import type { Product, SpecRow } from "../types";
 
 interface Props {
@@ -310,25 +311,50 @@ const structuredData = [
         Specifications
       </h2>
 
-      <div data-reveal class="mx-auto mt-8 w-full max-w-[860px] rounded-xs bg-white md:mt-10">
-        <table class="w-full border-collapse">
-          <tbody class="[&>tr:first-child>th]:pt-4 [&>tr:first-child>td]:pt-4 md:[&>tr:first-child>th]:pt-[18px] md:[&>tr:first-child>td]:pt-[18px] [&>tr:last-child>th]:pb-0 [&>tr:last-child>td]:pb-0">
-            {
-              specs.map((row) => (
-                <tr>
-                  <th scope="row" class={specTh}>
-                    {row.label}
-                  </th>
-                  <td class={specTd}>{row.value}</td>
-                </tr>
-              ))
-            }
-            <tr class="spec-note">
-              <th scope="row" class={specNoteTh}>PS</th>
-              <td class={specNoteTd}>{product.specNote ?? productSpecNote}</td>
-            </tr>
-          </tbody>
-        </table>
+      <div data-reveal class="mx-auto mt-8 w-full max-w-[1140px] md:mt-10">
+        <div class="lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-12">
+          <!-- Fixed factory photos — identical on every product page. Two
+               across above the table on phones, stacked in the left column
+               from lg up. -->
+          <div class="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+            <img
+              src={images.aboutAcrylicLine}
+              alt="Printing workshop at the One Plus Display factory in Dongguan"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
+            />
+            <img
+              src={images.aboutUvPrinter}
+              alt="Acrylic cutting and polishing equipment"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
+            />
+          </div>
+          <table class="w-full border-collapse">
+            <tbody class="[&>tr:first-child>th]:pt-4 [&>tr:first-child>td]:pt-4 md:[&>tr:first-child>th]:pt-[18px] md:[&>tr:first-child>td]:pt-[18px] [&>tr:last-child>th]:pb-0 [&>tr:last-child>td]:pb-0">
+              {
+                specs.map((row) => (
+                  <tr>
+                    <th scope="row" class={specTh}>
+                      {row.label}
+                    </th>
+                    <td class={specTd}>{row.value}</td>
+                  </tr>
+                ))
+              }
+              <tr class="spec-note">
+                <th scope="row" class={specNoteTh}>PS</th>
+                <td class={specNoteTd}>{product.specNote ?? productSpecNote}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
