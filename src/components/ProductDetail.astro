@@ -58,19 +58,18 @@ const groups = product.specGroups;
 const highlights = product.highlights ?? productHighlights;
 const features = product.features ?? productFeatures;
 
-/* Specification table cells. Base = phones, md = desktop. Border-free rows on
-   a tinted card: uppercase labels stay legible, values carry the reading. */
-const specCell = "break-words px-4 py-3 text-left align-top leading-[1.6] md:px-6 md:py-3.5";
-const specTh = `${specCell} w-[100px] min-w-[90px] text-[12px] font-medium uppercase tracking-[0.06em] text-gray-500 md:w-[132px] md:min-w-[120px] md:text-[13px]`;
-const specTd = `${specCell} text-[15px] text-gray-900 md:text-[16px]`;
+/* Specification cells. Symmetric vertical padding on every row keeps a
+   two-line PS note centred exactly like a single-line value. */
+const specCell = "break-words py-3 text-left align-middle leading-[1.6] md:py-3.5";
+/* Label column: the same deep navy as the top bar and footer, white caps. */
+const specTh = `${specCell} w-[100px] min-w-[92px] bg-navy-900 pl-4 pr-3 text-[12px] font-medium uppercase tracking-[0.06em] text-white/85 md:w-[132px] md:min-w-[120px] md:pl-6 md:text-[13px]`;
+const specTd = `${specCell} px-4 text-[15px] text-gray-900 md:px-6 md:text-[16px]`;
 /** Values buyers compare first are emphasised by weight, never by colour. */
 const specStrongTd = `${specTd} font-semibold text-gray-900`;
 const strongSpecLabels = new Set(["MOQ", "Lead time"]);
-/* The note row sits below the table, in one quiet grey, no rule or fill. */
-const specNoteCell =
-  "break-words px-4 pb-0 pt-4 text-left align-top text-[13px] leading-[1.6] text-gray-500 md:px-6";
-const specNoteTh = `${specNoteCell} w-[100px] min-w-[90px] font-medium md:w-[132px] md:min-w-[120px]`;
-const specNoteTd = specNoteCell;
+/* The PS row shares the dark label and the same symmetric padding. */
+const specNoteTh = specTh;
+const specNoteTd = `${specCell} px-4 text-[13px] text-gray-500 md:px-6`;
 
 /** Per-product questions when supplied, otherwise five written from the title; used by the page and the schema */
 const faqs = product.faqs ?? productFaqsFor(product);
@@ -108,10 +107,8 @@ const structuredData = [
 ---
 
 <style>
-  /* Zebra striping for the specification table only: odd rows turn white,
-     even rows keep the card's #f6f8fb tint. The 10th (PS) row is even, so it
-     stays on the tint and never picks up a white fill. */
-  .spec-table tbody tr:nth-child(odd) > th,
+  /* Zebra striping on the value cells only: odd rows turn white, even rows
+     keep the card's #f6f8fb tint. The dark label column never picks it up. */
   .spec-table tbody tr:nth-child(odd) > td {
     background: #fff;
   }
