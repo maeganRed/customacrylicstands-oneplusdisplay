@@ -394,6 +394,48 @@
   }
 }
 
+/* ProductGallery: Splide's own theme is unlayered, so its arrows and dots are
+   restyled here too — layered Tailwind utilities cannot override it. */
+.product-gallery-controls .splide__arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-xs);
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-gray-700);
+  opacity: 1;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+
+.product-gallery-controls .splide__arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.product-gallery-controls .splide__arrow:hover:not(:disabled) {
+  background: #fff;
+  color: var(--color-primary-600);
+}
+
+.product-gallery-controls .splide__arrow:disabled {
+  opacity: 0.4;
+}
+
+.product-gallery-controls .splide__pagination {
+  bottom: 0.5rem;
+}
+
+.product-gallery-controls .splide__pagination__page {
+  margin: 3px;
+  background: var(--color-gray-300);
+  opacity: 1;
+}
+
+.product-gallery-controls .splide__pagination__page.is-active {
+  background: var(--color-primary-600);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
