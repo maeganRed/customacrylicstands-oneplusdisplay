@@ -58,17 +58,17 @@ const groups = product.specGroups;
 const highlights = product.highlights ?? productHighlights;
 const features = product.features ?? productFeatures;
 
-/* Specification table cells. Base = phones, md = desktop. Border-free on
-   white: a quiet uppercase label column against body-weight values. */
-const specCell = "break-words px-3 py-2.5 text-left align-top leading-[1.6] md:px-5";
-const specTh = `${specCell} w-[100px] min-w-[90px] text-[12px] font-medium uppercase tracking-[0.08em] text-gray-400 md:w-[132px] md:min-w-[120px] md:text-[13px]`;
-const specTd = `${specCell} text-[15px] text-gray-800 md:text-[16px]`;
+/* Specification table cells. Base = phones, md = desktop. Border-free rows on
+   a tinted card: uppercase labels stay legible, values carry the reading. */
+const specCell = "break-words px-3 py-3 text-left align-top leading-[1.6] md:px-5";
+const specTh = `${specCell} w-[100px] min-w-[90px] text-[12px] font-medium uppercase tracking-[0.06em] text-gray-500 md:w-[132px] md:min-w-[120px] md:text-[13px]`;
+const specTd = `${specCell} text-[15px] text-gray-900 md:text-[16px]`;
 /** Values buyers compare first are emphasised by weight, never by colour. */
 const specStrongTd = `${specTd} font-semibold text-gray-900`;
 const strongSpecLabels = new Set(["MOQ", "Lead time"]);
-/* The note row sits 20px below the table, in one quiet grey, no rule or fill. */
+/* The note row sits below the table, in one quiet grey, no rule or fill. */
 const specNoteCell =
-  "break-words px-3 pb-0 pt-5 text-left align-top text-[13px] leading-[1.6] text-gray-400 md:px-5";
+  "break-words px-3 pb-0 pt-4 text-left align-top text-[13px] leading-[1.6] text-gray-500 md:px-5";
 const specNoteTh = `${specNoteCell} w-[100px] min-w-[90px] font-medium md:w-[132px] md:min-w-[120px]`;
 const specNoteTd = specNoteCell;
 
@@ -339,39 +339,38 @@ const structuredData = [
               class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
             />
           </div>
-          <table class="mt-6 w-full border-collapse lg:mt-0">
-            <tbody>
-              {
-                groups
-                  ? groups.map((group) => (
-                      <Fragment>
-                        <tr class="spec-group">
-                          <th colspan="2" class="px-3 md:px-5">{group.title}</th>
+          <div class="mt-6 rounded-md bg-[#f6f8fb] px-4 py-3.5 md:px-8 md:py-6 lg:mt-0">
+            <table class="w-full border-collapse">
+              <tbody>
+                {
+                  groups
+                    ? groups.map((group) => (
+                        <Fragment>
+                          {group.labels.map((label) => {
+                            const row = specs.find((item) => item.label === label);
+                            return row ? (
+                              <tr>
+                                <th scope="row" class={specTh}>{row.label}</th>
+                                <td class={strongSpecLabels.has(row.label) ? specStrongTd : specTd}>{row.value}</td>
+                              </tr>
+                            ) : null;
+                          })}
+                        </Fragment>
+                      ))
+                    : specs.map((row) => (
+                        <tr>
+                          <th scope="row" class={specTh}>{row.label}</th>
+                          <td class={strongSpecLabels.has(row.label) ? specStrongTd : specTd}>{row.value}</td>
                         </tr>
-                        {group.labels.map((label) => {
-                          const row = specs.find((item) => item.label === label);
-                          return row ? (
-                            <tr>
-                              <th scope="row" class={specTh}>{row.label}</th>
-                              <td class={strongSpecLabels.has(row.label) ? specStrongTd : specTd}>{row.value}</td>
-                            </tr>
-                          ) : null;
-                        })}
-                      </Fragment>
-                    ))
-                  : specs.map((row) => (
-                      <tr>
-                        <th scope="row" class={specTh}>{row.label}</th>
-                        <td class={strongSpecLabels.has(row.label) ? specStrongTd : specTd}>{row.value}</td>
-                      </tr>
-                    ))
-              }
-              <tr>
-                <th scope="row" class={specNoteTh}>PS</th>
-                <td class={specNoteTd}>{product.specNote ?? productSpecNote}</td>
-              </tr>
-            </tbody>
-          </table>
+                      ))
+                }
+                <tr>
+                  <th scope="row" class={specNoteTh}>PS</th>
+                  <td class={specNoteTd}>{product.specNote ?? productSpecNote}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -432,22 +431,3 @@ const structuredData = [
     })();
   </script>
 </main>
-
-<style>
-  /* Structural labels above each spec block. Scoped to this component so no
-     other table picks them up; the first block starts flush with the photos. */
-  .spec-group th {
-    padding-top: 28px;
-    padding-bottom: 6px;
-    text-align: left;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: #9ca3af; /* gray-400 */
-  }
-  .spec-group:first-child th {
-    padding-top: 0;
-  }
-</style>
