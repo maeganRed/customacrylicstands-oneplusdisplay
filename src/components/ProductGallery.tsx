@@ -10,6 +10,8 @@ interface ProductGalleryProps {
   images: GalleryImage[];
   /** Product name, used as the accessible label of the thumbnail group */
   label: string;
+  /** Short display title for the lightbox caption; defaults to the label */
+  lightboxTitle?: string;
 }
 
 /** A photo whose caption has been resolved against the product title */
@@ -53,7 +55,7 @@ const thumbOptions: Options = {
  * users keep full control. Clicking any photo opens the whole gallery.
  * The only client-side behaviour in the product hero, hydrated with client:visible.
  */
-export default function ProductGallery({ images, label }: ProductGalleryProps) {
+export default function ProductGallery({ images, label, lightboxTitle = label }: ProductGalleryProps) {
   const shots = useMemo<Shot[]>(
     () => images.map((image) => ({ ...image, alt: image.alt ?? label })),
     [images, label],
@@ -87,7 +89,7 @@ export default function ProductGallery({ images, label }: ProductGalleryProps) {
         shots.map((shot, index) => ({
           href: shot.src,
           type: "image",
-          title: label,
+          title: lightboxTitle,
           description: `${index + 1} / ${total}`,
           alt: shot.alt,
         })),
@@ -101,7 +103,7 @@ export default function ProductGallery({ images, label }: ProductGalleryProps) {
       viewer?.destroy();
       lightbox.current = null;
     };
-  }, [shots, label, total]);
+  }, [shots, lightboxTitle, total]);
 
   /** Open the shared gallery on the photo the visitor is looking at. */
   const openViewer = (index: number) => lightbox.current?.openAt(index);

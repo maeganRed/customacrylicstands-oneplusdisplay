@@ -602,3 +602,52 @@ details[open] .faq-answer {
     opacity: 0;
   }
 }
+
+/* GLightbox: its light skin paints a white band behind the title and counter.
+   Stay unlayered (the library CSS is unlayered too) and keep the full
+   `.glightbox-container .gcontainer .gslide` chain so these rules outrank the
+   library's equally specific `.glightbox-mobile .glightbox-container` skin:
+   transparent background, light text, and a selectable caption. */
+.glightbox-container .gcontainer .gslide .gslide-description,
+.glightbox-container .gcontainer .gslide .gslide-description.description-bottom,
+.glightbox-container .gcontainer .gslide .gdesc-inner {
+  background: transparent;
+}
+
+.glightbox-container .gcontainer .gslide .gdesc-inner {
+  padding: 14px 20px 0;
+}
+
+.glightbox-container .gcontainer .gslide .gslide-title {
+  max-width: 860px;
+  margin-inline: auto;
+  color: #fff;
+  line-height: 1.5;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.glightbox-container .gcontainer .gslide .gslide-desc {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+@media (max-width: 640px) {
+  .glightbox-container .gcontainer .gslide .gdesc-inner {
+    padding: 12px 16px 0;
+  }
+
+  .glightbox-container .gcontainer .gslide .gslide-title {
+    font-size: 14px;
+  }
+
+  .glightbox-container .gcontainer .gslide .gslide-desc {
+    font-size: 13px;
+  }
+}
