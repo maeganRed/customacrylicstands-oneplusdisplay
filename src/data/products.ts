@@ -46,13 +46,13 @@ export const products: Product[] = [
     name: "Custom Lockable Acrylic Lighter Display Case Featuring 5 Clear Tray Shelves Black Acrylic Panels Printed Header and a Key Lock",
     // Pinned: the title was rewritten but the published URL must not change
     slug: "wholesale-lockable-acrylic-lighter-display-case-custom-black-clear-commercial-cabinet",
-    // v2.2 copy: headline and page meta speak to brand owners and decision makers
+    // v3 copy: product-first wording for buyers searching for a lighter display cabinet
     title:
-      "Custom Acrylic Lighter Display Cabinet Built To Carry Your Brand In Store",
+      "Custom Acrylic Lighter Display Cabinet for Smoke Shops and Convenience Stores",
     meta: {
-      title: "Custom Acrylic Lighter Display Cabinet | One Plus Display",
+      title: "Custom Acrylic Lighter Display Cabinet | Wholesale Supplier",
       description:
-        "Acrylic lighter display cabinets for retail brands, designed around your brand book and built for chain stores. Free 3D design, samples in 2 days.",
+        "Custom acrylic lighter display cabinets for smoke shops and convenience stores. Your size, your print, MOQ 100 sets. Free 3D design, samples in 2 days.",
     },
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
@@ -62,7 +62,7 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "A cabinet in a chain store either supports the brand or fights it. We build the lighter case around your brand book, from the acrylic mix and shelf layout to the printed panels, and confirm it as a physical sample before anything goes into production. One factory, one schedule, delivered to your warehouse or stores.",
+      "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters such as Zippo in rows. The front opens like a door and locks with a key. We make the cabinet to your size and print your logo on the top and side panels. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
@@ -77,7 +77,7 @@ export const products: Product[] = [
       "MOQ: 100 sets per design",
       "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
       "Packaging: Flat-pack, pre-assembled or pre-filled with your product",
-      "Delivery: Your warehouse, individual stores or mall receiving docks; FOB, CIF or DDP",
+      "Delivery: Your warehouse, single stores or mall receiving docks; FOB, CIF or DDP",
     ],
     specNote:
       "Photos show one build; size, material, print and locking are set per order.",
@@ -100,65 +100,65 @@ export const products: Product[] = [
       },
     ],
     featured: true,
-    // v2.2 per-product copy: brand-owner priorities — brand in store, sample first, one supplier.
+    // v3 per-product copy: plain, product-first sentences for machine translation
     highlights: [
-      { title: "Brand-Led Design" },
-      { title: "Sample First" },
-      { title: "One Factory One Schedule" },
-      { title: "Store-Ready Delivery" },
+      { title: "Lockable Acrylic Cabinet" },
+      { title: "5 Clear Lighter Trays" },
+      { title: "Custom Size And Print" },
+      { title: "MOQ 100 Sets" },
     ],
     features: [
       {
-        title: "Designed With Your Team",
+        title: "Five Clear Trays",
         description:
-          "Your brand book sets the colours, type and logo placement. We turn it into a structure and a printed stand, then walk your team through the 3D drawing before a single sheet is cut.",
+          "Each tray is cut to hold one row of lighters. Slim Zippo models and wider refillable ones both fit. We set the space between trays on the drawing.",
       },
       {
-        title: "A Sample You Can Hold",
+        title: "Lockable Clear Door",
         description:
-          "Two days after the drawing is approved, a full unit exists with your print on it. Your team checks the finish against the brand book, not against a rendering.",
+          "The front panel opens like a door. A keyed cam lock keeps the lighters visible but not reachable. Two keys come with each cabinet.",
       },
       {
-        title: "One Factory One Schedule",
+        title: "Print On Top And Sides",
         description:
-          "Cutting, printing and assembly stay in our Dongguan plant. That means one contact, one quality standard and a 12 to 15 day bulk lead time that does not depend on outside suppliers.",
+          "The black acrylic side and top panels take your logo and artwork. We print with UV ink and match Pantone colours on request.",
       },
       {
-        title: "Delivery Matched To The Rollout",
+        title: "Made In Our Dongguan Factory",
         description:
-          "Flat-pack, pre-assembled or pre-filled and shipped to a warehouse, a group of stores or mall receiving docks. Packaging is chosen for how each site takes delivery.",
+          "Cutting, polishing, printing and assembly happen in one plant. A 100 set order is ready in 12 to 15 days.",
       },
     ],
     faqs: [
       {
-        question: "How involved do we need to be in design?",
+        question: "What can this lighter display cabinet hold?",
         answer:
-          "Not much after the brief. Send the brand book, product photos and store shots; we handle structure and graphics, then ask for approval on the drawing and sample.",
+          "Most buyers use it for lighters such as Zippo. It also fits vapes, CBD cartridges and small gift items.",
       },
       {
-        question: "What if our stores need different sizes?",
+        question: "How many lighters fit in one cabinet?",
         answer:
-          "One design can ship in two or three sizes. We keep a shared structure and let the width and shelf count change per store, so the brand look stays identical.",
+          "The count depends on tray depth and product size. We confirm the layout on the drawing before production.",
       },
       {
-        question: "What is the minimum order and price?",
+        question: "Can you print our logo on the cabinet?",
         answer:
-          "MOQ is 100 sets per design. Price depends on size, material, print coverage and lock type, and is quoted FOB, CIF or DDP.",
+          "Yes. We print on the top, side and header panels. Send your artwork and Pantone colours.",
       },
       {
-        question: "How long does a custom order take?",
+        question: "What is the minimum order for this cabinet?",
         answer:
-          "Sample in two days, bulk in 12 to 15 days after you sign the drawing. Printing and Pantone matching can add a few days, confirmed in the quote.",
+          "100 sets per design. Smaller runs are possible for a first test, but the unit price is higher.",
       },
       {
-        question: "Can you deliver to our stores directly?",
+        question: "How do we confirm the size and print?",
         answer:
-          "Yes. We can send the full order to your warehouse, split it per store, or deliver to mall receiving docks, packed the way each site receives stock.",
+          "We send a 3D drawing and a physical sample. You check the size, the lock and the print colour before production.",
       },
       {
-        question: "Can you supply documents for our procurement team?",
+        question: "Can you ship to our stores or warehouse?",
         answer:
-          "Yes. We send a quotation with FOB, CIF or DDP terms, a packing list per shipment and a material specification sheet, so your vendor onboarding can proceed while the sample is in review.",
+          "Yes. We ship to a warehouse, to single stores or to mall receiving docks. We quote FOB, CIF or DDP.",
       },
     ],
   }),
