@@ -166,6 +166,15 @@ export const products: Product[] = [
   }),
   defineProduct({
     name: "Wholesale 4-Tier Acrylic Floor Display Stand with Backlit Header - Custom Retail Merchandiser",
+    // Pinned: the v3 H1 replaced the old title but the published URL must not change
+    slug: "wholesale-4-tier-acrylic-floor-display-stand-with-backlit-header-custom-retail-merchandiser",
+    // v3 copy: product-first wording for buyers searching for a floor display stand
+    title: "Custom 4 Tier Acrylic Floor Display Stand with Backlit Header",
+    meta: {
+      title: "Custom Acrylic Floor Display Stand | Wholesale Supplier",
+      description:
+        "Custom acrylic floor display stands with a backlit header, four adjustable shelves and black side panels. Free 3D render, samples in 2 days, MOQ 100 sets.",
+    },
     categorySlug: "floor-standing-displays",
     categoryName: "Floor-Standing Displays",
     industrySlugs: [
@@ -174,19 +183,19 @@ export const products: Product[] = [
       "collectibles-toy-displays",
     ],
     description:
-      "A 1.8 m freestanding acrylic floor display with four adjustable shelves, black side panels and a backlit header, built to present a mixed retail range in the aisle — concealed cable routing, ±1 mm shelf fit and knock-down export packing.",
+      "This is a four tier acrylic floor display stand with a backlit header. Four clear shelves hold boxed, bottle and accessory products in one place. The header lights your logo so shoppers see it from the aisle. We cut the body from 8 mm clear acrylic and set shelf spacing from your planogram. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
     overview:
       "A four-tier acrylic floor stand for retail aisles: clear shelves, black side panels and a backlit header that carries the brand from several meters away. Mixed ranges need one stand that holds boxed, bottle and accessory formats without looking improvised, so shelf pitch, header height and base footprint are set from your planogram rather than from a catalogue size. The carcass is 8 mm high-clarity cast acrylic, shelves are 5 mm clear on laser-cut brackets, and power for the header runs through a rear channel into the base, out of the product sightline. Specified for electronics, cosmetics and personal-care ranges in big-box, pharmacy and department-store formats.",
     specs: [
       "Size: Custom — sample shown 1,800 H × 600 W × 400 D mm",
-      "Design: Free 3D render built from your planogram, revised until signed",
-      "Material: 8 mm clear cast acrylic carcass with black side panels",
-      "Print & finishing: UV print or applied graphics on the header and side panels; polished edges",
-      "Build detail: Four shelves on laser-cut brackets at a 50 mm pitch, rear cable channel, knock-down fittings",
-      "Options: Printed side panels, castors, locking castors, header toggles, spare print panels",
+      "Build: 8 mm clear cast acrylic body, black side panels, 5 mm shelves, four tiers on laser-cut brackets",
+      "Header: Backlit LED header, cable routed through a rear channel",
+      "Print: UV print or applied graphics on the header and side panels",
+      "Options: Castors, locking castors, shelf dividers, spare print panels",
+      "Design: Free 3D render from your planogram, revised until signed",
       "MOQ: 100 sets per design",
-      "Sample build: 2 days, bulk production 12–15 days after approval",
-      "Packaging & shipping: Knock-down carton with corner protection, assembles in under 3 minutes without tools; pallet optional, FOB / CIF / DDP",
+      "Lead time: Sample 2 days, bulk 12–15 days after approval",
+      "Packing & delivery: Knock-down carton, tool-free assembly; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
       {
@@ -207,9 +216,79 @@ export const products: Product[] = [
       },
     ],
     featured: true,
+    // v3 per-product copy: plain, product-first sentences for machine translation
+    highlights: [
+      { title: "Backlit Brand Header" },
+      { title: "Four Acrylic Shelves" },
+      { title: "8 mm Clear Acrylic" },
+      { title: "MOQ 100 Sets" },
+    ],
+    features: [
+      {
+        title: "Backlit Header",
+        description:
+          "The header carries a lit panel behind your logo. Shoppers read the brand from the aisle before they reach the stand. Power runs through a rear channel, so no cable crosses the shelves.",
+      },
+      {
+        title: "Four Clear Shelves",
+        description:
+          "Each shelf sits on laser cut brackets and holds boxed, bottle and accessory formats. We set the spacing between shelves from your planogram. You can change the layout on the drawing before we cut.",
+      },
+      {
+        title: "Built From 8 mm Acrylic",
+        description:
+          "The body is 8 mm clear cast acrylic with black side panels. Edges are polished by hand, so the stand looks finished up close. Shelves are 5 mm clear acrylic.",
+      },
+      {
+        title: "Knock-Down Packing",
+        description:
+          "The stand ships as panels in one carton. Store staff assemble it in about 3 minutes without tools. A 40HQ carries more units this way, so freight per stand drops.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What can this floor display stand hold?",
+        answer:
+          "Most buyers use it for electronics, cosmetics or collectibles. Boxed, bottle and accessory formats all fit on the four shelves.",
+      },
+      {
+        question: "Can you print our logo on the header?",
+        answer:
+          "Yes. We print the header and side panels with UV ink. Send your artwork and Pantone colours.",
+      },
+      {
+        question: "Is the header light included?",
+        answer:
+          "Yes, a lit panel sits behind the header. Power runs through a rear channel into the base.",
+      },
+      {
+        question: "What is the minimum order?",
+        answer:
+          "100 sets per design. Smaller runs are possible for a first test, but the unit price is higher.",
+      },
+      {
+        question: "How long does a sample take?",
+        answer:
+          "A sample is ready in 2 days. Bulk production runs 12 to 15 days after you sign the drawing.",
+      },
+      {
+        question: "Can you ship to our stores or warehouse?",
+        answer:
+          "Yes. We ship to a warehouse, to single stores or to mall docks. We quote FOB, CIF or DDP.",
+      },
+    ],
   }),
   defineProduct({
     name: "Wholesale Printed PVC Foam Board Floor Display - Custom Seasonal Promotion Stand",
+    // Pinned: the v3 H1 replaced the old title but the published URL must not change
+    slug: "wholesale-printed-pvc-foam-board-floor-display-custom-seasonal-promotion-stand",
+    // v3 copy: product-first wording for buyers searching for a PVC floor display
+    title: "Custom Printed PVC Foam Board Floor Display for Seasonal Promotions",
+    meta: {
+      title: "Custom Printed PVC Floor Display | Wholesale Supplier",
+      description:
+        "Custom printed PVC foam board floor displays for seasonal promotions. Full colour UV print, tool free assembly, flat packed cartons. MOQ 100 sets.",
+    },
     categorySlug: "pvc-foam-board-displays",
     categoryName: "PVC Foam Board Displays",
     industrySlugs: [
@@ -218,19 +297,19 @@ export const products: Product[] = [
       "trade-show-office-displays",
     ],
     description:
-      "A printed PVC foam board floor display for seasonal promotions and retail rollouts — full-color UV print, a double-wall reinforced base, through-cut shelf slots and flat-packed cartons that cut freight cost.",
+      "This is a printed PVC foam board floor display for seasonal promotions. Three shelves and a printed header carry your campaign from the aisle. The body is 15 mm PVC foam board with a UV top coat, so the print stays sharp. It folds flat and assembles without tools. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
     overview:
       "A printed PVC foam board floor display for seasonal promotions, launches and retail rollouts where the graphic changes with the campaign. The structure is built around a folded double-wall base and slot-and-tab joints: it assembles without tools, stays rigid through weekly restocking, and nests flat so freight does not eat the promotion budget. Body and shelves are 15 mm PVC foam board with a UV top coat and sealed edges, printed direct to board with a matte laminate where hands and cleaning cloths land. Specified for food and beverage, household and beauty promotions in supermarkets, drugstores and club formats.",
     specs: [
       "Size: Custom — sample shown 1,200 H × 600 W × 350 D mm",
+      "Build: 15 mm PVC foam board, sealed edges, folded double-wall base, slot-and-tab joints",
+      "Print: Full-colour UV flatbed direct to board, matte laminate on shelf fronts and header",
+      "Shelves: Three, on through-cut slots; positions set on the drawing",
+      "Options: Castors, shelf dividers, printed header, pallet display kit",
       "Design: Free 3D render and print layout, revised until signed",
-      "Material: 15 mm PVC foam board with UV top coat and sealed edges",
-      "Print & finishing: Full-color UV flatbed direct to board, matte laminate on shelf fronts and header",
-      "Build detail: Folded double-wall base, slot-and-tab joints, three shelves on through-cut slots",
-      "Options: Castors, printed header, shelf dividers, pallet display kit, spare print panels",
       "MOQ: 100 sets per design",
-      "Sample build: 2 days, bulk production 12–15 days after approval",
-      "Packaging & shipping: Flat-packed carton, 10 units per carton with shelves nested in the base; pallet optional, FOB / CIF / DDP",
+      "Lead time: Sample 2 days, bulk 12–15 days after approval",
+      "Packing & delivery: Flat-packed, 10 units per carton; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
       {
@@ -251,6 +330,67 @@ export const products: Product[] = [
       },
     ],
     featured: true,
+    // v3 per-product copy: plain, product-first sentences for machine translation
+    highlights: [
+      { title: "Full Colour UV Print" },
+      { title: "Three Printed Shelves" },
+      { title: "Tool Free Assembly" },
+      { title: "Flat Packed Cartons" },
+    ],
+    features: [
+      {
+        title: "Print Straight To Board",
+        description:
+          "We print your artwork direct to the board with UV ink. A matte laminate sits on shelf fronts and the header, where hands and cloths land. Colours stay sharp through a full promotion.",
+      },
+      {
+        title: "Assembles Without Tools",
+        description:
+          "A folded double wall base and slot and tab joints hold the stand together. Store staff build it in minutes. It stays rigid through weekly restocking.",
+      },
+      {
+        title: "Flat Packed Freight",
+        description:
+          "Ten units fit in one carton with the shelves nested in the base. That cuts freight per unit, which matters when the campaign ships to many stores.",
+      },
+      {
+        title: "Printed For Each Campaign",
+        description:
+          "The graphic is printed per order, so next season uses new artwork on the same structure. We keep your cutting file and change only the print.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is this display made of?",
+        answer:
+          "It is 15 mm PVC foam board with a UV top coat and sealed edges. The print is UV flatbed, direct to board.",
+      },
+      {
+        question: "Can the print change each season?",
+        answer:
+          "Yes. We print per order, so you can run new artwork on the same structure.",
+      },
+      {
+        question: "Does it need tools to assemble?",
+        answer:
+          "No. A folded double wall base and slot and tab joints hold it together.",
+      },
+      {
+        question: "How many fit in a carton?",
+        answer:
+          "Ten units per carton, with the shelves nested in the base. Pallets are optional.",
+      },
+      {
+        question: "What is the minimum order?",
+        answer:
+          "100 sets per design. Smaller runs are possible for a first test, but the unit price is higher.",
+      },
+      {
+        question: "How long do sample and bulk take?",
+        answer:
+          "A sample is ready in 2 days. Bulk runs 12 to 15 days after you sign the drawing.",
+      },
+    ],
   }),
 ];
 
