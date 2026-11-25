@@ -195,20 +195,6 @@ const structuredData = [
           <p class="text-left text-sm leading-relaxed text-gray-500">{inquiryForm.detailPrivacy.beforeLink}<a class="nav-link" href={inquiryForm.detailPrivacy.href}>{inquiryForm.detailPrivacy.linkLabel}</a>{inquiryForm.detailPrivacy.afterLink}</p>
 
           <button type="submit" class="btn-primary w-full">{inquiryForm.submit}</button>
-
-          <p class="text-[11px] leading-snug text-gray-500">
-            {inquiryForm.directLabel}
-            <a class="font-medium underline hover:text-primary-600" href={`mailto:${site.contact.email}`}>
-              {site.contact.email}
-            </a>
-            ·
-            <a
-              class="font-medium underline hover:text-primary-600"
-              href={site.contact.whatsappHref}
-              target="_blank"
-              rel="noopener"
-            >WhatsApp</a>
-          </p>
         </form>
       </div>
     </div>
