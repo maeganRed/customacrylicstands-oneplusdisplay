@@ -7,8 +7,10 @@ import { images } from "./images";
  * the specification lines. Adding a product means adding one entry here.
  *
  * Two fields are not written by hand:
- * - `slug` is derived from the title (`defineProduct`), so the URL always
+ * - `slug` is derived from the title (`defineProduct`), so the URL normally
  *   matches the title and the card, menu, sitemap and canonical tag follow it.
+ *   An entry may pin an explicit slug to keep an existing link after a title
+ *   rewrite; the card, menu, sitemap and canonical tag still follow that slug.
  * - `faqs` is optional; without it the page uses the three default questions
  *   in `productPage.ts`.
  *
@@ -28,17 +30,22 @@ const slugify = (name: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-/** Adds the derived slug and refuses an entry without a photo to show */
-const defineProduct = (input: Omit<Product, "slug">): Product => {
+/** Adds the derived (or pinned) slug and refuses an entry without a photo */
+const defineProduct = (
+  input: Omit<Product, "slug"> & { slug?: string },
+): Product => {
   if (input.images.length === 0) {
     throw new Error(`Product "${input.name}" needs at least one image`);
   }
-  return { ...input, slug: slugify(input.name) };
+  const { slug, ...rest } = input;
+  return { ...rest, slug: slug ?? slugify(input.name) };
 };
 
 export const products: Product[] = [
   defineProduct({
-    name: "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet",
+    name: "Custom Lockable Acrylic Lighter Display Case Featuring 5 Clear Tray Shelves Black Acrylic Panels Printed Header and a Key Lock",
+    // Pinned: the title was rewritten but the published URL must not change
+    slug: "wholesale-lockable-acrylic-lighter-display-case-custom-black-clear-commercial-cabinet",
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
     industrySlugs: [
@@ -47,15 +54,15 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "Lockable acrylic cabinet with black side panels and a clear front door, built to merchandise lighter ranges and other small high-value impulse lines at the counter — four adjustable shelves, cam lock, polished edges.",
+      "Lockable acrylic lighter display cases give premium lighters such as Zippo a secure, high end home. Five clear acrylic tray shelves hold dozens of lighters in neat rows, while black acrylic side, top and base panels frame the merchandise and keep attention on it. The front opens like a door and locks with a key, so stock stays protected without being hidden. Artwork on the header and sides turns each unit into a billboard for your label. Free 3D design, samples in 2 days, bulk in 12 to 15 days.",
     overview:
-      "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and four adjustable shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
+      "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
       "Size: Custom — sample shown 380 W × 300 D × 620 H mm",
       "Design: Free 3D render, revised until the drawing is signed",
       "Material: 5 mm black cast acrylic body, 4 mm clear acrylic door and shelves",
       "Print & finishing: UV or screen print on the door and base panel; diamond-polished edges, tinted or clear door",
-      "Build detail: Cam lock with two keys, piano hinge, four shelves on a 50 mm pitch, silicone door seals",
+      "Build detail: Cam lock with two keys, piano hinge, five clear trays on a 50 mm pitch, silicone door seals",
       "Options: LED strip lighting, printed header plate, tinted door, barrel lock, custom feet",
       // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
       "Load per shelf: 20–55 kg, set by shelf span and material",
@@ -82,6 +89,36 @@ export const products: Product[] = [
       },
     ],
     featured: true,
+    // Per-product copy: this build's shelf count, lock and printed panels
+    // differ from the shared highlight strip and feature cards.
+    highlights: [
+      { title: "5 Clear Tray Shelves" },
+      { title: "Lockable with Keys" },
+      { title: "Printed Header & Sides" },
+      { title: "Premium Brand Look" },
+    ],
+    features: [
+      {
+        title: "Five Clear Trays Built for Lighter Counts",
+        description:
+          "Each of the five transparent shelves is cut and polished to hold rows of lighters, from slim Zippo models to wider refillable units, so one case merchandises a full brand range without shelving gaps.",
+      },
+      {
+        title: "Lockable Door, Stock You Can Trust",
+        description:
+          "The clear front panel opens on a full length door and closes on a keyed cam lock, with a spare key supplied. Lighters stay visible to shoppers but out of reach, which is what most retailers ask for before they put premium stock on the floor.",
+      },
+      {
+        title: "Black Frame, Brand Print on Top and Sides",
+        description:
+          "Black acrylic side, top and base panels frame the clear body and give your artwork a solid backdrop. Headers, side panels and the top plate can be printed with your brand, so the unit works as a sign as well as a display.",
+      },
+      {
+        title: "Built to Carry Value, Not Just Product",
+        description:
+          "Rounded polished edges, levelled shelves and clean joints make a case that reads as premium in store, supporting lighters with a higher retail price and lifting perceived value beside the counter.",
+      },
+    ],
   }),
   defineProduct({
     name: "Wholesale 4-Tier Acrylic Floor Display Stand with Backlit Header - Custom Retail Merchandiser",

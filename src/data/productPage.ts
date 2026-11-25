@@ -1,4 +1,10 @@
-import type { FaqItem, Product, ProductValue, SpecRow } from "../types";
+import type {
+  FaqItem,
+  Product,
+  ProductHighlight,
+  ProductValue,
+  SpecRow,
+} from "../types";
 
 /**
  * Copy shared by every product page: the four highlights under the gallery,
@@ -15,11 +21,6 @@ import type { FaqItem, Product, ProductValue, SpecRow } from "../types";
 /** Small print under the specification table, shared by every product */
 export const productSpecNote =
   "Product photos are for reference only. Every stand can be customized in size, material, color, print and branding before the first production run.";
-
-/** A short label in the 2×2 strip under the product gallery */
-export interface ProductHighlight {
-  title: string;
-}
 
 /** Four short labels in the 2×2 strip under the product gallery */
 export const productHighlights: ProductHighlight[] = [

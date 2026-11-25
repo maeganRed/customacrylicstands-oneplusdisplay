@@ -101,6 +101,11 @@ export interface Category {
   alt: string;
 }
 
+/** One short label in the 2×2 highlight strip under the product gallery */
+export interface ProductHighlight {
+  title: string;
+}
+
 /**
  * One catalogue entry. Everything the product page shows is here: there is no
  * second file to keep in sync, so uploading a product means adding one object.
@@ -110,8 +115,8 @@ export interface Product {
   name: string;
   /**
    * URL segment, derived from `name` by `defineProduct()` in
-   * `data/products.ts`. Never written by hand, so the link always follows the
-   * title and cannot drift away from it.
+   * `data/products.ts` unless an explicit slug is supplied to keep an
+   * existing link alive after a title rewrite.
    */
   slug: string;
   /** Primary category: always the slug of a `style` category */
@@ -131,6 +136,13 @@ export interface Product {
   /** Product photos: the first one is the card image and the share image */
   images: GalleryImage[];
   featured?: boolean;
+  /**
+   * Per-product copy for the shared highlight strip and feature cards. When
+   * omitted the page falls back to the global copy in `data/productPage.ts`,
+   * so other products are unaffected.
+   */
+  highlights?: ProductHighlight[];
+  features?: ProductValue[];
 }
 
 export interface CaseStudy {
