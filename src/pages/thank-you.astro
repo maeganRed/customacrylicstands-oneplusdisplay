@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.tsx";
+import Footer from "../components/Footer.tsx";
+import SectionHeader from "../components/SectionHeader.tsx";
+import { Check, Factory } from "lucide-react";
+import { thankYouCopy, customizationSteps } from "../data/thankYou";
+---
+
+<BaseLayout
+  title="Thank you"
+  description="Your inquiry has been sent. One Plus Display's sales team will review your requirements and reply within 24 hours."
+  noindex
+>
+  <Header client:load />
+
+  <main class="flex-grow">
+    <section class="section">
+      <div class="container-page">
+        <div
+          class="mx-auto max-w-2xl rounded-xs border border-gray-200 bg-white p-8 text-center shadow-sm md:p-12"
+        >
+          <div
+            class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-600 text-white"
+          >
+            <Check className="h-8 w-8" strokeWidth={2.5} aria-hidden="true" />
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 md:text-4xl">
+            {thankYouCopy.heading}
+          </h1>
+          <p class="mt-5 text-lg leading-relaxed text-gray-600">
+            {thankYouCopy.introBefore}<strong class="font-semibold text-gray-900"
+              >{thankYouCopy.brand}</strong
+            >{thankYouCopy.introAfter}
+          </p>
+          <p class="mt-3 leading-relaxed text-gray-600">
+            {thankYouCopy.receivedBefore}<span id="inquiry-product"
+              >{thankYouCopy.defaultProduct}</span
+            >{thankYouCopy.receivedAfter}
+          </p>
+          <p class="mt-3 leading-relaxed text-gray-600">{thankYouCopy.followUp}</p>
+
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="/about-us/" class="btn-primary">
+              <Factory className="h-4 w-4" aria-hidden="true" />
+              {thankYouCopy.factoryProfileLabel}
+            </a>
+            <a href="/" class="btn-outline">{thankYouCopy.returnHomeLabel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section border-t border-gray-100 bg-gray-50">
+      <div class="container-page">
+        <SectionHeader title={thankYouCopy.processTitle} align="center" />
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
+          {
+            customizationSteps.map((step) => (
+              <article
+                data-reveal
+                class="overflow-hidden rounded-xs border border-gray-200 bg-white shadow-sm"
+              >
+                <div class="relative aspect-video overflow-hidden bg-gray-100">
+                  <img
+                    src={step.image}
+                    alt={step.alt}
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                  <span
+                    class="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-xs font-bold text-white ring-2 ring-white"
+                    aria-hidden="true"
+                  >
+                    {step.number}
+                  </span>
+                </div>
+                <div class="p-5">
+                  <h3 class="font-semibold text-gray-900">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                    {step.text}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    (() => {
+      const product = new URLSearchParams(window.location.search).get("product");
+      if (!product || !product.trim()) return;
+      /* textContent only: a crafted ?product= is plain text, never markup */
+      const target = document.getElementById("inquiry-product");
+      if (target) target.textContent = product;
+    })();
+  </script>
+</BaseLayout>

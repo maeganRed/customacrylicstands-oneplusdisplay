@@ -166,6 +166,18 @@ export const images = {
   // SVG paths in the page data.
   iconSampleValidation: "/images/icons/cardboard-display-stand.svg",
 
+  // Thank-you page — the eight customisation stages, reused from the
+  // company's other site (oneplusdisplay.com/thank-you/). 400×240 JPEGs,
+  // cropped to 16:9 in the step cards.
+  thankYouInquiry: "/images/thank-you/01-inquiry.jpg",
+  thankYouQuotation: "/images/thank-you/02-quotation.jpg",
+  thankYouDesign: "/images/thank-you/03-design.jpg",
+  thankYouSampleMaking: "/images/thank-you/04-sample-making.jpg",
+  thankYouSampleConfirmation: "/images/thank-you/05-sample-confirmation.jpg",
+  thankYouMassProduction: "/images/thank-you/06-mass-production.jpg",
+  thankYouQualityControl: "/images/thank-you/07-quality-control.jpg",
+  thankYouDelivery: "/images/thank-you/08-delivery.jpg",
+
   // Social preview
   ogImage: "/images/about/factory-printing-workshop.webp",
 } as const;

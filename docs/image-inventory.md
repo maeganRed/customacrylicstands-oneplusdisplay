@@ -147,6 +147,23 @@ customer roster.**
 | --- | --- | --- |
 | `cardboard-display-stand.svg` | `iconSampleValidation` | /home2/ capability strip — "Sample Validation" item (34×34, original asset from the group's Chinese site) |
 
+## Thank-you page images (`public/images/thank-you/`)
+
+Eight 400×240 JPEGs reused from the company's other site
+(oneplusdisplay.com/thank-you/), cropped to 16:9 in the `Customization Process`
+cards on `/thank-you/`.
+
+| File | Key in `images.ts` | Step |
+| --- | --- | --- |
+| `01-inquiry.jpg` | `thankYouInquiry` | Inquiry & Requirement |
+| `02-quotation.jpg` | `thankYouQuotation` | Quotation |
+| `03-design.jpg` | `thankYouDesign` | Structural & Graphic Design |
+| `04-sample-making.jpg` | `thankYouSampleMaking` | Sample Making |
+| `05-sample-confirmation.jpg` | `thankYouSampleConfirmation` | Sample Confirmation |
+| `06-mass-production.jpg` | `thankYouMassProduction` | Mass Production |
+| `07-quality-control.jpg` | `thankYouQualityControl` | Quality Control |
+| `08-delivery.jpg` | `thankYouDelivery` | Delivery |
+
 ## Not referenced — safe to delete
 
 These are leftovers from the e-bike template and are no longer used by any
