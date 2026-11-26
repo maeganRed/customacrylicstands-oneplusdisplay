@@ -138,3 +138,20 @@ function opd_headless_register_rest_fields() {
 		);
 	}
 }
+
+/**
+ * Products and case studies keep the classic editor: almost all of their
+ * content lives in the metaboxes, and the block canvas only gets in the way.
+ * The built-in `post` (news) keeps the block editor for long-form writing.
+ *
+ * Only the editor is switched - show_in_rest stays untouched, so the REST
+ * API for these post types keeps working.
+ */
+add_filter( 'use_block_editor_for_post_type', 'opd_headless_use_classic_editor', 10, 2 );
+
+function opd_headless_use_classic_editor( $use_block_editor, $post_type ) {
+	if ( in_array( $post_type, array( 'product', 'case_study' ), true ) ) {
+		return false;
+	}
+	return $use_block_editor;
+}

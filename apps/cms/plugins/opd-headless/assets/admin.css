@@ -95,3 +95,8 @@
 	object-fit: cover;
 	border: 1px solid #ccc;
 }
+
+.opd-product-select {
+	min-width: 420px;
+	max-width: 100%;
+}

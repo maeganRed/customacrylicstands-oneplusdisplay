@@ -1,7 +1,8 @@
 <?php
 /**
- * Classic metaboxes for the product fields. No block editor dependency and
- * no build step: repeatable rows and counters are handled by assets/admin.js.
+ * Classic metaboxes for products, case studies and news posts.
+ * No build step: repeatable rows, counters and the media picker live in
+ * assets/admin.js and work for every post type registered here.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,28 +13,55 @@ add_action( 'add_meta_boxes', 'opd_headless_add_metaboxes' );
 
 function opd_headless_add_metaboxes() {
 	$boxes = array(
-		'facts' => __( 'A. 产品事实卡（生成器输入）', 'opd-headless' ),
-		'copy'  => __( 'B. 文案字段（生成结果，可手工改）', 'opd-headless' ),
-		'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
+		'product'    => array(
+			'facts' => __( 'A. 产品事实卡（生成器输入）', 'opd-headless' ),
+			'copy'  => __( 'B. 文案字段（生成结果，可手工改）', 'opd-headless' ),
+			'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
+		),
+		'case_study' => array(
+			'card'  => __( 'A. 案例卡片信息', 'opd-headless' ),
+			'story' => __( 'B. 案例正文', 'opd-headless' ),
+			'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
+		),
+		'post'       => array(
+			'news' => __( 'News fields（作者 / 阅读时长 / 相关产品）', 'opd-headless' ),
+		),
 	);
 
-	foreach ( $boxes as $group => $title ) {
-		add_meta_box(
-			'opd_' . $group,
-			$title,
-			'opd_headless_render_metabox',
-			'product',
-			'normal',
-			'high',
-			array( 'group' => $group )
-		);
+	foreach ( $boxes as $post_type => $groups ) {
+		foreach ( $groups as $group => $title ) {
+			add_meta_box(
+				'opd_' . $post_type . '_' . $group,
+				$title,
+				'opd_headless_render_metabox',
+				$post_type,
+				'normal',
+				'high',
+				array(
+					'group'     => $group,
+					'post_type' => $post_type,
+				)
+			);
+		}
 	}
 }
 
+/** Pick the field registry that belongs to this post type. */
+function opd_headless_fields_for_post_type( $post_type ) {
+	if ( 'case_study' === $post_type ) {
+		return opd_headless_get_case_fields();
+	}
+	if ( 'post' === $post_type ) {
+		return opd_headless_get_post_fields();
+	}
+	return opd_headless_get_fields();
+}
+
 function opd_headless_render_metabox( $post, $metabox ) {
-	$group  = $metabox['args']['group'];
-	$fields = array_filter(
-		opd_headless_get_fields(),
+	$group     = $metabox['args']['group'];
+	$post_type = $metabox['args']['post_type'];
+	$fields    = array_filter(
+		opd_headless_fields_for_post_type( $post_type ),
 		function ( $def ) use ( $group ) {
 			return $def['group'] === $group;
 		}
@@ -42,11 +70,7 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	wp_nonce_field( 'opd_headless_save', 'opd_headless_nonce' );
 
 	if ( 'media' === $group ) {
-		if ( ! has_post_thumbnail( $post ) ) {
-			echo '<p class="opd-hint">' . esc_html__( '特色图：请在右侧“Featured image”面板设置。', 'opd-headless' ) . '</p>';
-		} else {
-			echo '<p class="opd-hint">' . esc_html__( '特色图：已设置，可在右侧“Featured image”面板更换。', 'opd-headless' ) . '</p>';
-		}
+		echo '<p class="opd-hint">' . esc_html__( '特色图请在右侧“Featured image”面板设置。', 'opd-headless' ) . '</p>';
 	}
 
 	foreach ( $fields as $key => $def ) {
@@ -71,6 +95,24 @@ function opd_headless_render_field( $key, $def, $value ) {
 		echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="opd_fields[' . esc_attr( $key ) . ']" value="' . esc_attr( $ids ) . '" class="opd-gallery-input" />';
 		echo '<button type="button" class="button opd-gallery-pick">' . esc_html__( '选择图片', 'opd-headless' ) . '</button>';
 		echo '<div class="opd-gallery-thumbs"></div>';
+	} elseif ( 'product_multi' === $def['control'] ) {
+		$selected = is_array( $value ) ? array_map( 'intval', $value ) : array();
+		echo '<select id="' . esc_attr( $id ) . '" name="opd_fields[' . esc_attr( $key ) . '][]" multiple size="8" class="opd-product-select">';
+		$products = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'numberposts'    => -1,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'suppress_filters' => false,
+			)
+		);
+		foreach ( $products as $product ) {
+			$chosen = in_array( $product->ID, $selected, true ) ? ' selected="selected"' : '';
+			echo '<option value="' . (int) $product->ID . '"' . $chosen . '>' . esc_html( get_the_title( $product ) ) . '</option>';
+		}
+		echo '</select>';
 	} else {
 		$counter_attr = '';
 		if ( ! empty( $def['counter'] ) ) {
@@ -82,7 +124,12 @@ function opd_headless_render_field( $key, $def, $value ) {
 			);
 		}
 		$name = 'opd_fields[' . $key . ']';
-		if ( 'textarea' === $def['control'] ) {
+		if ( 'checkbox' === $def['control'] ) {
+			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0" />';
+			echo '<input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( '1', (string) $value, false ) . ' />';
+		} elseif ( 'number' === $def['control'] ) {
+			echo '<input type="number" min="1" max="60" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" class="small-text"' . $counter_attr . ' />';
+		} elseif ( 'textarea' === $def['control'] ) {
 			echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="4" class="large-text"' . $counter_attr . '>' . esc_textarea( $value ) . '</textarea>';
 		} else {
 			echo '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" class="large-text"' . $counter_attr . ' />';
@@ -167,9 +214,12 @@ function opd_headless_render_row( $key, $def, $index, $row ) {
 	echo '</div>';
 }
 
-add_action( 'save_post_product', 'opd_headless_save_product' );
+/* One shared save handler for all three post types. */
+add_action( 'save_post_product', 'opd_headless_save_fields' );
+add_action( 'save_post_case_study', 'opd_headless_save_fields' );
+add_action( 'save_post_post', 'opd_headless_save_fields' );
 
-function opd_headless_save_product( $post_id ) {
+function opd_headless_save_fields( $post_id ) {
 	if ( ! isset( $_POST['opd_headless_nonce'] ) ) {
 		return;
 	}
@@ -187,7 +237,7 @@ function opd_headless_save_product( $post_id ) {
 		? wp_unslash( $_POST['opd_fields'] )
 		: array();
 
-	foreach ( opd_headless_get_fields() as $key => $def ) {
+	foreach ( opd_headless_fields_for_post_type( get_post_type( $post_id ) ) as $key => $def ) {
 		if ( ! array_key_exists( $key, $submitted ) ) {
 			continue;
 		}
@@ -205,7 +255,10 @@ add_action( 'admin_enqueue_scripts', 'opd_headless_enqueue_admin_assets' );
 
 function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	if ( ! $screen || 'product' !== $screen->post_type || 'post' !== $screen->base ) {
+	if ( ! $screen || 'post' !== $screen->base ) {
+		return;
+	}
+	if ( ! in_array( $screen->post_type, array( 'product', 'case_study', 'post' ), true ) ) {
 		return;
 	}
 

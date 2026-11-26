@@ -171,9 +171,152 @@ function opd_headless_get_fields() {
 	);
 }
 
+/**
+ * Case study fields. The `industry` taxonomy stays attached to `product`
+ * only, so the industry name here is a plain text field - no duplication.
+ */
+function opd_headless_get_case_fields() {
+	return array(
+		'opd_case_country'     => array(
+			'label'   => '国家 / 市场',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_client'      => array(
+			'label'   => '客户名',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_industry'    => array(
+			'label'   => '所属行业（文本；industry 分类法只用于产品）',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_year'        => array(
+			'label'   => '年份',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_volume'      => array(
+			'label'   => '交付数量',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_featured'    => array(
+			'label'   => '在首页案例网格展示',
+			'group'   => 'card',
+			'type'    => 'string',
+			'control' => 'checkbox',
+		),
+		'opd_case_description' => array(
+			'label'     => '卡片摘要 description',
+			'group'     => 'card',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'counter'   => array( 'mode' => 'words', 'min' => 0, 'max' => 0 ),
+		),
+		'opd_case_challenge'   => array(
+			'label'     => '需求 / 挑战',
+			'group'     => 'story',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'counter'   => array( 'mode' => 'words', 'min' => 0, 'max' => 0 ),
+		),
+		'opd_case_work'        => array(
+			'label'     => '我们做了什么',
+			'group'     => 'story',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'counter'   => array( 'mode' => 'words', 'min' => 0, 'max' => 0 ),
+		),
+		'opd_case_result'      => array(
+			'label'     => '结果',
+			'group'     => 'story',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'counter'   => array( 'mode' => 'words', 'min' => 0, 'max' => 0 ),
+		),
+		'opd_case_metrics'     => array(
+			'label'       => '关键指标（可增删行：标签 + 数值）',
+			'group'       => 'story',
+			'type'        => 'array',
+			'control'     => 'repeatable',
+			'item_type'   => 'object',
+			'item_fields' => array(
+				'label' => array( 'label' => '标签', 'control' => 'text' ),
+				'value' => array( 'label' => '数值', 'control' => 'text' ),
+			),
+		),
+		'opd_case_quote'       => array(
+			'label'     => '客户证言（可选；目前为工程团队项目笔记）',
+			'group'     => 'story',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'counter'   => array( 'mode' => 'words', 'min' => 0, 'max' => 0 ),
+		),
+		'opd_case_quote_by'    => array(
+			'label'   => '证言署名（可选）',
+			'group'   => 'story',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_case_gallery'     => array(
+			'label'     => '图库（附件 ID）',
+			'group'     => 'media',
+			'type'      => 'array',
+			'control'   => 'gallery',
+			'item_type' => 'integer',
+		),
+	);
+}
+
+/** Extra fields for the built-in post (news article). */
+function opd_headless_get_post_fields() {
+	return array(
+		'opd_news_author'           => array(
+			'label'   => '作者显示名',
+			'group'   => 'news',
+			'type'    => 'string',
+			'control' => 'text',
+		),
+		'opd_news_read_minutes'     => array(
+			'label'   => '阅读时长（分钟，留空则前端自动估算）',
+			'group'   => 'news',
+			'type'    => 'string',
+			'control' => 'number',
+		),
+		'opd_news_related_products' => array(
+			'label'     => '相关产品（可多选）',
+			'group'     => 'news',
+			'type'      => 'array',
+			'control'   => 'product_multi',
+			'item_type' => 'integer',
+		),
+	);
+}
+
+/** All custom fields, keyed by meta key, across every supported post type. */
+function opd_headless_get_all_fields() {
+	return array_merge(
+		opd_headless_get_fields(),
+		opd_headless_get_case_fields(),
+		opd_headless_get_post_fields()
+	);
+}
+
 /** Sanitize one field value against its definition. */
 function opd_headless_sanitize_field( $key, $value ) {
-	$fields = opd_headless_get_fields();
+	$fields = opd_headless_get_all_fields();
 	if ( ! isset( $fields[ $key ] ) ) {
 		return $value;
 	}
@@ -217,7 +360,14 @@ function opd_headless_sanitize_field( $key, $value ) {
 add_action( 'init', 'opd_headless_register_meta' );
 
 function opd_headless_register_meta() {
-	foreach ( opd_headless_get_fields() as $key => $def ) {
+	$sets = array(
+		'product'    => opd_headless_get_fields(),
+		'case_study' => opd_headless_get_case_fields(),
+		'post'       => opd_headless_get_post_fields(),
+	);
+
+	foreach ( $sets as $post_type => $fields ) {
+	foreach ( $fields as $key => $def ) {
 		$schema = array( 'type' => $def['type'] );
 
 		if ( 'array' === $def['type'] ) {
@@ -240,7 +390,7 @@ function opd_headless_register_meta() {
 		}
 
 		register_post_meta(
-			'product',
+			$post_type,
 			$key,
 			array(
 				'type'              => $def['type'],
@@ -254,5 +404,6 @@ function opd_headless_register_meta() {
 				},
 			)
 		);
+	}
 	}
 }
