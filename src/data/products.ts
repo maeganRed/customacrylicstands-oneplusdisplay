@@ -62,7 +62,7 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters such as Zippo in rows. The front opens like a door and locks with a key. We make the cabinet to your size and print your logo on the top and side panels. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
+      "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters such as Zippo in rows. The front opens like a door and locks with a key. We make the cabinet to your size and print your artwork on the top and side panels. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
@@ -123,7 +123,7 @@ export const products: Product[] = [
       {
         title: "Print On Top And Sides",
         description:
-          "The black acrylic side and top panels take your logo and artwork. We print with UV ink and match Pantone colours on request.",
+          "The black acrylic side and top panels carry your artwork and brand graphics. We print with UV ink and match Pantone colours on request.",
       },
       {
         title: "Made In Our Dongguan Factory",
@@ -143,9 +143,9 @@ export const products: Product[] = [
           "The count depends on tray depth and product size. We confirm the layout on the drawing before production.",
       },
       {
-        question: "Can you print our logo on the cabinet?",
+        question: "Can we print our own artwork on the cabinet?",
         answer:
-          "Yes. We print on the top, side and header panels. Send your artwork and Pantone colours.",
+          "Yes. We send die-line templates for each printed panel, so your art team can place brand graphics and your logo. If you have no artwork, send your logo files and we design the graphics here.",
       },
       {
         question: "What is the minimum order for this cabinet?",
@@ -183,7 +183,7 @@ export const products: Product[] = [
       "collectibles-toy-displays",
     ],
     description:
-      "This is a four tier acrylic floor display stand with a backlit header. Four clear shelves hold boxed, bottle and accessory products in one place. The header lights your logo so shoppers see it from the aisle. We cut the body from 8 mm clear acrylic and set shelf spacing from your planogram. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
+      "This is a four tier acrylic floor display stand with a backlit header. Four clear shelves hold boxed, bottle and accessory products in one place. The header lights your artwork so shoppers see it from the aisle. We cut the body from 8 mm clear acrylic and set shelf spacing from your planogram. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
     overview:
       "A four-tier acrylic floor stand for retail aisles: clear shelves, black side panels and a backlit header that carries the brand from several meters away. Mixed ranges need one stand that holds boxed, bottle and accessory formats without looking improvised, so shelf pitch, header height and base footprint are set from your planogram rather than from a catalogue size. The carcass is 8 mm high-clarity cast acrylic, shelves are 5 mm clear on laser-cut brackets, and power for the header runs through a rear channel into the base, out of the product sightline. Specified for electronics, cosmetics and personal-care ranges in big-box, pharmacy and department-store formats.",
     specs: [
@@ -227,7 +227,7 @@ export const products: Product[] = [
       {
         title: "Backlit Header",
         description:
-          "The header carries a lit panel behind your logo. Shoppers read the brand from the aisle before they reach the stand. Power runs through a rear channel, so no cable crosses the shelves.",
+          "The header carries a lit panel behind your artwork, printed to your Pantone colours. Shoppers read the brand from the aisle before they reach the stand. Power runs through a rear channel, so no cable crosses the shelves.",
       },
       {
         title: "Four Clear Shelves",
@@ -252,9 +252,9 @@ export const products: Product[] = [
           "Most buyers use it for electronics, cosmetics or collectibles. Boxed, bottle and accessory formats all fit on the four shelves.",
       },
       {
-        question: "Can you print our logo on the header?",
+        question: "Can we print our own artwork on the stand?",
         answer:
-          "Yes. We print the header and side panels with UV ink. Send your artwork and Pantone colours.",
+          "Yes. We send die-line templates for each printed panel, so your art team can place brand graphics and your logo. If you have no artwork, send your logo files and we design the graphics here.",
       },
       {
         question: "Is the header light included?",
@@ -297,9 +297,9 @@ export const products: Product[] = [
       "trade-show-office-displays",
     ],
     description:
-      "This is a five tier PVC foam board snack display stand for chocolate and candy brands. Two columns of stepped trays hold boxed and bagged snacks. The printed header carries your logo above the aisle. Castors let store staff move the stand for restocking. We print your artwork on the board and set the tray size from your pack sizes. A sample is ready in 2 days.",
+      "This is a five tier PVC foam board snack display stand for chocolate and candy brands. Two columns of stepped trays hold boxed and bagged snacks. The printed header carries your artwork above the aisle. Castors let store staff move the stand for restocking. We print your artwork on the board and set the tray size from your pack sizes. A sample is ready in 2 days.",
     overview:
-      "A five tier PVC foam board floor display for chocolate and candy brands. Two columns of stepped trays step back as they rise, so every row stays visible from the aisle. A cut header carries the brand logo above the shelf line, and four castors let staff pull the stand out to refill it. The top tray is wide and deep for gift boxes; the lower trays split into separate cells. Wavy side panels are cut to match the campaign. Tray sizes and the header shape follow your pack sizes and the drawing, and the board resists moisture in warm stores.",
+      "A five tier PVC foam board floor display for chocolate and candy brands. Two columns of stepped trays step back as they rise, so every row stays visible from the aisle. A cut header carries the brand graphics above the shelf line, and four castors let staff pull the stand out to refill it. The top tray is wide and deep for gift boxes; the lower trays split into separate cells. Wavy side panels are cut to match the campaign. Tray sizes and the header shape follow your pack sizes and the drawing, and the board resists moisture in warm stores.",
     specs: [
       "Size: Custom — set from your pack sizes and the space in store",
       "Build: Five stepped trays in two columns, four castors on the base",
@@ -346,7 +346,7 @@ export const products: Product[] = [
       {
         title: "Printed Brand Header",
         description:
-          "A cut header sits on top and carries your logo above the shelf line. We print it with your artwork, cut to any shape. Wavy side panels can be cut to match the campaign.",
+          "A cut header sits on top and carries your brand graphics above the shelf line. We print it with your artwork, cut to any shape, in your Pantone colours. Wavy side panels can be cut to match the campaign.",
       },
       {
         title: "Castors For Restocking",
@@ -371,9 +371,9 @@ export const products: Product[] = [
           "Yes, four castors come as standard. Locking castors are available if your stores ask for them.",
       },
       {
-        question: "Can you print our logo on the header?",
+        question: "Can we print our own artwork on the stand?",
         answer:
-          "Yes. Send your artwork and Pantone colours. We print the header and side panels.",
+          "Yes. We send die-line templates for each printed panel, so your art team can place brand graphics and your logo. If you have no artwork, send your logo files and we design the graphics here.",
       },
       {
         question: "How many trays does it have?",
