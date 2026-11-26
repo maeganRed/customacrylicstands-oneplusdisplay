@@ -330,6 +330,7 @@ export default function InquiryDialog() {
                             name="name"
                             type="text"
                             autoComplete="name"
+                            placeholder={inquiryForm.nameHint}
                             required
                           />
                         </div>
@@ -343,6 +344,7 @@ export default function InquiryDialog() {
                             name="company"
                             type="text"
                             autoComplete="organization"
+                            placeholder={inquiryForm.companyHint}
                           />
                         </div>
                         <div>
@@ -355,6 +357,7 @@ export default function InquiryDialog() {
                             name="email"
                             type="email"
                             autoComplete="email"
+                            placeholder={inquiryForm.emailHint}
                             required
                           />
                         </div>
@@ -368,6 +371,7 @@ export default function InquiryDialog() {
                             name="phone"
                             type="tel"
                             autoComplete="tel"
+                            placeholder={inquiryForm.phoneHint}
                           />
                         </div>
                         <div>

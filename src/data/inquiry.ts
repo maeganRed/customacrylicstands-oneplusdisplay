@@ -7,10 +7,19 @@
 
 /** Fields and small print of the inquiry form */
 export const inquiryForm = {
-  /** Optional field hints (the labels themselves live in the markup) */
+  /**
+   * Example placeholders, shared by all three inquiry forms (pop-up dialog,
+   * product-page inline form and /contact/). The labels themselves live in
+   * the markup; these hints only show inside the fields until typing starts.
+   */
+  nameHint: "e.g. Sarah Mitchell",
+  companyHint: "e.g. Bluepeak Foods",
+  emailHint: "e.g. sarah@bluepeakfoods.com",
+  phoneHint: "e.g. +1 415 555 0132",
   qtyHint: "e.g. 100 sets",
   countryHint: "e.g. United States / Los Angeles",
-  requirementsHint: "Size, shelf count, print, packaging, target market…",
+  requirementsHint:
+    "e.g. 5 oz glass bottles, three tiers, 24 per shelf. 150 sets, printed header, DDP to Los Angeles.",
   uploadLabel: "Upload drawings / reference images",
   uploadNote: "Optional, up to 20 MB",
   uploadHint:

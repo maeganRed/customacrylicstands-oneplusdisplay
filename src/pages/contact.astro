@@ -63,6 +63,7 @@ import { site } from "../data/site";
                     name="name"
                     type="text"
                     autocomplete="name"
+                    placeholder={inquiryForm.nameHint}
                     required
                   />
                 </div>
@@ -77,6 +78,7 @@ import { site } from "../data/site";
                     name="email"
                     type="email"
                     autocomplete="email"
+                    placeholder={inquiryForm.emailHint}
                     required
                   />
                 </div>
@@ -92,6 +94,7 @@ import { site } from "../data/site";
                   name="company"
                   type="text"
                   autocomplete="organization"
+                  placeholder={inquiryForm.companyHint}
                   required
                 />
               </div>
@@ -133,7 +136,7 @@ import { site } from "../data/site";
                   id="requirements"
                   name="requirements"
                   rows="5"
-                  placeholder={contactForm.messagePlaceholder}
+                  placeholder={inquiryForm.requirementsHint}
                   required></textarea>
               </div>
 
