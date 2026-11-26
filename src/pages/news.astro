@@ -3,6 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import LatestNews from "../components/LatestNews.tsx";
+import { getPosts } from "../lib/cms";
+
+const posts = await getPosts();
 ---
 
 <BaseLayout
@@ -13,6 +16,7 @@ import LatestNews from "../components/LatestNews.tsx";
 
   <main class="flex-grow">
     <LatestNews
+      posts={posts}
       title="Buying Guides & Production Notes"
       subtitle="What we have learned building acrylic and PVC foam board displays: material choice, order terms and freight."
       action={null}

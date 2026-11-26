@@ -3,12 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import CataloguePage from "../components/CataloguePage.astro";
-import {
-  CATALOGUE_PAGE_SIZE,
-  catalogueSubtitle,
-  products,
-} from "../data/products";
+import { CATALOGUE_PAGE_SIZE, catalogueSubtitle } from "../data/products";
+import { getProducts } from "../lib/cms";
 
+const products = await getProducts();
 const totalPages = Math.max(1, Math.ceil(products.length / CATALOGUE_PAGE_SIZE));
 const items = products.slice(0, CATALOGUE_PAGE_SIZE);
 ---

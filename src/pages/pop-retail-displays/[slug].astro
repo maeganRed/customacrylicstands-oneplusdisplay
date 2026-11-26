@@ -4,9 +4,8 @@ import Header from "../../components/Header.tsx";
 import Footer from "../../components/Footer.tsx";
 import CataloguePage from "../../components/CataloguePage.astro";
 import ProductDetail from "../../components/ProductDetail.astro";
-import { industryCategories, styleCategories } from "../../data/categories";
-import { products, productsByCategory, productsByIndustry } from "../../data/products";
 import { site } from "../../data/site";
+import { getCategory, getProduct, getProducts } from "../../lib/cms";
 import type { Category, Product } from "../../types";
 
 /**
@@ -21,35 +20,29 @@ type Props =
   | { kind: "industry"; category: Category }
   | { kind: "product"; product: Product };
 
-export function getStaticPaths() {
-  const paths = [
-    ...styleCategories.map((category) => ({
-      params: { slug: category.slug },
-      props: { kind: "style" as const, category },
-    })),
-    ...industryCategories.map((category) => ({
-      params: { slug: category.slug },
-      props: { kind: "industry" as const, category },
-    })),
-    ...products.map((product) => ({
-      params: { slug: product.slug },
-      props: { kind: "product" as const, product },
-    })),
-  ];
+/**
+ * SSR: one slug resolves to either a product or a style/industry listing.
+ * WordPress owns the slugs, so no build-time path list is needed.
+ */
+const slug = Astro.params.slug ?? "";
+const [product, category, allProducts] = await Promise.all([
+  getProduct(slug),
+  getCategory(slug),
+  getProducts(),
+]);
 
-  /** One slug, one page: a product may never overwrite a category listing */
-  const seen = new Set<string>();
-  for (const { params } of paths) {
-    if (seen.has(params.slug)) {
-      throw new Error(`Duplicate catalogue slug "${params.slug}" under /pop-retail-displays/`);
-    }
-    seen.add(params.slug);
-  }
-
-  return paths;
+let props: Props | undefined;
+if (product) {
+  props = { kind: "product", product };
+} else if (category) {
+  props = {
+    kind: category.group === "industry" ? "industry" : "style",
+    category,
+  };
 }
-
-const props: Props = Astro.props;
+if (!props) {
+  return Astro.redirect("/404/");
+}
 
 /**
  * "Cosmetics & Beauty Displays" → "Cosmetics & Beauty".
@@ -89,7 +82,7 @@ const listing =
           { label: "POP Retail Displays", href: "/pop-retail-displays/" },
           { label: props.category.name },
         ],
-        items: productsByCategory(props.category.slug),
+        items: allProducts.filter((p) => p.categorySlug === props.category.slug),
         activeSlug: props.category.slug,
       }
     : props.kind === "industry"
@@ -100,7 +93,7 @@ const listing =
             { label: "POP Retail Displays", href: "/pop-retail-displays/" },
             { label: props.category.name },
           ],
-          items: productsByIndustry(props.category.slug),
+          items: allProducts.filter((p) => p.industrySlugs.includes(props.category.slug)),
           activeSlug: props.category.slug,
         }
       : null;

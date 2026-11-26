@@ -6,17 +6,15 @@ import Breadcrumbs from "../../components/Breadcrumbs.tsx";
 import CaseStudies from "../../components/CaseStudies.tsx";
 import FinalCTA from "../../components/FinalCTA.tsx";
 import AuthorCard from "../../components/AuthorCard.astro";
-import { caseStudies, caseDetailCta, relatedCases } from "../../data/cases";
+import { caseDetailCta } from "../../data/cases";
+import { getCaseStudies, getCaseStudy } from "../../lib/cms";
 
-export function getStaticPaths() {
-  return caseStudies.map((item) => ({
-    params: { slug: item.slug },
-    props: { item },
-  }));
+const slug = Astro.params.slug ?? "";
+const [item, allCases] = await Promise.all([getCaseStudy(slug), getCaseStudies()]);
+if (!item) {
+  return Astro.redirect("/404/");
 }
-
-const { item } = Astro.props;
-const related = relatedCases(item.slug);
+const related = allCases.filter((entry) => entry.slug !== item.slug);
 const results = item.results ?? [];
 const sections = item.body ?? [];
 const breadcrumbs = [

@@ -7,22 +7,15 @@ import LatestNews from "../../components/LatestNews.tsx";
 import FinalCTA from "../../components/FinalCTA.tsx";
 import AuthorCard from "../../components/AuthorCard.astro";
 import ShareBar from "../../components/ShareBar.astro";
-import {
-  news,
-  newsCta,
-  relatedNews,
-  formatNewsDate,
-} from "../../data/news";
+import { newsCta, formatNewsDate } from "../../data/news";
+import { getPost, getPosts } from "../../lib/cms";
 
-export function getStaticPaths() {
-  return news.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+const slug = Astro.params.slug ?? "";
+const [post, allPosts] = await Promise.all([getPost(slug), getPosts()]);
+if (!post) {
+  return Astro.redirect("/404/");
 }
-
-const { post } = Astro.props;
-const related = relatedNews(post.slug);
+const related = allPosts.filter((entry) => entry.slug !== post.slug);
 const breadcrumbs = [
   { label: "Home", href: "/" },
   { label: "News", href: "/news/" },

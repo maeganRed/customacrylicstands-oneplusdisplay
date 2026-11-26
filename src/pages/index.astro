@@ -16,9 +16,24 @@ import FinalCTA from "../components/FinalCTA.tsx";
 import Footer from "../components/Footer.tsx";
 import { site } from "../data/site";
 import { certifications } from "../data/certifications";
-import { featuredProducts } from "../data/products";
-import { styleCategories } from "../data/categories";
 import { categoryHref, productHref } from "../data/routes";
+import {
+  getCaseStudies,
+  getCategories,
+  getPosts,
+  getProducts,
+} from "../lib/cms";
+
+const [allProducts, allCategories, allCases, allPosts] = await Promise.all([
+  getProducts(),
+  getCategories(),
+  getCaseStudies(),
+  getPosts(),
+]);
+const featuredProducts = allProducts.filter((product) => product.featured);
+const styleCategories = allCategories.filter((category) => category.group === "style");
+const industryCategories = allCategories.filter((category) => category.group === "industry");
+const featuredCases = allCases.filter((item) => item.featured);
 import {
   homeBrandFootprint,
   homeBrandLogos,
@@ -239,6 +254,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <!-- 02 — Display stand types: the eight builds, right after the hero -->
     <ProductCategories
       id="categories"
+      styles={styleCategories}
       showIndustries={false}
       title={homeSections.categories.title}
       subtitle={homeSections.categories.subtitle}
@@ -520,6 +536,8 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
     <!-- 03b — Who we build for: the eight retail sectors -->
     <ProductCategories
       id="industries"
+      styles={[]}
+      industries={industryCategories}
       showStyles={false}
       industriesLabel=""
       title={homeSections.industries.title}
@@ -528,6 +546,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
     <!-- 04 — Featured builds -->
     <FeaturedProducts
+      products={featuredProducts}
       align="center"
       title={homeSections.products.title}
       subtitle={homeSections.products.subtitle}
@@ -684,6 +703,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
     <!-- 09 — Customer programmes -->
     <CaseStudies
+      cases={featuredCases}
       title={homeSections.cases.title}
       subtitle={homeSections.cases.subtitle}
       showResults
@@ -707,6 +727,7 @@ const offerTitleSegments = homeOffer.title.split(/\*\*(.+?)\*\*/g);
 
     <!-- 12 — Industry insights -->
     <LatestNews
+      posts={allPosts}
       align="center"
       title={homeSections.insights.title}
       subtitle={homeSections.insights.subtitle}

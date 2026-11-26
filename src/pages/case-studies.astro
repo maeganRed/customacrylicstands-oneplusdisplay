@@ -3,8 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import CaseIndex from "../components/CaseIndex.astro";
-import { CASE_PAGE_SIZE, caseStudies } from "../data/cases";
+import { CASE_PAGE_SIZE } from "../data/cases";
+import { getCaseStudies } from "../lib/cms";
 
+const caseStudies = await getCaseStudies();
 const totalPages = Math.max(1, Math.ceil(caseStudies.length / CASE_PAGE_SIZE));
 const items = caseStudies.slice(0, CASE_PAGE_SIZE);
 ---

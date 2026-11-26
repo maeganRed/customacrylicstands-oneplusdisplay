@@ -317,3 +317,19 @@ wsl -d Ubuntu-22.04 -u root -- cat /root/.opd-wp-credentials
 3. `/etc/wsl.conf`、Apache 8080 与 `.htaccess` 属于本地方案，线上换成正式 vhost + HTTPS（443）。
 4. 第 5 步删默认文章的 ids 是按本次 WP 7.1.5 实测的；换版本后先 `wp post list` 再删。
 5. 管理员临时密码上线前必须轮换；`ADMIN_EMAIL` 换成真实收件箱。
+
+---
+
+## 12. 访问顺序（Astro 已从 WP 取数）
+
+先起 WordPress，再起 Astro：
+
+```sh
+wsl -d Ubuntu-22.04 -u root -- bash -lc "service apache2 start"
+# 仓库根目录
+cp .env.example .env      # 按需改 WP_API_BASE / OPD_REVALIDATE_SECRET
+npm run dev               # http://localhost:4321
+```
+
+后台 http://localhost:8080/wp-admin/，站点 http://localhost:4321。
+SSR、缓存与失效、线上 Node 运行时要求见 `docs/cms-preview.md`。
