@@ -93,7 +93,7 @@ export default function Footer() {
                 />
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="transition-colors hover:text-white"
+                  className="min-w-0 break-all transition-colors hover:text-white"
                 >
                   {site.contact.email}
                 </a>
