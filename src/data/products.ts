@@ -165,15 +165,15 @@ export const products: Product[] = [
     ],
   }),
   defineProduct({
-    name: "Wholesale 4-Tier Acrylic Floor Display Stand with Backlit Header - Custom Retail Merchandiser",
+    name: "Custom Black PVC Hot Sauce Floor Display Stand with Flame Header",
     // Pinned: the v3 H1 replaced the old title but the published URL must not change
     slug: "wholesale-4-tier-acrylic-floor-display-stand-with-backlit-header-custom-retail-merchandiser",
-    // v3 copy: product-first wording for buyers searching for a floor display stand
-    title: "Custom 4 Tier Acrylic Floor Display Stand with Backlit Header",
+    // v3 copy: product-first wording for buyers searching for a hot sauce display
+    title: "Custom 3 Tier Black PVC Hot Sauce Floor Display Stand With Flame Header",
     meta: {
-      title: "Custom Acrylic Floor Display Stand | Wholesale Supplier",
+      title: "Black PVC Hot Sauce Display Stand | Wholesale Supplier",
       description:
-        "Custom acrylic floor display stands with a backlit header, four adjustable shelves and black side panels. Free 3D render, samples in 2 days, MOQ 100 sets.",
+        "Custom black PVC foam board hot sauce displays for condiment brands. Three deep shelves, flame header, side windows. Free 3D design, MOQ 100 sets.",
     },
     categorySlug: "floor-standing-displays",
     categoryName: "Floor-Standing Displays",
@@ -183,73 +183,78 @@ export const products: Product[] = [
       "collectibles-toy-displays",
     ],
     description:
-      "This is a four tier acrylic floor display stand with a backlit header. Four clear shelves hold boxed, bottle and accessory products in one place. The header lights your artwork so shoppers see it from the aisle. We cut the body from 8 mm clear acrylic and set shelf spacing from your planogram. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
+      "This is a black PVC foam board floor display for hot sauce and condiment brands. Three deep shelves hold sauce bottles, flavored oil and BBQ glaze. The top shelf is cut at an angle so labels face the shopper. A flame shaped header sits above it. Rectangular cut-outs on the side panels let light in and work as handles. The photos show a Day of the Dead campaign. A sample is ready in 2 days.",
     overview:
-      "A four-tier acrylic floor stand for retail aisles: clear shelves, black side panels and a backlit header that carries the brand from several meters away. Mixed ranges need one stand that holds boxed, bottle and accessory formats without looking improvised, so shelf pitch, header height and base footprint are set from your planogram rather than from a catalogue size. The carcass is 8 mm high-clarity cast acrylic, shelves are 5 mm clear on laser-cut brackets, and power for the header runs through a rear channel into the base, out of the product sightline. Specified for electronics, cosmetics and personal-care ranges in big-box, pharmacy and department-store formats.",
+      "A three-tier black PVC foam board floor display for hot sauce and condiment brands. The top shelf is cut at an angle so front labels face the shopper, and the two lower shelves are deep pockets that keep glass bottles upright. A flame-shaped header is die-cut from your artwork and sits above the top shelf, so the brand reads from the aisle. Rectangular cut-outs in both side panels let light reach the bottles and double as carry handles when staff move the stand. Full-colour UV print runs over the black board, edges and header, so dark artwork keeps its contrast. Shelf depth, the gap above each bottle and the header outline are set from your bottle sizes on the drawing. The photos show a Day of the Dead campaign, and any other theme can be printed on the same stand.",
     specs: [
-      "Size: Custom — sample shown 1,800 H × 600 W × 400 D mm",
-      "Build: 8 mm clear cast acrylic body, black side panels, 5 mm shelves, four tiers on laser-cut brackets",
-      "Header: Backlit LED header, cable routed through a rear channel",
-      "Print: UV print or applied graphics on the header and side panels",
-      "Options: Castors, locking castors, shelf dividers, spare print panels",
-      "Design: Free 3D render from your planogram, revised until signed",
+      "Size: Custom — set from your bottle sizes and the shelf space in store",
+      "Build: Three open shelves, flame die-cut header, tall base, side panels with rectangular cut-outs",
+      "Material: Black PVC foam board, moisture resistant, sealed edges",
+      "Header: Flame shape cut from your artwork, printed both sides",
+      "Print: Full colour UV print on board, edges and header, matched to Pantone",
+      "Design: Free 3D render from your bottle sizes, revised until signed",
       "MOQ: 100 sets per design",
       "Lead time: Sample 2 days, bulk 12–15 days after approval",
-      "Packing & delivery: Knock-down carton, tool-free assembly; warehouse, stores or mall docks; FOB, CIF or DDP",
+      "Packing & delivery: Flat-packed cartons; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
       {
         src: images.styleFloorStanding,
-        alt: "Four-tier acrylic floor display stand with a backlit header, front view",
+        alt: "Black PVC hot sauce floor display in a Day of the Dead theme, flame header and three shelves",
       },
       {
         src: images.styleLedLighted,
-        alt: "Backlit header detail on an acrylic floor display",
+        alt: "Retail display cabinet with a framed front and internal shelves",
       },
       {
         src: images.stylePegboardHook,
-        alt: "Shelf and accessory arrangement on a retail floor stand",
+        alt: "Floor stand with peg hooks, a die-cut header and a stepped base",
       },
       {
         src: images.heroMediaAcrylic,
-        alt: "Clear acrylic shelves and polished edges",
+        alt: "Lockable display case with clear shelves and a printed top panel",
       },
     ],
     featured: true,
     // v3 per-product copy: plain, product-first sentences for machine translation
     highlights: [
-      { title: "Backlit Brand Header" },
-      { title: "Four Acrylic Shelves" },
-      { title: "8 mm Clear Acrylic" },
-      { title: "MOQ 100 Sets" },
+      { title: "3 Deep Bottle Shelves" },
+      { title: "Flame Cut Header" },
+      { title: "Side Carry Windows" },
+      { title: "Black PVC Foam Board" },
     ],
     features: [
       {
-        title: "Backlit Header",
+        title: "Three Deep Shelves",
         description:
-          "The header carries a lit panel behind your artwork, printed to your Pantone colours. Shoppers read the brand from the aisle before they reach the stand. Power runs through a rear channel, so no cable crosses the shelves.",
+          "Each shelf is cut deep enough for tall sauce bottles. Glass bottles stay upright when a shopper lifts one out. We set the depth and the gap above from your bottle sizes.",
       },
       {
-        title: "Four Clear Shelves",
+        title: "Die-Cut Flame Header",
         description:
-          "Each shelf sits on laser cut brackets and holds boxed, bottle and accessory formats. We set the spacing between shelves from your planogram. You can change the layout on the drawing before we cut.",
+          "The header is cut in a flame shape and printed with your campaign graphic. It sits above the top shelf, so the brand reads from the aisle. We cut the outline from your artwork.",
       },
       {
-        title: "Built From 8 mm Acrylic",
+        title: "Side Windows And Handles",
         description:
-          "The body is 8 mm clear cast acrylic with black side panels. Edges are polished by hand, so the stand looks finished up close. Shelves are 5 mm clear acrylic.",
+          "Rectangular cut-outs in both side panels show the bottles from the side. The same openings work as carry handles when staff move the stand. We cut them where your artwork allows.",
       },
       {
-        title: "Knock-Down Packing",
+        title: "Print On Black Board",
         description:
-          "The stand ships as panels in one carton. Store staff assemble it in about 3 minutes without tools. A 40HQ carries more units this way, so freight per stand drops.",
+          "Full colour UV print goes straight onto the black board. Dark artwork keeps its contrast, and we match your Pantone colours. The board resists moisture, so shelf edges stay straight.",
       },
     ],
     faqs: [
       {
-        question: "What can this floor display stand hold?",
+        question: "What bottles fit on this display?",
         answer:
-          "Most buyers use it for electronics, cosmetics or collectibles. Boxed, bottle and accessory formats all fit on the four shelves.",
+          "Tall hot sauce bottles, flavored oil, BBQ sauce and glass drink bottles. We set each shelf depth from your bottle sizes.",
+      },
+      {
+        question: "Do the side cut-outs work as handles?",
+        answer:
+          "Yes. They show the bottles from the side and work as carry handles. We cut them to the board thickness, so they stay rigid.",
       },
       {
         question: "Can we print our own artwork on the stand?",
@@ -257,9 +262,9 @@ export const products: Product[] = [
           "Yes. We send die-line templates for each printed panel, so your art team can place brand graphics and your logo. If you have no artwork, send your logo files and we design the graphics here.",
       },
       {
-        question: "Is the header light included?",
+        question: "Will heavy glass bottles bend the shelves?",
         answer:
-          "Yes, a lit panel sits behind the header. Power runs through a rear channel into the base.",
+          "The shelves are deep and braced under the load on the drawing. Send your bottle weight and we set the bracing before production.",
       },
       {
         question: "What is the minimum order?",
@@ -267,14 +272,9 @@ export const products: Product[] = [
           "100 sets per design. Smaller runs are possible for a first test, but the unit price is higher.",
       },
       {
-        question: "How long does a sample take?",
+        question: "How long do sample and bulk take?",
         answer:
-          "A sample is ready in 2 days. Bulk production runs 12 to 15 days after you sign the drawing.",
-      },
-      {
-        question: "Can you ship to our stores or warehouse?",
-        answer:
-          "Yes. We ship to a warehouse, to single stores or to mall docks. We quote FOB, CIF or DDP.",
+          "A sample is ready in 2 days. Bulk runs 12 to 15 days after you sign the drawing.",
       },
     ],
   }),
