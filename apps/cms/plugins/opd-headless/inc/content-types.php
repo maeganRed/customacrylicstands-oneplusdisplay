@@ -1,0 +1,140 @@
+<?php
+/**
+ * Custom post types and taxonomies.
+ *
+ * Slugs deliberately mirror the ones in src/data/ so a record in WordPress
+ * maps straight onto a record in the Astro catalogue. The final public URL
+ * (/pop-retail-displays/<slug>/) is produced by Astro, not by WordPress.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_action( 'init', 'opd_headless_register_content_types' );
+
+function opd_headless_register_content_types() {
+	register_post_type(
+		'product',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Products', 'opd-headless' ),
+				'singular_name' => __( 'Product', 'opd-headless' ),
+				'add_new'       => __( 'Add Product', 'opd-headless' ),
+				'add_new_item'  => __( 'Add New Product', 'opd-headless' ),
+				'edit_item'     => __( 'Edit Product', 'opd-headless' ),
+				'all_items'     => __( 'All Products', 'opd-headless' ),
+			),
+			'public'       => true,
+			'has_archive'  => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'menu_position' => 20,
+			'menu_icon'    => 'dashicons-products',
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
+			'show_in_rest' => true,
+			'rest_base'    => 'product',
+			'rewrite'      => array( 'slug' => 'product', 'with_front' => false ),
+		)
+	);
+
+	register_post_type(
+		'case_study',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Case Studies', 'opd-headless' ),
+				'singular_name' => __( 'Case Study', 'opd-headless' ),
+				'add_new'       => __( 'Add Case Study', 'opd-headless' ),
+				'add_new_item'  => __( 'Add New Case Study', 'opd-headless' ),
+				'edit_item'     => __( 'Edit Case Study', 'opd-headless' ),
+				'all_items'     => __( 'All Case Studies', 'opd-headless' ),
+			),
+			'public'       => true,
+			'has_archive'  => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'menu_position' => 21,
+			'menu_icon'    => 'dashicons-portfolio',
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
+			'show_in_rest' => true,
+			'rest_base'    => 'case_study',
+			'rewrite'      => array( 'slug' => 'case-study', 'with_front' => false ),
+		)
+	);
+
+	register_taxonomy(
+		'product_category',
+		array( 'product' ),
+		array(
+			'labels'            => array(
+				'name'          => __( 'Display Types', 'opd-headless' ),
+				'singular_name' => __( 'Display Type', 'opd-headless' ),
+				'all_items'     => __( 'All Display Types', 'opd-headless' ),
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_ui'           => true,
+			'show_in_nav_menus' => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rest_base'         => 'product_category',
+			'rewrite'           => array( 'slug' => 'product-category', 'with_front' => false ),
+		)
+	);
+
+	register_taxonomy(
+		'industry',
+		array( 'product' ),
+		array(
+			'labels'            => array(
+				'name'          => __( 'Industries', 'opd-headless' ),
+				'singular_name' => __( 'Industry', 'opd-headless' ),
+				'all_items'     => __( 'All Industries', 'opd-headless' ),
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_ui'           => true,
+			'show_in_nav_menus' => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rest_base'         => 'industry',
+			'rewrite'           => array( 'slug' => 'industry', 'with_front' => false ),
+		)
+	);
+}
+
+/**
+ * REST already exposes term IDs. Add flat slug arrays as well, because the
+ * Astro catalogue keys its filters by slug and should not need a second
+ * request per product to resolve them.
+ */
+add_action( 'rest_api_init', 'opd_headless_register_rest_fields' );
+
+function opd_headless_register_rest_fields() {
+	$fields = array(
+		'product_category_slugs' => 'product_category',
+		'industry_slugs'         => 'industry',
+	);
+
+	foreach ( $fields as $rest_field => $taxonomy ) {
+		register_rest_field(
+			'product',
+			$rest_field,
+			array(
+				'get_callback' => function ( $object ) use ( $taxonomy ) {
+					$terms = get_the_terms( $object['id'], $taxonomy );
+					if ( is_wp_error( $terms ) || empty( $terms ) ) {
+						return array();
+					}
+					return array_values( wp_list_pluck( $terms, 'slug' ) );
+				},
+				'schema'       => array(
+					'description' => __( 'Term slugs attached to this product.', 'opd-headless' ),
+					'type'        => 'array',
+					'items'       => array( 'type' => 'string' ),
+					'context'     => array( 'view', 'edit' ),
+				),
+			)
+		);
+	}
+}
