@@ -43,9 +43,9 @@ const defineProduct = (
 
 export const products: Product[] = [
   defineProduct({
-    name: "Custom Lockable Acrylic Lighter Display Case Featuring 5 Clear Tray Shelves Black Acrylic Panels Printed Header and a Key Lock",
-    // Pinned: the title was rewritten but the published URL must not change
-    slug: "wholesale-lockable-acrylic-lighter-display-case-custom-black-clear-commercial-cabinet",
+    name: "Custom Acrylic Lighter Display Cabinet for Smoke Shops and Convenience Stores",
+    // Pinned: a short URL trimmed from the title, so links stay stable if the title is edited
+    slug: "custom-acrylic-lighter-display-cabinet-smoke-shops-convenience-stores",
     // v3 copy: product-first wording for buyers searching for a lighter display cabinet
     title:
       "Custom Acrylic Lighter Display Cabinet for Smoke Shops and Convenience Stores",
@@ -166,8 +166,8 @@ export const products: Product[] = [
   }),
   defineProduct({
     name: "Custom Black PVC Hot Sauce Floor Display Stand with Flame Header",
-    // Pinned: the v3 H1 replaced the old title but the published URL must not change
-    slug: "wholesale-4-tier-acrylic-floor-display-stand-with-backlit-header-custom-retail-merchandiser",
+    // Pinned: a short URL trimmed from the title, so links stay stable if the title is edited
+    slug: "custom-3-tier-black-pvc-hot-sauce-floor-display-stand-flame-header",
     // v3 copy: product-first wording for buyers searching for a hot sauce display
     title: "Custom 3 Tier Black PVC Hot Sauce Floor Display Stand With Flame Header",
     meta: {
@@ -280,8 +280,8 @@ export const products: Product[] = [
   }),
   defineProduct({
     name: "Custom PVC Foam Board Snack Floor Display Stand with Castors",
-    // Pinned: the v3 H1 replaced the old title but the published URL must not change
-    slug: "wholesale-printed-pvc-foam-board-floor-display-custom-seasonal-promotion-stand",
+    // Pinned: a short URL trimmed from the title, so links stay stable if the title is edited
+    slug: "custom-5-tier-pvc-foam-board-snack-floor-display-stand-castors",
     // v3 copy: product-first wording for buyers searching for a PVC snack display
     title: "Custom 5 Tier PVC Foam Board Snack Floor Display Stand with Castors",
     meta: {
