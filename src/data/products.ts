@@ -279,15 +279,15 @@ export const products: Product[] = [
     ],
   }),
   defineProduct({
-    name: "Wholesale Printed PVC Foam Board Floor Display - Custom Seasonal Promotion Stand",
+    name: "Custom PVC Foam Board Snack Floor Display Stand with Castors",
     // Pinned: the v3 H1 replaced the old title but the published URL must not change
     slug: "wholesale-printed-pvc-foam-board-floor-display-custom-seasonal-promotion-stand",
-    // v3 copy: product-first wording for buyers searching for a PVC floor display
-    title: "Custom Printed PVC Foam Board Floor Display for Seasonal Promotions",
+    // v3 copy: product-first wording for buyers searching for a PVC snack display
+    title: "Custom 5 Tier PVC Foam Board Snack Floor Display Stand with Castors",
     meta: {
-      title: "Custom Printed PVC Floor Display | Wholesale Supplier",
+      title: "Custom PVC Snack Display Stand | Wholesale Supplier",
       description:
-        "Custom printed PVC foam board floor displays for seasonal promotions. Full colour UV print, tool free assembly, flat packed cartons. MOQ 100 sets.",
+        "Custom PVC foam board snack floor displays for chocolate and candy brands. Five stepped trays, printed header, castors. Free 3D design, MOQ 100 sets.",
     },
     categorySlug: "pvc-foam-board-displays",
     categoryName: "PVC Foam Board Displays",
@@ -297,19 +297,19 @@ export const products: Product[] = [
       "trade-show-office-displays",
     ],
     description:
-      "This is a printed PVC foam board floor display for seasonal promotions. Three shelves and a printed header carry your campaign from the aisle. The body is 15 mm PVC foam board with a UV top coat, so the print stays sharp. It folds flat and assembles without tools. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
+      "This is a five tier PVC foam board snack display stand for chocolate and candy brands. Two columns of stepped trays hold boxed and bagged snacks. The printed header carries your logo above the aisle. Castors let store staff move the stand for restocking. We print your artwork on the board and set the tray size from your pack sizes. A sample is ready in 2 days.",
     overview:
-      "A printed PVC foam board floor display for seasonal promotions, launches and retail rollouts where the graphic changes with the campaign. The structure is built around a folded double-wall base and slot-and-tab joints: it assembles without tools, stays rigid through weekly restocking, and nests flat so freight does not eat the promotion budget. Body and shelves are 15 mm PVC foam board with a UV top coat and sealed edges, printed direct to board with a matte laminate where hands and cleaning cloths land. Specified for food and beverage, household and beauty promotions in supermarkets, drugstores and club formats.",
+      "A five tier PVC foam board floor display for chocolate and candy brands. Two columns of stepped trays step back as they rise, so every row stays visible from the aisle. A cut header carries the brand logo above the shelf line, and four castors let staff pull the stand out to refill it. The top tray is wide and deep for gift boxes; the lower trays split into separate cells. Wavy side panels are cut to match the campaign. Tray sizes and the header shape follow your pack sizes and the drawing, and the board resists moisture in warm stores.",
     specs: [
-      "Size: Custom — sample shown 1,200 H × 600 W × 350 D mm",
-      "Build: 15 mm PVC foam board, sealed edges, folded double-wall base, slot-and-tab joints",
-      "Print: Full-colour UV flatbed direct to board, matte laminate on shelf fronts and header",
-      "Shelves: Three, on through-cut slots; positions set on the drawing",
-      "Options: Castors, shelf dividers, printed header, pallet display kit",
-      "Design: Free 3D render and print layout, revised until signed",
+      "Size: Custom — set from your pack sizes and the space in store",
+      "Build: Five stepped trays in two columns, four castors on the base",
+      "Material: PVC foam board, moisture resistant, sealed edges",
+      "Header: Cut to any shape, printed with your artwork",
+      "Print: UV print on the header, side panels and trays",
+      "Design: Free 3D render from your pack sizes, revised until signed",
       "MOQ: 100 sets per design",
       "Lead time: Sample 2 days, bulk 12–15 days after approval",
-      "Packing & delivery: Flat-packed, 10 units per carton; warehouse, stores or mall docks; FOB, CIF or DDP",
+      "Packing & delivery: Flat-packed cartons; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
       {
@@ -332,53 +332,53 @@ export const products: Product[] = [
     featured: true,
     // v3 per-product copy: plain, product-first sentences for machine translation
     highlights: [
-      { title: "Full Colour UV Print" },
-      { title: "Three Printed Shelves" },
-      { title: "Tool Free Assembly" },
-      { title: "Flat Packed Cartons" },
+      { title: "5 Stepped Trays" },
+      { title: "Printed Brand Header" },
+      { title: "Castors For Restocking" },
+      { title: "PVC Foam Board" },
     ],
     features: [
       {
-        title: "Print Straight To Board",
+        title: "Stepped Double Columns",
         description:
-          "We print your artwork direct to the board with UV ink. A matte laminate sits on shelf fronts and the header, where hands and cloths land. Colours stay sharp through a full promotion.",
+          "Two columns of trays step back as they rise, so every row stays visible. Boxed and bagged snacks sit in separate trays. We size each tray from your pack sizes.",
       },
       {
-        title: "Assembles Without Tools",
+        title: "Printed Brand Header",
         description:
-          "A folded double wall base and slot and tab joints hold the stand together. Store staff build it in minutes. It stays rigid through weekly restocking.",
+          "A cut header sits on top and carries your logo above the shelf line. We print it with your artwork, cut to any shape. Wavy side panels can be cut to match the campaign.",
       },
       {
-        title: "Flat Packed Freight",
+        title: "Castors For Restocking",
         description:
-          "Ten units fit in one carton with the shelves nested in the base. That cuts freight per unit, which matters when the campaign ships to many stores.",
+          "Four castors let staff pull the stand out to refill it, then push it back. That matters where the aisle is narrow. Locking castors are available on request.",
       },
       {
-        title: "Printed For Each Campaign",
+        title: "Built For Snack Weight",
         description:
-          "The graphic is printed per order, so next season uses new artwork on the same structure. We keep your cutting file and change only the print.",
+          "PVC foam board holds its shape with boxed chocolate and bagged candy on every tray. The board resists moisture, which helps in warm stores. Edges are sealed, so the print stays neat.",
       },
     ],
     faqs: [
       {
-        question: "What is this display made of?",
+        question: "What can this snack display stand hold?",
         answer:
-          "It is 15 mm PVC foam board with a UV top coat and sealed edges. The print is UV flatbed, direct to board.",
+          "Boxed chocolate, bagged candy, wafer packs and gift boxes. Each tray is sized from your pack sizes.",
       },
       {
-        question: "Can the print change each season?",
+        question: "Does it come with castors?",
         answer:
-          "Yes. We print per order, so you can run new artwork on the same structure.",
+          "Yes, four castors come as standard. Locking castors are available if your stores ask for them.",
       },
       {
-        question: "Does it need tools to assemble?",
+        question: "Can you print our logo on the header?",
         answer:
-          "No. A folded double wall base and slot and tab joints hold it together.",
+          "Yes. Send your artwork and Pantone colours. We print the header and side panels.",
       },
       {
-        question: "How many fit in a carton?",
+        question: "How many trays does it have?",
         answer:
-          "Ten units per carton, with the shelves nested in the base. Pallets are optional.",
+          "The sample shows five tiers in two columns. We can change the count and the tray size on the drawing.",
       },
       {
         question: "What is the minimum order?",
