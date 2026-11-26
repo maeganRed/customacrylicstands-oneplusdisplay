@@ -5,8 +5,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import PageHeader from "../components/PageHeader.tsx";
+import InquiryForm from "../components/InquiryForm.tsx";
 import { contactForm, contactPanel } from "../data/contact";
-import { inquiryForm, quantitySelect } from "../data/inquiry";
 import { images } from "../data/images";
 import { site } from "../data/site";
 ---
@@ -46,135 +46,9 @@ import { site } from "../data/site";
                 {contactForm.subtitle}
               </p>
             </div>
-            <form
-              action={`mailto:${site.contact.email}`}
-              method="post"
-              enctype="text/plain"
-              class="space-y-5 px-6 py-6 md:px-8 md:py-7 opd-form-compact"
-            >
-              <div class="grid gap-5 md:grid-cols-2">
-                <div>
-                  <label class="form-label" for="contact-name">
-                    {contactForm.nameLabel} <span class="text-primary-600">*</span>
-                  </label>
-                  <input
-                    class="form-input"
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    placeholder={inquiryForm.nameHint}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label class="form-label" for="contact-email">
-                    {contactForm.emailLabel} <span class="text-primary-600">*</span>
-                  </label>
-                  <input
-                    class="form-input"
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder={inquiryForm.emailHint}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label class="form-label" for="company">
-                  {contactForm.companyLabel} <span class="text-primary-600">*</span>
-                </label>
-                <input
-                  class="form-input"
-                  id="company"
-                  name="company"
-                  type="text"
-                  autocomplete="organization"
-                  placeholder={inquiryForm.companyHint}
-                  required
-                />
-              </div>
-
-              <div>
-                <label class="form-label" for="quantity">
-                  {contactForm.quantityLabel} <span class="text-primary-600">*</span>
-                </label>
-                <select class="form-select" id="quantity" name="quantity" required>
-                  <option value="" selected disabled>{contactForm.quantityPlaceholder}</option>
-                  {quantitySelect.options.map((option) => <option value={option}>{option}</option>)}
-                </select>
-              </div>
-
-              <div class="rounded-xs bg-primary-50 p-3.5">
-                <label
-                  class="flex items-start gap-3 text-[15px] leading-relaxed text-gray-700"
-                  for="moq"
-                >
-                  <input
-                    class="mt-0.5 h-4 w-4 shrink-0 accent-primary-600"
-                    id="moq"
-                    name="moq"
-                    type="checkbox"
-                    required
-                  />
-                  <span>
-                    {contactForm.moqLabel} <span class="text-primary-600">*</span>
-                  </span>
-                </label>
-              </div>
-
-              <div>
-                <label class="form-label" for="requirements">
-                  {contactForm.messageLabel} <span class="text-primary-600">*</span>
-                </label>
-                <textarea
-                  class="form-textarea"
-                  id="requirements"
-                  name="requirements"
-                  rows="5"
-                  placeholder={inquiryForm.requirementsHint}
-                  required></textarea>
-              </div>
-
-              <div>
-                <label class="form-label" for="contact-files">
-                  {inquiryForm.uploadLabel}
-                  <span class="font-normal text-gray-600">({inquiryForm.uploadNote})</span>
-                </label>
-                <input
-                  class="form-input file:mr-3 file:rounded-xs file:border-0 file:bg-primary-50 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-primary-700"
-                  id="contact-files"
-                  name="files"
-                  type="file"
-                  accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.psd,.dwg,.dxf,.step,.stp"
-                />
-                <p class="mt-1.5 text-[14px] leading-relaxed text-gray-600">
-                  {inquiryForm.uploadHint}
-                </p>
-              </div>
-
-              <p class="rounded-xs bg-primary-50 p-3.5 text-[14px] leading-relaxed text-gray-600">
-                Submitting opens your email client with the details above filled in.
-                If it does not open, send the same details to
-                <a
-                  class="font-semibold text-primary-700 underline"
-                  href={`mailto:${site.contact.email}`}
-                >
-                  {site.contact.email}
-                </a> or message us on WhatsApp — a 3D render and a quote come back in
-                24 hours.
-              </p>
-
-              <button type="submit" class="btn-primary min-h-[3.25rem] w-full">
-                {contactForm.submit}
-              </button>
-
-              <p class="text-[14px] leading-relaxed text-gray-600">{inquiryForm.privacy}</p>
-            </form>
+            <div class="px-6 py-6 md:px-8 md:py-7">
+              <InquiryForm client:load idPrefix="ct" />
+            </div>
           </div>
 
           <aside class="order-2 space-y-8 lg:order-1">
