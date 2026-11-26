@@ -58,7 +58,7 @@ export default function CategorySidebar({ activeSlug }: CategorySidebarProps) {
             key={group.key}
             name="category-groups"
             open={isOpen}
-            className={`group/acc ${index > 0 ? "mt-3" : ""}`}
+            className={`faq-item group/acc ${index > 0 ? "mt-3" : ""}`}
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xs bg-primary-600 px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 [&::-webkit-details-marker]:hidden">
               <span>{group.label}</span>
@@ -68,24 +68,28 @@ export default function CategorySidebar({ activeSlug }: CategorySidebarProps) {
               />
             </summary>
 
-            <ul className="divide-y divide-gray-100 bg-white">
-              {group.items.map((category) => {
-                const isActive = category.slug === activeSlug;
+            <div className="faq-answer">
+              <div className="faq-answer-inner">
+                <ul className="divide-y divide-gray-100 bg-white">
+                  {group.items.map((category) => {
+                    const isActive = category.slug === activeSlug;
 
-                return (
-                  <li key={category.slug}>
-                    <a
-                      href={categoryHref(category)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`${baseRow} ${isActive ? activeRow : idleRow}`}
-                    >
-                      <span className="leading-snug">{category.name}</span>
-                      <span className="text-xs text-gray-400">{category.count}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+                    return (
+                      <li key={category.slug}>
+                        <a
+                          href={categoryHref(category)}
+                          aria-current={isActive ? "page" : undefined}
+                          className={`${baseRow} ${isActive ? activeRow : idleRow}`}
+                        >
+                          <span className="leading-snug">{category.name}</span>
+                          <span className="text-xs text-gray-400">{category.count}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
           </details>
         );
       })}

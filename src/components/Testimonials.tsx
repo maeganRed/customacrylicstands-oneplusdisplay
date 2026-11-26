@@ -51,7 +51,6 @@ export default function Testimonials({
         {items.map((item, index) => (
           <li
             key={`testimonial-${index}`}
-            data-reveal
             className={`card flex flex-col p-6 ${CARD_WIDTH}`}
           >
             <div className="mb-4 flex items-center justify-between gap-3">

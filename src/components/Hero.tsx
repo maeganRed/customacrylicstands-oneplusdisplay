@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import type { Options, Splide as SplideCore } from "@splidejs/splide";
@@ -13,7 +14,8 @@ interface HeroProps {
   ctaNote?: string;
 }
 
-/** Fade cross-slides, with a single autoplay timer owned by Splide. */
+/** Fade cross-slides, with a single autoplay timer owned by Splide. Fade does
+ *  not support dragging, so phones get a short touch handler below instead. */
 const options: Options = {
   type: "fade",
   autoplay: true,
@@ -28,6 +30,9 @@ const options: Options = {
   rewind: true,
 };
 
+/** Minimum horizontal finger travel that counts as a slide change */
+const SWIPE_PX = 50;
+
 /**
  * Home page hero carousel: three full-screen photo themes with one centred
  * column of copy each. Splide owns the fade, the autoplay and the progress
@@ -41,12 +46,43 @@ export default function Hero({
 }: HeroProps) {
   const splide = useRef<SplideCore | null>(null);
   const dots = useRef<HTMLDivElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const [active, setActive] = useState(0);
   const total = slides.length;
 
+  /* Splide's fade type cannot drag. A finger swipe still changes slides:
+     vertical gestures are left to the browser (touch-pan-y), and a swipe
+     swallows the click that would otherwise follow on the CTA underneath. */
+  const onTouchStart = (event: ReactTouchEvent) => {
+    const point = event.touches[0];
+    if (point) touchStart.current = { x: point.clientX, y: point.clientY };
+  };
+  const onTouchEnd = (event: ReactTouchEvent) => {
+    const start = touchStart.current;
+    const point = event.changedTouches[0];
+    touchStart.current = null;
+    if (!start || !point) return;
+    const dx = point.clientX - start.x;
+    const dy = point.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    swiped.current = true;
+    window.setTimeout(() => { swiped.current = false; }, 400);
+    splide.current?.go(dx < 0 ? ">" : "<");
+  };
+  const onClickCapture = (event: ReactMouseEvent) => {
+    if (!swiped.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    swiped.current = false;
+  };
+
   return (
     <section
-      className="relative flex min-h-[calc(100svh-64px)] flex-col overflow-hidden bg-navy-950 pb-16 md:min-h-[calc(100svh-100px)]"
+      className="relative flex min-h-[calc(100svh-64px)] touch-pan-y flex-col overflow-hidden bg-navy-950 pb-16 md:min-h-[calc(100svh-100px)]"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onClickCapture={onClickCapture}
       aria-roledescription="carousel"
       aria-label="One Plus Display"
     >
