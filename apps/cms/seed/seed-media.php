@@ -99,9 +99,9 @@ foreach ( $iterator as $file ) {
 	if ( ! in_array( $ext, $allowed, true ) ) {
 		continue;
 	}
-	/* Flat brand-tint placeholders are not photography; the duplicate
-	   `- 副本` file is a stray copy of an imported render. */
-	if ( 0 === strpos( $relative, 'placeholders/' ) || false !== strpos( $relative, '副本' ) ) {
+	/* Flat brand-tint placeholders are not photography; `- 副本` and `.bak.`
+	   files are stray copies of imported renders. */
+	if ( 0 === strpos( $relative, 'placeholders/' ) || false !== strpos( $relative, '副本' ) || false !== strpos( $relative, '.bak.' ) ) {
 		$skipped += 1;
 		continue;
 	}

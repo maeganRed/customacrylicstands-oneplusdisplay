@@ -137,3 +137,14 @@ SCRIPT
 `src/lib/cms.ts` 现在通过 `/wp/v2/media?include=...` 解析附件 URL，优先使用 WP 图片，
 拿不到才回退 `src/data/images.ts`。图片的域名来自 WP REST 的 `source_url`，不会写死在本项目里；
 线上换 WP 域名只需改 WP 的站点地址。后台换图 → revalidate（或等 45 秒）→ 站点跟着变。
+
+## 8. 后台「查看 Astro 站点」链接
+
+后台管理栏的「查看站点」下方有一个「查看 Astro 站点」链接（新标签页打开）。
+地址默认 `http://localhost:4321/`；线上请在 `wp-config.php` 配置：
+
+```php
+define( 'OPD_ASTRO_SITE_URL', 'https://www.customacrylicstands.com/' );
+```
+
+常量未配置时自动使用默认值，不需要改插件代码。

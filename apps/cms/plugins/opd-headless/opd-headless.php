@@ -23,3 +23,4 @@ require_once OPD_HEADLESS_DIR . 'inc/content-types.php';
 require_once OPD_HEADLESS_DIR . 'inc/meta.php';
 require_once OPD_HEADLESS_DIR . 'inc/metaboxes.php';
 require_once OPD_HEADLESS_DIR . 'inc/revalidate.php';
+require_once OPD_HEADLESS_DIR . 'inc/admin-bar.php';
