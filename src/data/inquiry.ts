@@ -15,7 +15,7 @@ export const inquiryForm = {
   nameHint: "e.g. Sarah Mitchell",
   companyHint: "e.g. Bluepeak Foods",
   emailHint: "you@company.com",
-  phoneHint: "+1 415 555 0132",
+  phoneHint: "e.g. +1 415 555 0132",
   qtyHint: "e.g. 100 sets",
   countryHint: "Los Angeles, US",
   requirementsHint:

@@ -356,6 +356,24 @@
   .iti {
     width: 100%;
   }
+
+  /* Compact inquiry forms: 14px controls and labels on desktop so the
+     example placeholders fit; below 640px keep 16px because iOS Safari
+     zooms the page when a focused input is under 16px. Line heights keep
+     the 50px control height and the label rhythm unchanged. */
+  @media (min-width: 640px) {
+    .opd-form-compact .form-input,
+    .opd-form-compact .form-select,
+    .opd-form-compact .form-textarea {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .opd-form-compact .form-label {
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
 }
 
 /* ProductGallery: Splide's own theme is unlayered, so its arrows and dots are

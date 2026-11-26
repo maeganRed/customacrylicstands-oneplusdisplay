@@ -310,7 +310,7 @@ export default function InquiryDialog() {
                       </div>
                     </div>
                   ) : (
-                    <form className="space-y-3.5" onSubmit={handleSubmit}>
+                    <form className="space-y-3.5 opd-form-compact" onSubmit={handleSubmit}>
                       {product && (
                         <p className="border-l-2 border-primary-600 bg-primary-50 px-3 py-2 text-sm leading-snug text-gray-700">
                           {inquiryForm.productLabel}{" "}
