@@ -14,10 +14,10 @@ export const inquiryForm = {
    */
   nameHint: "e.g. Sarah Mitchell",
   companyHint: "e.g. Bluepeak Foods",
-  emailHint: "e.g. sarah@bluepeakfoods.com",
-  phoneHint: "e.g. +1 415 555 0132",
+  emailHint: "you@company.com",
+  phoneHint: "+1 415 555 0132",
   qtyHint: "e.g. 100 sets",
-  countryHint: "e.g. United States / Los Angeles",
+  countryHint: "Los Angeles, US",
   requirementsHint:
     "e.g. 5 oz glass bottles, three tiers, 24 per shelf. 150 sets, printed header, DDP to Los Angeles.",
   uploadLabel: "Upload drawings / reference images",
