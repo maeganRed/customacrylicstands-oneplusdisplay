@@ -1,0 +1,71 @@
+{
+  "products": [
+    {
+      "slug": "custom-acrylic-lighter-display-cabinet-smoke-shops-convenience-stores",
+      "images": [
+        "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1.webp",
+        "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 2.webp",
+        "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 3.webp",
+        "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 4.webp"
+      ]
+    },
+    {
+      "slug": "custom-3-tier-black-pvc-hot-sauce-floor-display-stand-flame-header",
+      "images": [
+        "Floor-Standing Displays.webp",
+        "LED & Lighted Displays.webp",
+        "Pegboard & Hook Displays.webp",
+        "Custom Acrylic Displays.webp"
+      ]
+    },
+    {
+      "slug": "custom-5-tier-pvc-foam-board-snack-floor-display-stand-castors",
+      "images": [
+        "PVC Foam Board Displays.webp",
+        "PVC Foam Board Displays.webp",
+        "Floor-Standing Displays.webp",
+        "Countertop Displays.webp"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "us-consumer-electronics-4-tier-acrylic",
+      "image": "LED & Lighted Displays.webp"
+    },
+    {
+      "slug": "germany-drugstore-pvc-shelf-unit",
+      "image": "Floor-Standing Displays.webp"
+    },
+    {
+      "slug": "australia-liquor-lockable-acrylic-case",
+      "image": "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1.webp"
+    },
+    {
+      "slug": "us-cosmetics-countertop-testers",
+      "image": "Countertop Displays.webp"
+    },
+    {
+      "slug": "middle-east-supermarket-end-cap",
+      "image": "PVC Foam Board Displays.webp"
+    },
+    {
+      "slug": "europe-collectibles-display-case",
+      "image": "Collectible & Toy Display Cases.webp"
+    }
+  ],
+  "news": [
+    {
+      "slug": "acrylic-or-pvc-foam-board-display-stand",
+      "image": "about/factory-equipment-craft.webp"
+    },
+    {
+      "slug": "moq-samples-and-lead-times",
+      "image": "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 2.webp"
+    },
+    {
+      "slug": "export-packing-container-load-rate",
+      "image": "about/factory-sample-room.webp"
+    }
+  ]
+}

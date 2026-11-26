@@ -96,20 +96,76 @@
 		renumber( block );
 	}
 
+	function galleryThumbUrl( id ) {
+		if ( ! window.wp || ! wp.media || ! wp.media.attachment ) {
+			return '';
+		}
+		var attachment = wp.media.attachment( id );
+		var sizes = attachment.get( 'sizes' ) || {};
+		if ( sizes.thumbnail && sizes.thumbnail.url ) {
+			return sizes.thumbnail.url;
+		}
+		return attachment.get( 'url' ) || '';
+	}
+
+	function makeGalleryItem( id, thumbUrl ) {
+		var item = document.createElement( 'div' );
+		item.className = 'opd-gallery-item';
+		item.setAttribute( 'data-id', String( id ) );
+
+		var img = document.createElement( 'img' );
+		img.className = 'opd-gallery-thumb';
+		img.src = thumbUrl || '';
+		img.alt = String( id );
+		item.appendChild( img );
+
+		var up = document.createElement( 'button' );
+		up.type = 'button';
+		up.className = 'opd-gallery-move';
+		up.setAttribute( 'data-dir', 'up' );
+		up.title = 'Move up';
+		up.textContent = '\u2191';
+		item.appendChild( up );
+
+		var down = document.createElement( 'button' );
+		down.type = 'button';
+		down.className = 'opd-gallery-move';
+		down.setAttribute( 'data-dir', 'down' );
+		down.title = 'Move down';
+		down.textContent = '\u2193';
+		item.appendChild( down );
+
+		var remove = document.createElement( 'button' );
+		remove.type = 'button';
+		remove.className = 'opd-gallery-remove';
+		remove.title = 'Remove';
+		remove.textContent = '\u00d7';
+		item.appendChild( remove );
+
+		return item;
+	}
+
+	function syncGalleryInput( container ) {
+		var field = container.closest( '.opd-field' );
+		var input = field ? field.querySelector( '.opd-gallery-input' ) : null;
+		if ( ! input ) {
+			return;
+		}
+		var ids = [].map.call( container.querySelectorAll( '.opd-gallery-item' ), function ( item ) {
+			return parseInt( item.getAttribute( 'data-id' ), 10 );
+		} );
+		input.value = ids.join( ',' );
+	}
+
 	function renderThumbs( container, ids ) {
 		if ( ! container ) {
 			return;
 		}
 		container.innerHTML = '';
 		ids.forEach( function ( id ) {
-			var img = document.createElement( 'img' );
-			img.src = window.wp && wp.media && wp.media.attachment
-				? ( wp.media.attachment( id ).get( 'url' ) || '' )
-				: '';
-			img.alt = String( id );
-			img.title = String( id );
-			container.appendChild( img );
+			container.appendChild( makeGalleryItem( id, galleryThumbUrl( id ) ) );
 		} );
+		syncGalleryInput( container );
 	}
 
 	document.addEventListener( 'input', function ( event ) {
@@ -133,10 +189,35 @@
 			return;
 		}
 
+		var galleryRemove = target.closest( '.opd-gallery-remove' );
+		if ( galleryRemove ) {
+			var item = galleryRemove.closest( '.opd-gallery-item' );
+			var thumbsHost = item.parentNode;
+			thumbsHost.removeChild( item );
+			syncGalleryInput( thumbsHost );
+			return;
+		}
+
+		var galleryMove = target.closest( '.opd-gallery-move' );
+		if ( galleryMove ) {
+			var moved = galleryMove.closest( '.opd-gallery-item' );
+			var sibling = galleryMove.getAttribute( 'data-dir' ) === 'up'
+				? moved.previousElementSibling
+				: moved.nextElementSibling;
+			if ( sibling ) {
+				if ( galleryMove.getAttribute( 'data-dir' ) === 'up' ) {
+					moved.parentNode.insertBefore( moved, sibling );
+				} else {
+					moved.parentNode.insertBefore( sibling, moved );
+				}
+				syncGalleryInput( moved.parentNode );
+			}
+			return;
+		}
+
 		var pick = target.closest( '.opd-gallery-pick' );
 		if ( pick ) {
 			var field = pick.closest( '.opd-field' );
-			var input = field.querySelector( '.opd-gallery-input' );
 			var thumbs = field.querySelector( '.opd-gallery-thumbs' );
 
 			if ( ! window.wp || ! wp.media ) {
@@ -150,10 +231,17 @@
 			} );
 
 			frame.on( 'select', function () {
-				var ids = frame.state().get( 'selection' ).map( function ( attachment ) {
-					return attachment.toJSON().id;
+				var selected = frame.state().get( 'selection' ).map( function ( attachment ) {
+					return attachment.toJSON();
 				} );
-				input.value = ids.join( ',' );
+				var seen = {};
+				var ids = [];
+				selected.forEach( function ( attachment ) {
+					if ( ! seen[ attachment.id ] ) {
+						seen[ attachment.id ] = true;
+						ids.push( attachment.id );
+					}
+				} );
 				renderThumbs( thumbs, ids );
 			} );
 
@@ -162,18 +250,11 @@
 	} );
 
 	function initGallery() {
-		var inputs = document.querySelectorAll( '.opd-gallery-input' );
-		for ( var i = 0; i < inputs.length; i += 1 ) {
-			var value = ( inputs[ i ].value || '' ).trim();
-			if ( ! value ) {
-				continue;
-			}
-			renderThumbs(
-				inputs[ i ].parentNode.querySelector( '.opd-gallery-thumbs' ),
-				value.split( ',' ).map( function ( id ) {
-					return parseInt( id, 10 );
-				} )
-			);
+		/* Thumbnails are rendered server-side from the saved IDs. Keep the
+		   hidden field in sync with that DOM order on load. */
+		var containers = document.querySelectorAll( '.opd-gallery-thumbs' );
+		for ( var i = 0; i < containers.length; i += 1 ) {
+			syncGalleryInput( containers[ i ] );
 		}
 	}
 

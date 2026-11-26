@@ -70,7 +70,15 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	wp_nonce_field( 'opd_headless_save', 'opd_headless_nonce' );
 
 	if ( 'media' === $group ) {
-		echo '<p class="opd-hint">' . esc_html__( '特色图请在右侧“Featured image”面板设置。', 'opd-headless' ) . '</p>';
+		echo '<div class="opd-featured-preview">';
+		echo '<span class="opd-label">' . esc_html__( '特色图', 'opd-headless' ) . '</span>';
+		if ( has_post_thumbnail( $post ) ) {
+			echo get_the_post_thumbnail( $post, 'thumbnail', array( 'class' => 'opd-featured-thumb' ) );
+			echo '<p class="opd-hint">' . esc_html__( '在右侧“Featured image”面板更换。', 'opd-headless' ) . '</p>';
+		} else {
+			echo '<p class="opd-hint">' . esc_html__( '尚未设置：请在右侧“Featured image”面板设置。', 'opd-headless' ) . '</p>';
+		}
+		echo '</div>';
 	}
 
 	foreach ( $fields as $key => $def ) {
@@ -91,10 +99,21 @@ function opd_headless_render_field( $key, $def, $value ) {
 	if ( 'repeatable' === $def['control'] ) {
 		opd_headless_render_repeatable( $key, $def, $value );
 	} elseif ( 'gallery' === $def['control'] ) {
-		$ids = is_array( $value ) ? implode( ',', array_map( 'intval', $value ) ) : '';
-		echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="opd_fields[' . esc_attr( $key ) . ']" value="' . esc_attr( $ids ) . '" class="opd-gallery-input" />';
+		$ids      = is_array( $value ) ? array_values( array_map( 'intval', $value ) ) : array();
+		$id_list  = implode( ',', $ids );
+		echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="opd_fields[' . esc_attr( $key ) . ']" value="' . esc_attr( $id_list ) . '" class="opd-gallery-input" />';
 		echo '<button type="button" class="button opd-gallery-pick">' . esc_html__( '选择图片', 'opd-headless' ) . '</button>';
-		echo '<div class="opd-gallery-thumbs"></div>';
+		echo '<div class="opd-gallery-thumbs">';
+		foreach ( $ids as $attachment_id ) {
+			$thumb = wp_get_attachment_image( $attachment_id, 'thumbnail', false, array( 'class' => 'opd-gallery-thumb' ) );
+			echo '<div class="opd-gallery-item" data-id="' . (int) $attachment_id . '">';
+			echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is escaped.
+			echo '<button type="button" class="opd-gallery-move" data-dir="up" title="' . esc_attr__( 'Move up', 'opd-headless' ) . '">&uarr;</button>';
+			echo '<button type="button" class="opd-gallery-move" data-dir="down" title="' . esc_attr__( 'Move down', 'opd-headless' ) . '">&darr;</button>';
+			echo '<button type="button" class="opd-gallery-remove" title="' . esc_attr__( 'Remove', 'opd-headless' ) . '">&times;</button>';
+			echo '</div>';
+		}
+		echo '</div>';
 	} elseif ( 'product_multi' === $def['control'] ) {
 		$selected = is_array( $value ) ? array_map( 'intval', $value ) : array();
 		echo '<select id="' . esc_attr( $id ) . '" name="opd_fields[' . esc_attr( $key ) . '][]" multiple size="8" class="opd-product-select">';

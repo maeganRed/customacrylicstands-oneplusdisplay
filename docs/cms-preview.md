@@ -111,3 +111,29 @@ HOST=0.0.0.0 PORT=4321 node ./dist/server/entry.mjs
 - `specGroups`（规格分组标题）没有 WP 字段，前端继续渲染平铺规格表。
 - 文章正文从 `post_content` 的 h2/p/li 解析成 `ContentSection[]`；
   新闻继续用区块编辑器，新增复杂区块时需要扩展 `htmlToSections`。
+
+## 7. 图片由 WordPress 管理
+
+媒体库通过 `apps/cms/seed/seed-media.php` 从 `public/images/` 导入（可重复执行）：
+
+```sh
+wsl -d Ubuntu-22.04 -u root -- bash -s <<'SCRIPT'
+wp --path=/var/www/opd-wp --allow-root eval-file \
+  "/mnt/c/Users/Administrator/WorkBuddy/Headless WordPress + Astro/apps/cms/seed/seed-media.php"
+SCRIPT
+```
+
+- 每个附件存 `_opd_source_path`（相对 `public/images/` 的路径），重跑时按它跳过，不产生重复。
+- `placeholders/` 占位图、`.psd` 与 `- 副本.webp` 会跳过；SVG 通过插件的 `upload_mimes` 过滤器放行。
+- 原路径 → 附件 ID / URL 的对照表在 `apps/cms/seed/media-map.json`。
+- 本机 PHP 用 **Imagick**（`WP_Image_Editor_Imagick`），WebP 缩略图正常生成并验证 200。
+- 生成对照数据的脚本：`node apps/cms/seed/generate-data.mjs`（从 `src/data/*.ts` 导出
+  `data/image-refs.json`，记录每个产品/案例/新闻应挂的图片）。
+
+产品特色图 + 图库、案例/新闻特色图都由该脚本按 `image-refs.json` 挂好，同样幂等。
+产品编辑页的「C. 媒体」显示特色图与图库缩略图，图库每项有 ↑ / ↓ 排序与 × 删除按钮，
+保存后写回 `opd_gallery`（附件 ID 数组）。媒体库列表是正常缩略图网格。
+
+`src/lib/cms.ts` 现在通过 `/wp/v2/media?include=...` 解析附件 URL，优先使用 WP 图片，
+拿不到才回退 `src/data/images.ts`。图片的域名来自 WP REST 的 `source_url`，不会写死在本项目里；
+线上换 WP 域名只需改 WP 的站点地址。后台换图 → revalidate（或等 45 秒）→ 站点跟着变。

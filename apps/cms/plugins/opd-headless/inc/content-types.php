@@ -140,18 +140,39 @@ function opd_headless_register_rest_fields() {
 }
 
 /**
- * Products and case studies keep the classic editor: almost all of their
- * content lives in the metaboxes, and the block canvas only gets in the way.
- * The built-in `post` (news) keeps the block editor for long-form writing.
+ * Every post type uses the classic editor. The block canvas adds nothing for
+ * this site (content lives in metaboxes or plain HTML), and it hides the
+ * metaboxes behind a welcome guide that gets in the editor's way.
  *
  * Only the editor is switched - show_in_rest stays untouched, so the REST
- * API for these post types keeps working.
+ * API for every post type keeps working.
  */
 add_filter( 'use_block_editor_for_post_type', 'opd_headless_use_classic_editor', 10, 2 );
 
 function opd_headless_use_classic_editor( $use_block_editor, $post_type ) {
-	if ( in_array( $post_type, array( 'product', 'case_study' ), true ) ) {
-		return false;
-	}
-	return $use_block_editor;
+	return false;
+}
+
+/* Belt and braces for existing posts: the per-post filter wins over the
+   post-type filter in some admin contexts. */
+add_filter( 'use_block_editor_for_post', '__return_false' );
+
+/* No pointer / guided-tour popups on top of the clean editing screen. */
+add_filter( 'get_user_option_show_wp_pointer_admin_bar', '__return_false' );
+add_action( 'admin_init', 'opd_headless_disable_admin_pointers', 99 );
+
+function opd_headless_disable_admin_pointers() {
+	remove_action( 'admin_enqueue_scripts', 'wp_pointer_scripts' );
+}
+
+/**
+ * The site ships two trusted SVG assets (logo / capability icon). WordPress
+ * disallows SVG uploads by default; permit it for this site's own files so
+ * the media library can own them too. Only administrators can upload anyway.
+ */
+add_filter( 'upload_mimes', 'opd_headless_allow_svg' );
+
+function opd_headless_allow_svg( $mimes ) {
+	$mimes['svg'] = 'image/svg+xml';
+	return $mimes;
 }

@@ -94,6 +94,10 @@ interface WpRendered {
 
 type WpMeta = Record<string, unknown>;
 
+interface WpImageSize {
+  source_url: string;
+}
+
 interface WpEntity {
   id: number;
   slug: string;
@@ -108,7 +112,16 @@ interface WpEntity {
   industry_slugs?: string[];
   name?: string;
   description?: string;
+  featured_media?: number;
+  source_url?: string;
+  media_details?: {
+    source_url?: string;
+    sizes?: Record<string, WpImageSize>;
+  };
 }
+
+/** Attachment ID => image URL/alt, resolved from one /media request. */
+type MediaMap = Map<number, { src: string; alt: string }>;
 
 const str = (value: unknown): string =>
   typeof value === "string" ? value : "";
@@ -120,6 +133,45 @@ const objectArray = (value: unknown): Record<string, unknown>[] =>
   Array.isArray(value)
     ? value.filter((v): v is Record<string, unknown> => typeof v === "object" && v !== null)
     : [];
+
+const intArray = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? value.filter((v): v is number => typeof v === "number").map(Math.round)
+    : [];
+
+/** Fetch attachment URLs once for a batch of posts. */
+async function getMediaMap(ids: number[]): Promise<MediaMap> {
+  const unique = [...new Set(ids.filter((id) => id > 0))];
+  const map: MediaMap = new Map();
+  if (unique.length === 0) return map;
+
+  const rows = await fetchRows(`/wp/v2/media?per_page=100&include=${unique.join(",")}`);
+  if (!rows) return map;
+
+  for (const row of rows) {
+    const sizes = row.media_details?.sizes;
+    const src =
+      sizes?.large?.source_url ??
+      sizes?.medium_large?.source_url ??
+      row.media_details?.source_url ??
+      row.source_url ??
+      "";
+    map.set(row.id, { src, alt: rendered(row.title) || decodeHtml(str(row.description)) });
+  }
+  return map;
+}
+
+/** Prefer WP attachments, fall back to the bundled photos by position. */
+function resolveImages(ids: number[], media: MediaMap, fallback: Product["images"]) {
+  const resolved = ids
+    .map((id) => media.get(id))
+    .filter((image): image is { src: string; alt: string } => Boolean(image && image.src));
+  if (resolved.length === 0) return fallback;
+  return resolved.map((image, index) => ({
+    src: image.src,
+    alt: image.alt || fallback[index]?.alt || "",
+  }));
+}
 
 const metaStr = (meta: WpMeta | undefined, key: string): string => str(meta?.[key]);
 
@@ -168,7 +220,7 @@ function localPost(slug: string): NewsPost | undefined {
  * Mappers
  * ------------------------------------------------------------------------- */
 
-function mapProduct(row: WpEntity, categories: Category[]): Product {
+function mapProduct(row: WpEntity, categories: Category[], media: MediaMap): Product {
   const meta = row.meta;
   const categorySlug = strArray(row.product_category_slugs)[0] ?? "";
   const category = categories.find((c) => c.slug === categorySlug);
@@ -194,7 +246,13 @@ function mapProduct(row: WpEntity, categories: Category[]): Product {
     overview: metaStr(meta, "opd_look"),
     specs: specs.map((spec) => `${spec.label}: ${spec.value}`),
     specNote: metaStr(meta, "opd_spec_note") || undefined,
-    images: localProduct(row.slug)?.images ?? [{ src: images.styleFloorStanding, alt: "" }],
+    images: resolveImages(
+      intArray(row.meta?.opd_gallery).length
+        ? intArray(row.meta?.opd_gallery)
+        : [row.featured_media ?? 0],
+      media,
+      localProduct(row.slug)?.images ?? [{ src: images.styleFloorStanding, alt: "" }],
+    ),
     featured: localProduct(row.slug)?.featured ?? false,
     highlights: strArray(meta?.opd_highlights).map((title) => ({ title })),
     features: objectArray(meta?.opd_features).map((item) => ({
@@ -238,9 +296,15 @@ function textToSections(text: string): ContentSection[] {
     });
 }
 
-function mapCase(row: WpEntity): CaseStudy {
+function mapCase(row: WpEntity, media: MediaMap): CaseStudy {
   const meta = row.meta;
   const local = localCase(row.slug);
+  const mediaIds = intArray(meta?.opd_case_gallery);
+  const resolved = resolveImages(
+    mediaIds.length ? mediaIds : [row.featured_media ?? 0],
+    media,
+    local ? [{ src: local.image, alt: local.alt }] : [{ src: images.caseRetailGermany, alt: "" }],
+  );
   const sections = [
     ...textToSections(metaStr(meta, "opd_case_challenge")),
     ...textToSections(metaStr(meta, "opd_case_work")),
@@ -262,8 +326,8 @@ function mapCase(row: WpEntity): CaseStudy {
     volume: metaStr(meta, "opd_case_volume") || local?.volume || "",
     quote: metaStr(meta, "opd_case_quote") || local?.quote || "",
     quoteBy: metaStr(meta, "opd_case_quote_by") || local?.quoteBy,
-    image: local?.image ?? images.caseRetailGermany,
-    alt: local?.alt ?? "",
+    image: resolved[0]?.src ?? local?.image ?? images.caseRetailGermany,
+    alt: resolved[0]?.alt ?? local?.alt ?? "",
     featured: metaStr(meta, "opd_case_featured") === "1" || (local?.featured ?? false),
     results,
     body: sections,
@@ -296,11 +360,17 @@ function htmlToSections(html: string): ContentSection[] {
 function mapPost(
   row: WpEntity,
   categoryNames: Map<number, string>,
+  media: MediaMap,
 ): NewsPost {
   const meta = row.meta;
   const local = localPost(row.slug);
   const categoryId = row.categories?.[0] ?? 0;
   const readMinutes = metaStr(meta, "opd_news_read_minutes");
+  const cover = resolveImages(
+    [row.featured_media ?? 0],
+    media,
+    local ? [{ src: local.image, alt: local.alt }] : [{ src: images.newsMaterial, alt: "" }],
+  )[0];
   return {
     slug: row.slug,
     title: rendered(row.title),
@@ -308,8 +378,8 @@ function mapPost(
     date: (row.date ?? "").slice(0, 10) || (local?.date ?? ""),
     updated: (row.modified ?? "").slice(0, 10) || local?.updated,
     category: categoryNames.get(categoryId) ?? local?.category ?? "News",
-    image: local?.image ?? images.newsMaterial,
-    alt: local?.alt ?? "",
+    image: cover?.src ?? local?.image ?? images.newsMaterial,
+    alt: cover?.alt ?? local?.alt ?? "",
     author: metaStr(meta, "opd_news_author") || local?.author,
     readMinutes: readMinutes ? Number(readMinutes) : local?.readMinutes,
     body: htmlToSections(str(row.content?.rendered)),
@@ -341,21 +411,33 @@ export async function getCategory(slug: string): Promise<Category | undefined> {
   return categories.find((category) => category.slug === slug);
 }
 
+function productMediaIds(rows: WpEntity[]): number[] {
+  return rows.flatMap((row) => [...intArray(row.meta?.opd_gallery), row.featured_media ?? 0]);
+}
+
+function caseMediaIds(rows: WpEntity[]): number[] {
+  return rows.flatMap((row) => [...intArray(row.meta?.opd_case_gallery), row.featured_media ?? 0]);
+}
+
 export async function getProducts(): Promise<Product[]> {
   const [rows, categories] = await Promise.all([
     fetchRows("/wp/v2/product?per_page=100&orderby=slug&order=asc"),
     getCategories(),
   ]);
   if (!rows) return localProducts;
-  return rows.map((row) => mapProduct(row, categories));
+  const media = await getMediaMap(productMediaIds(rows));
+  return rows.map((row) => mapProduct(row, categories, media));
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
   const rows = await fetchRows(`/wp/v2/product?slug=${encodeURIComponent(slug)}`);
   if (!rows) return localProduct(slug);
   if (rows.length === 0) return undefined;
-  const categories = await getCategories();
-  return mapProduct(rows[0], categories);
+  const [categories, media] = await Promise.all([
+    getCategories(),
+    getMediaMap(productMediaIds(rows)),
+  ]);
+  return mapProduct(rows[0], categories, media);
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
@@ -365,7 +447,8 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   const rows = await fetchRows("/wp/v2/case_study?per_page=100&orderby=slug&order=asc");
   if (!rows) return localCases;
-  return rows.map(mapCase);
+  const media = await getMediaMap(caseMediaIds(rows));
+  return rows.map((row) => mapCase(row, media));
 }
 
 export async function getFeaturedCases(): Promise<CaseStudy[]> {
@@ -376,7 +459,8 @@ export async function getCaseStudy(slug: string): Promise<CaseStudy | undefined>
   const rows = await fetchRows(`/wp/v2/case_study?slug=${encodeURIComponent(slug)}`);
   if (!rows) return localCase(slug);
   if (rows.length === 0) return undefined;
-  return mapCase(rows[0]);
+  const media = await getMediaMap(caseMediaIds(rows));
+  return mapCase(rows[0], media);
 }
 
 export async function getPosts(): Promise<NewsPost[]> {
@@ -389,7 +473,8 @@ export async function getPosts(): Promise<NewsPost[]> {
   for (const category of categories ?? []) {
     names.set(category.id, decodeHtml(category.name ?? ""));
   }
-  return rows.map((row) => mapPost(row, names));
+  const media = await getMediaMap(rows.map((row) => row.featured_media ?? 0));
+  return rows.map((row) => mapPost(row, names, media));
 }
 
 export async function getPost(slug: string): Promise<NewsPost | undefined> {
@@ -401,5 +486,6 @@ export async function getPost(slug: string): Promise<NewsPost | undefined> {
   for (const category of categories ?? []) {
     names.set(category.id, decodeHtml(category.name ?? ""));
   }
-  return mapPost(rows[0], names);
+  const media = await getMediaMap(rows.map((row) => row.featured_media ?? 0));
+  return mapPost(rows[0], names, media);
 }
