@@ -38,34 +38,34 @@ export const images = {
   // in `ProductCategories` (home) and in the header mega menu
   styleFloorStanding: "/images/Floor-Standing Displays.webp",
   styleCountertop: "/images/Countertop Displays.webp",
-  stylePegboardHook: "/images/Pegboard & Hook Displays.webp",
-  styleCollectibleToy: "/images/Collectible & Toy Display Cases.webp",
-  styleLedLighted: "/images/LED & Lighted Displays.webp",
-  styleSpinnerRotating: "/images/Spinner & Rotating Displays.webp",
+  stylePegboardHook: "/images/pegboard-hook-displays.webp",
+  styleCollectibleToy: "/images/collectible-toy-display-cases.webp",
+  styleLedLighted: "/images/led-lighted-displays.webp",
+  styleSpinnerRotating: "/images/spinner-rotating-displays.webp",
   styleCustomAcrylic: "/images/Custom Acrylic Displays.webp",
   stylePvcFoamBoard: "/images/PVC Foam Board Displays.webp",
 
   // Industry category tiles — real sector photography, one per category.
   // Square 800×800 shots named after the category, same style as the display
   // style tiles above: replace by overwriting the file in `public/images/`.
-  industryCosmetic: "/images/Cosmetics & Beauty Displays.webp",
-  industryVapeCbd: "/images/Vape, CBD & Smoke Shop Displays.webp",
-  industryFoodBakery: "/images/Food, Bakery & Cafe Displays.webp",
-  industryJewelryEyewear: "/images/Jewelry, Watch & Eyewear Displays.webp",
-  industryPhoneTech: "/images/Mobile Phone & Tech Accessories Displays.webp",
-  industryCollectiblesToy: "/images/Collectibles, TCG & Toy Displays.webp",
-  industryRetailPop: "/images/Retail Store & POP Displays.webp",
-  industryTradeShowOffice: "/images/Trade Show, Event & Office Displays.webp",
+  industryCosmetic: "/images/cosmetics-beauty-displays.webp",
+  industryVapeCbd: "/images/vape-cbd-smoke-shop-displays.webp",
+  industryFoodBakery: "/images/food-bakery-cafe-displays.webp",
+  industryJewelryEyewear: "/images/jewelry-watch-eyewear-displays.webp",
+  industryPhoneTech: "/images/mobile-phone-tech-accessories-displays.webp",
+  industryCollectiblesToy: "/images/collectibles-tcg-toy-displays.webp",
+  industryRetailPop: "/images/retail-store-pop-displays.webp",
+  industryTradeShowOffice: "/images/trade-show-event-office-displays.webp",
 
   // Lockable acrylic lighter cabinet, 4 real product shots (4:3)
   productLighterCase1:
-    "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1.webp",
+    "/images/lighter-display-cabinet-black-clear-1.webp",
   productLighterCase2:
-    "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 2.webp",
+    "/images/lighter-display-cabinet-black-clear-2.webp",
   productLighterCase3:
-    "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 3.webp",
+    "/images/lighter-display-cabinet-black-clear-3.webp",
   productLighterCase4:
-    "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 4.webp",
+    "/images/lighter-display-cabinet-black-clear-4.webp",
 
   // Factory / manufacturing gallery (square)
   factory: "/images/about/factory-equipment-craft.webp",
@@ -107,16 +107,16 @@ export const images = {
   // Case studies (16:10 on the grid, 4:3 on the list)
   // Programmes reuse the closest available display photography until each
   // project has its own shoot.
-  caseElectronicsUs: "/images/LED & Lighted Displays.webp",
+  caseElectronicsUs: "/images/led-lighted-displays.webp",
   caseRetailGermany: "/images/Floor-Standing Displays.webp",
-  caseLiquorAustralia: "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1.webp",
+  caseLiquorAustralia: "/images/lighter-display-cabinet-black-clear-1.webp",
   caseCosmeticsUs: "/images/Countertop Displays.webp",
   caseSupermarketMiddleEast: "/images/PVC Foam Board Displays.webp",
-  caseCollectiblesEurope: "/images/Collectible & Toy Display Cases.webp",
+  caseCollectiblesEurope: "/images/collectible-toy-display-cases.webp",
 
   // News (16:9)
   newsMaterial: "/images/about/factory-equipment-craft.webp",
-  newsSampling: "/images/Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 2.webp",
+  newsSampling: "/images/lighter-display-cabinet-black-clear-2.webp",
   newsPacking: "/images/about/factory-sample-room.webp",
 
   /* Factory photography (1200×900, 4:3) — one showroom shot beside the

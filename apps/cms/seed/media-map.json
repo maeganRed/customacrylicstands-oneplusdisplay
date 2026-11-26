@@ -1,16 +1,4 @@
 {
-    "Collectible & Toy Display Cases.webp": {
-        "id": 81,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Collectible-Toy-Display-Cases.webp"
-    },
-    "Collectibles, TCG & Toy Displays.webp": {
-        "id": 82,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Collectibles-TCG-Toy-Displays.webp"
-    },
-    "Cosmetics & Beauty Displays.webp": {
-        "id": 83,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Cosmetics-Beauty-Displays.webp"
-    },
     "Countertop Displays.webp": {
         "id": 84,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/Countertop-Displays.webp"
@@ -47,65 +35,13 @@
         "id": 86,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/Floor-Standing-Displays.webp"
     },
-    "Food, Bakery & Cafe Displays.webp": {
-        "id": 87,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Food-Bakery-Cafe-Displays.webp"
-    },
-    "Jewelry, Watch & Eyewear Displays.webp": {
-        "id": 99,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Jewelry-Watch-Eyewear-Displays.webp"
-    },
-    "LED & Lighted Displays.webp": {
-        "id": 100,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/LED-Lighted-Displays.webp"
-    },
-    "Mobile Phone & Tech Accessories Displays.webp": {
-        "id": 101,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Mobile-Phone-Tech-Accessories-Displays.webp"
-    },
     "PVC Foam Board Displays.webp": {
         "id": 104,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/PVC-Foam-Board-Displays.webp"
     },
-    "Pegboard & Hook Displays.webp": {
-        "id": 103,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Pegboard-Hook-Displays.webp"
-    },
-    "Retail Store & POP Displays.webp": {
-        "id": 105,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Retail-Store-POP-Displays.webp"
-    },
-    "Spinner & Rotating Displays.webp": {
-        "id": 106,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Spinner-Rotating-Displays.webp"
-    },
     "The manufacturing process of PVC foam board display stands in a factory.webp": {
         "id": 115,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/The-manufacturing-process-of-PVC-foam-board-display-stands-in-a-factory.webp"
-    },
-    "Trade Show, Event & Office Displays.webp": {
-        "id": 116,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Trade-Show-Event-Office-Displays.webp"
-    },
-    "Vape, CBD & Smoke Shop Displays.webp": {
-        "id": 117,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Vape-CBD-Smoke-Shop-Displays.webp"
-    },
-    "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 1.webp": {
-        "id": 118,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-1.webp"
-    },
-    "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 2.webp": {
-        "id": 119,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-2.webp"
-    },
-    "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 3.webp": {
-        "id": 120,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-3.webp"
-    },
-    "Wholesale Lockable Acrylic Lighter Display Case - Custom Black & Clear Commercial Cabinet 4.webp": {
-        "id": 121,
-        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-4.webp"
     },
     "about/cert-alibaba-verified.webp": {
         "id": 37,
@@ -283,6 +219,22 @@
         "id": 80,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/brand-24.webp"
     },
+    "collectible-toy-display-cases.webp": {
+        "id": 81,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Collectible-Toy-Display-Cases.webp"
+    },
+    "collectibles-tcg-toy-displays.webp": {
+        "id": 82,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Collectibles-TCG-Toy-Displays.webp"
+    },
+    "cosmetics-beauty-displays.webp": {
+        "id": 83,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Cosmetics-Beauty-Displays.webp"
+    },
+    "food-bakery-cafe-displays.webp": {
+        "id": 87,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Food-Bakery-Cafe-Displays.webp"
+    },
     "hero/hero-bg-01.webp": {
         "id": 94,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/hero-bg-01.webp"
@@ -303,13 +255,53 @@
         "id": 122,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/cardboard-display-stand.svg"
     },
+    "jewelry-watch-eyewear-displays.webp": {
+        "id": 99,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Jewelry-Watch-Eyewear-Displays.webp"
+    },
+    "led-lighted-displays.webp": {
+        "id": 100,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/LED-Lighted-Displays.webp"
+    },
+    "lighter-display-cabinet-black-clear-1.webp": {
+        "id": 118,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-1.webp"
+    },
+    "lighter-display-cabinet-black-clear-2.webp": {
+        "id": 119,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-2.webp"
+    },
+    "lighter-display-cabinet-black-clear-3.webp": {
+        "id": 120,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-3.webp"
+    },
+    "lighter-display-cabinet-black-clear-4.webp": {
+        "id": 121,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Wholesale-Lockable-Acrylic-Lighter-Display-Case-Custom-Black-Clear-Commercial-Cabinet-4.webp"
+    },
     "logo.svg": {
         "id": 123,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/logo.svg"
     },
+    "mobile-phone-tech-accessories-displays.webp": {
+        "id": 101,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Mobile-Phone-Tech-Accessories-Displays.webp"
+    },
     "news-certification.jpg": {
         "id": 102,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/news-certification.jpg"
+    },
+    "pegboard-hook-displays.webp": {
+        "id": 103,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Pegboard-Hook-Displays.webp"
+    },
+    "retail-store-pop-displays.webp": {
+        "id": 105,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Retail-Store-POP-Displays.webp"
+    },
+    "spinner-rotating-displays.webp": {
+        "id": 106,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Spinner-Rotating-Displays.webp"
     },
     "thank-you/01-inquiry.jpg": {
         "id": 107,
@@ -342,5 +334,13 @@
     "thank-you/08-delivery.jpg": {
         "id": 114,
         "url": "http://localhost:8080/wp-content/uploads/2026/11/08-delivery.jpg"
+    },
+    "trade-show-event-office-displays.webp": {
+        "id": 116,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Trade-Show-Event-Office-Displays.webp"
+    },
+    "vape-cbd-smoke-shop-displays.webp": {
+        "id": 117,
+        "url": "http://localhost:8080/wp-content/uploads/2026/11/Vape-CBD-Smoke-Shop-Displays.webp"
     }
 }

@@ -148,3 +148,26 @@ define( 'OPD_ASTRO_SITE_URL', 'https://www.customacrylicstands.com/' );
 ```
 
 常量未配置时自动使用默认值，不需要改插件代码。
+
+## 9. 日常启动与图片自查
+
+**最简单的方式：双击项目根目录的 `start-site.bat`。** 它会依次：
+
+1. 确保 WSL 里的 MariaDB 与 Apache 已启动（已在跑则跳过）；
+2. 检查 4321 端口，已有服务就不重复启动 Astro；
+3. 后台启动 `npx astro dev --host 0.0.0.0`，日志写到项目根目录的 `dev-server.log`；
+4. 打印站点与后台地址以及本地 HTTP 状态码。
+
+脚本可以反复双击，不会起第二个 Astro。若 4321 被别的程序占用，脚本会提示并跳过启动；
+先确认占用进程（`netstat -ano | findstr ":4321"`），结束它或改用其它端口后再双击。
+日志里出现 `astro ... ready` 即表示启动成功；排障时先看 `dev-server.log` 末尾。
+
+新增或替换图片后，运行图片引用自查（要求 dev server 已启动）：
+
+```sh
+node scripts/check-images.mjs
+# Checked 88 image references: 0 failed, 88 OK
+```
+
+脚本会扫描 `src/` 下所有 `/images/...` 引用并逐个请求，输出非 200 的引用并以非零码退出。
+文件名请一律用 URL 安全的小写连字符形式，不要带 `&`、逗号或空格。
