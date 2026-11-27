@@ -81,7 +81,8 @@ const listing =
   props.kind === "style"
     ? {
         title: props.category.h1 ?? props.category.name,
-        subtitle: `${props.category.description} Every build here is a starting point: we re-draw it around your product, your shelf and your brand.`,
+        subtitle:
+          "Reference builds for this display style, re-drawn to your product size, artwork and store spec.",
         breadcrumbs: [
           { label: "POP Retail Displays", href: "/pop-retail-displays/" },
           { label: props.category.name },
@@ -95,7 +96,8 @@ const listing =
           title:
             props.category.h1 ??
             `Display Stands for ${sectorName(props.category.name)}`,
-          subtitle: `${props.category.description} The builds below are starting points for this sector, not stock — we re-size, re-print and re-finish them for your planogram.`,
+          subtitle:
+            "Reference builds for this retail sector, re-drawn to your product size and planogram.",
           breadcrumbs: [
             { label: "POP Retail Displays", href: "/pop-retail-displays/" },
             { label: props.category.name },

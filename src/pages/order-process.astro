@@ -13,6 +13,16 @@ import {
   orderTerms,
   orderProcessCta,
 } from "../data/orderProcess";
+
+/**
+ * The overview cards are titled by deliverable, not by stage name, so
+ * "Read Stage 2: Structural Design" reads as a mismatch under card 02.
+ * Keep the hrefs and relabel them neutrally.
+ */
+const stageLinks = orderStageLinks.map((link) => ({
+  href: link.href,
+  label: `More on ${link.label.replace(/^Read Stage \d+: /, "").toLowerCase()}`,
+}));
 ---
 
 <BaseLayout
@@ -38,7 +48,7 @@ import {
 
           {/* Same component and same data as the home page process block;
               each card carries its stage-page link on this overview only */}
-          <ProcessSteps variant="full" links={orderStageLinks} />
+          <ProcessSteps variant="full" links={stageLinks} />
         </div>
 
         <aside class="lg:col-span-5">
