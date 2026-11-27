@@ -25,14 +25,15 @@ export default function QuotePanel({
   showPoints = false,
   titleId,
 }: QuotePanelProps) {
-  const portrait = (
+  /** `nameGap` tightens the gap under the portrait on the contact page only */
+  const portrait = (nameGap: string) => (
     <>
       <img
         src={jackLi.hero.image}
         alt={jackLi.hero.imageAlt}
         className="aspect-square w-full rounded-card object-cover shadow-lg ring-1 ring-white/20"
       />
-      <p className="mt-3 text-center text-sm font-semibold text-white">
+      <p className={`${nameGap} text-center text-sm font-semibold text-white`}>
         {site.persona.name}
       </p>
       <p className="text-center text-xs text-primary-200">{site.persona.title}</p>
@@ -40,7 +41,13 @@ export default function QuotePanel({
   );
 
   return (
-    <aside className="relative overflow-hidden bg-linear-to-br from-primary-700 via-navy-900 to-navy-950 px-6 py-7 text-white sm:px-8">
+    <aside
+      className={`relative overflow-hidden bg-linear-to-br from-primary-700 via-navy-900 to-navy-950 text-white ${
+        layout === "contact"
+          ? "px-5 py-4 sm:px-8 sm:py-7"
+          : "px-6 py-7 sm:px-8"
+      }`}
+    >
       <div className="texture-grid" aria-hidden="true" />
 
       {layout === "contact" ? (
@@ -49,17 +56,17 @@ export default function QuotePanel({
             <p className="eyebrow text-primary-200">{quoteDialog.eyebrow}</p>
             <h2
               id={titleId}
-              className="mt-3 text-xl leading-tight font-bold sm:text-2xl"
+              className="mt-2 text-xl leading-tight font-bold sm:mt-3 sm:text-2xl"
             >
               {quoteDialog.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary-100">
+            <p className="mt-2 text-sm leading-relaxed text-primary-100 sm:mt-3">
               {quoteDialog.subtitle}
             </p>
           </div>
 
-          <div className="mt-6 w-full max-w-[15rem] shrink-0 sm:mt-0 sm:w-[9.5rem]">
-            {portrait}
+          <div className="mt-2 w-[140px] shrink-0 sm:mt-0 sm:w-[9.5rem]">
+            {portrait("mt-2 sm:mt-3")}
           </div>
         </div>
       ) : (
@@ -77,7 +84,7 @@ export default function QuotePanel({
 
           {/* Portrait: the person who signs the sample and the batch record,
               so the form has a face behind it */}
-          <div className="mx-auto mt-6 w-full max-w-[15rem]">{portrait}</div>
+          <div className="mx-auto mt-6 w-full max-w-[15rem]">{portrait("mt-3")}</div>
 
           {showPoints && (
             <ul className="mt-6 hidden space-y-3 border-t border-white/15 pt-6 text-sm text-primary-100 lg:block">
