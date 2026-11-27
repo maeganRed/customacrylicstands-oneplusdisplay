@@ -346,26 +346,46 @@ const structuredData = [
         <div class="lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-12">
           <!-- Fixed factory photos — identical on every product page. Two
                across above the table on phones, stacked in the left column
-               from lg up. -->
+               from lg up. Each photo plus its caption is one link. -->
           <div class="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
-            <img
-              src={images.aboutAcrylicLine}
-              alt="Printing workshop at the One Plus Display factory in Dongguan"
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
-            />
-            <img
-              src={images.aboutUvPrinter}
-              alt="Acrylic cutting and polishing equipment"
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/3] w-full overflow-hidden rounded-xs border border-gray-100 object-cover"
-            />
+            <a
+              href="/order-process/"
+              class="group flex flex-col overflow-hidden rounded-xs border border-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+            >
+              <img
+                src={images.aboutAcrylicLine}
+                alt="Printing workshop at the One Plus Display factory in Dongguan"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full shrink-0 object-cover"
+              />
+              <span
+                class="flex flex-1 items-center justify-center bg-[#f6f8fb] px-2 py-2.5 text-center text-[13px] font-medium leading-snug text-gray-900 transition-colors group-hover:bg-primary-600 group-hover:text-white md:text-sm"
+              >
+                Order Process
+              </span>
+            </a>
+            <a
+              href="/about-us/"
+              class="group flex flex-col overflow-hidden rounded-xs border border-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+            >
+              <img
+                src={images.aboutUvPrinter}
+                alt="Acrylic cutting and polishing equipment"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full shrink-0 object-cover"
+              />
+              <span
+                class="flex flex-1 items-center justify-center bg-[#f6f8fb] px-2 py-2.5 text-center text-[13px] font-medium leading-snug text-gray-900 transition-colors group-hover:bg-primary-600 group-hover:text-white md:text-sm"
+              >
+                About One Plus Display
+              </span>
+            </a>
           </div>
           <div class="mt-6 overflow-hidden rounded-md bg-[#f6f8fb] lg:mt-0">
             <table class="spec-table w-full border-collapse">
