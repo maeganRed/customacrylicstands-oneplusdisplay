@@ -650,3 +650,29 @@ details[open] .faq-answer {
     font-size: 13px;
   }
 }
+
+/* GLightbox sizes an external (iframe) slide from the element's own
+   width/height; with neither set the media box collapses to 0 height and
+   the video renders as a thin strip. Give the slide a 16:9 box instead. */
+.glightbox-container .gslide:has(.gslide-media.gslide-external) .ginner-container {
+  height: auto !important;
+  max-width: none !important;
+  width: min(1280px, 92vw, 140vh);
+}
+
+.glightbox-container .gslide .gslide-media.gslide-external {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #000;
+}
+
+.glightbox-container .gslide .gslide-media.gslide-external iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
