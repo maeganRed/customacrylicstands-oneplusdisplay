@@ -3,3 +3,5 @@ Allow: /
 
 # Keep in sync with `site` in astro.config.mjs
 Sitemap: https://www.customacrylicstands.com/sitemap-index.xml
+# Hero photography for image search — generated from the hero slide data
+Sitemap: https://www.customacrylicstands.com/image-sitemap.xml
