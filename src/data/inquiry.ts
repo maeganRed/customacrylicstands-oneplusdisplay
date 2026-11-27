@@ -12,14 +12,14 @@ export const inquiryForm = {
    * product-page inline form and /contact/). The labels themselves live in
    * the markup; these hints only show inside the fields until typing starts.
    */
-  nameHint: "e.g. Sarah Mitchell",
-  companyHint: "e.g. Bluepeak Foods",
+  nameHint: "Sarah Mitchell",
+  companyHint: "Bluepeak Foods",
   emailHint: "you@company.com",
-  phoneHint: "e.g. 415 555 0132",
-  qtyHint: "e.g. 100 sets",
+  phoneHint: "415 555 0132",
+  qtyHint: "100 sets",
   countryHint: "Los Angeles, US",
   requirementsHint:
-    "e.g. 5 oz glass bottles, three tiers, 24 per shelf. 150 sets, printed header, DDP to Los Angeles.",
+    "5 oz glass bottles, three tiers, 24 per shelf. 150 sets, printed header, DDP to Los Angeles.",
   uploadLabel: "Upload drawings / reference images",
   uploadNote: "Optional, up to 20 MB",
   uploadHint:
@@ -54,7 +54,7 @@ export const quantitySelect = {
     "10,000+ sets",
   ],
   customLabel: "Custom quantity",
-  customPlaceholder: "e.g. 250 sets",
+  customPlaceholder: "250 sets",
   customMin: 100,
   customError:
     "Custom quantity starts at 100 sets — the MOQ per design.",
