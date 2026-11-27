@@ -246,13 +246,18 @@ export default function InquiryForm({
         />
       </div>
 
+      <p className="text-left text-sm leading-relaxed text-gray-500">
+        {inquiryForm.detailPrivacy.beforeLink}
+        <a className="nav-link" href={inquiryForm.detailPrivacy.href}>
+          {inquiryForm.detailPrivacy.linkLabel}
+        </a>
+        {inquiryForm.detailPrivacy.afterLink}
+      </p>
+
       <button type="submit" className="btn-primary w-full">
         {inquiryForm.submit}
       </button>
 
-      <p className="text-[11px] leading-snug text-gray-500">
-        {inquiryForm.privacy}
-      </p>
       <p className="text-[11px] leading-snug text-gray-500">
         {inquiryForm.directLabel}{" "}
         <a

@@ -27,9 +27,7 @@ export const inquiryForm = {
   submit: "Send Inquiry",
   /** Shown above the fields when a product card opened the dialog */
   productLabel: "Quoting:",
-  privacy:
-    "By submitting you agree that we may process these details to answer your inquiry. We do not share contact data with third parties.",
-  /** Small print above the submit button on the inline product-detail form.
+  /** Small print above the submit button on every inquiry form.
       Rendered as text + linked label + trailing period, in one line. */
   detailPrivacy: {
     beforeLink:
