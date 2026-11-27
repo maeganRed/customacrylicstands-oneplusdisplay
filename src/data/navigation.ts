@@ -42,6 +42,7 @@ export const mainNav: NavItem[] = [
     href: "/about-us/",
     children: [
       { label: "About Us", href: "/about-us/" },
+      { label: "Quality Control", href: "/quality/" },
       { label: "Customer Testimonials", href: "/customer-testimonials/" },
       { label: "Jack Li, Production & Quality Director", href: "/jack-li/" },
     ],
@@ -67,12 +68,14 @@ export const footerColumns = [
     title: "Support",
     links: [
       { label: "About Us", href: "/about-us/" },
+      { label: "Quality Control", href: "/quality/" },
       { label: "Customer Testimonials", href: "/customer-testimonials/" },
       { label: "Case Studies", href: "/case-studies/" },
       { label: "Order Process", href: "/order-process/" },
       { label: "News", href: "/news/" },
       { label: "Video", href: "/videos/" },
       { label: "FAQ", href: "/faq/" },
+      { label: "Privacy Policy", href: "/privacy-policy/" },
       { label: "Contact", href: "/contact/" },
     ],
   },

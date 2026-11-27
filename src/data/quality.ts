@@ -26,15 +26,22 @@ export interface QualityTest {
   method: string;
 }
 
+export const qualitySeo = {
+  title:
+    "Display Stand Quality Control & Testing | 3-Gate QC | One Plus Display",
+  description:
+    "See how One Plus Display controls custom acrylic and PVC display quality: 5 full-time QC inspectors, 3 inspection gates, ±1 mm tolerance, and batch test videos.",
+};
+
 export const qualityHeader = {
-  title: "Quality Control: Three Gates, Six Tests, One Report per Batch",
+  title: "Quality Control: Three Inspection Gates and One Batch Record",
   subtitle:
     "Every batch is checked on our own floor before it ships — and the results travel with the goods, so you never have to take the claim on faith.",
   breadcrumbs: [{ label: "Quality Control" }],
 };
 
 export const qualityIntro =
-  "Five full-time inspectors run three gates — the sheet on arrival, the unit in line, the batch before it ships — then six tests on the packed unit, sampled to ISO 2859-1. Results are photographed or filmed and filed under the batch number.";
+  "Five full-time inspectors run three gates — the sheet on arrival, the unit in line, the batch before it ships — then six tests on the packed unit, sampled per agreed AQL inspection standards. Results are photographed or filmed and filed under the batch number.";
 
 export const qualityGates: QualityGate[] = [
   {
@@ -50,13 +57,16 @@ export const qualityGates: QualityGate[] = [
   {
     stage: "Gate 3",
     title: "Pre-shipment",
-    body: "Load, drop and packing tests run on the packed unit, sampled to ISO 2859-1. The last carton is checked the same way as the first.",
+    body: "Load, drop and packing tests run on the packed unit, sampled per agreed AQL inspection standards. The last carton is checked the same way as the first.",
   },
 ];
 
 export const qualityTests: QualityTest[] = [
-  // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-  { name: "Load bearing", method: "Rated 20–55 kg per shelf, held on every shelf" },
+  {
+    name: "Load bearing",
+    method:
+      "Tested against your product's exact target shelf load before shipment",
+  },
   { name: "Color match", method: "Measured against the approved proof" },
   { name: "Drop test", method: "Packed unit dropped from carrying height" },
   {
@@ -93,16 +103,32 @@ export const qualityReportTitle = "What Ships with Your Order";
 export const qualityReportNote =
   "The inspection sheet and the test footage travel with the shipping documents, filed under your batch number. Ask for a sample report with your quote and we send one with the 3D render.";
 
-/** Placeholder tiles until the YouTube IDs for the test videos are supplied */
-export const qualityVideos = [
-  { label: "Load test — acrylic" },
-  { label: "Load test — PVC foam board" },
-  { label: "Store assembly" },
+/**
+ * Line under the inspection photo row, shown until the batch test videos are
+ * filmed and hosted: no empty players on the page.
+ */
+export const qualityTestNote =
+  "Sample batch test videos are sent directly with your quote on request.";
+
+/** In-body links to the people and stages behind the protocol */
+export const qualityLinks = [
+  {
+    label: "Meet Jack Li, Production & Quality Director",
+    href: "/jack-li/",
+  },
+  {
+    label: "See Stage 5: Bulk Manufacturing & In-Line QC",
+    href: "/order-process/manufacturing/",
+  },
+  {
+    label: "See Stage 6: Export Packout & Global Delivery",
+    href: "/order-process/packout-logistics/",
+  },
 ];
 
 /** Closing call to action for the quality page */
 export const qualityCta = {
-  title: "Contact Our Team For A Free Custom POP Display Plan",
+  title: "Request a Sample QC Inspection Report With Your Quote",
   description:
     "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };

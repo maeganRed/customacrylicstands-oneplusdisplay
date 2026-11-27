@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-import { Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
@@ -9,6 +9,7 @@ import SectionHeader from "../components/SectionHeader.tsx";
 import Certifications from "../components/Certifications.tsx";
 import FinalCTA from "../components/FinalCTA.tsx";
 import {
+  qualitySeo,
   qualityHeader,
   qualityIntro,
   qualityGates,
@@ -16,17 +17,15 @@ import {
   qualityCompliance,
   qualityInspectionTitle,
   qualityInspectionImages,
+  qualityTestNote,
   qualityReportTitle,
   qualityReportNote,
-  qualityVideos,
+  qualityLinks,
   qualityCta,
 } from "../data/quality";
 ---
 
-<BaseLayout
-  title="Quality Control"
-  description="Three inspection gates, six tests on every batch, results filed under the batch number — the inspection sheet and test footage ship with your order."
->
+<BaseLayout title={qualitySeo.title} description={qualitySeo.description}>
   <Header client:load />
 
   <main class="flex-grow">
@@ -112,27 +111,11 @@ import {
             ))
           }
         </div>
-      </div>
-    </section>
-
-    <!-- Test footage placeholders: swap each inner div for an <iframe> once
-         the YouTube IDs for the load / drop / assembly videos exist -->
-    <section class="section pb-0">
-      <div class="container-page">
-        <SectionHeader title="Watch the Tests Run" align="left" />
-        <div class="grid gap-3 sm:grid-cols-3">
-          {
-            qualityVideos.map((video) => (
-              <div class="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-xs border border-dashed border-gray-300 bg-gray-50 text-center">
-                <Play className="h-6 w-6 text-primary-600" aria-hidden="true" />
-                <span class="text-sm font-medium text-gray-700">
-                  {video.label}
-                </span>
-                <span class="text-xs text-gray-400">Video coming soon</span>
-              </div>
-            ))
-          }
-        </div>
+        {/* No empty video players: real batch photos until the test footage
+            is filmed, with the footage offered on request in the meantime */}
+        <p class="mt-4 text-sm leading-relaxed text-gray-500">
+          {qualityTestNote}
+        </p>
       </div>
     </section>
 
@@ -147,6 +130,27 @@ import {
             {qualityReportNote}
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- Who runs the protocol and where it sits in the order process -->
+    <section class="section pb-0">
+      <div class="container-page">
+        <ul class="flex flex-wrap gap-x-8 gap-y-3 border-t border-gray-200 pt-6">
+          {
+            qualityLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex items-center gap-1 font-medium text-primary-600 hover:underline"
+                >
+                  {link.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 

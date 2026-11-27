@@ -80,6 +80,17 @@ export default function FaqAccordion({
                   }
                 >
                   {item.answer}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={item.link.href}
+                        className="font-medium text-primary-600 underline hover:text-primary-700"
+                      >
+                        {item.link.label}
+                      </a>
+                    </>
+                  )}
                 </p>
               </div>
             </div>

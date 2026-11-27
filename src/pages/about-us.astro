@@ -199,6 +199,14 @@ const profileBody = aboutIntro.paragraphs.slice(1);
                     <p class="mt-1 text-sm leading-relaxed text-gray-600">
                       {step.text}
                     </p>
+                    {step.link && (
+                      <a
+                        href={step.link.href}
+                        class="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
+                      >
+                        {step.link.label}
+                      </a>
+                    )}
                   </div>
                 </li>
               ))

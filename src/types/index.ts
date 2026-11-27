@@ -268,6 +268,8 @@ export interface ContentSection {
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Optional link shown at the end of the answer, e.g. to /quality/ */
+  link?: NavLink;
 }
 
 /** One artwork-preparation rule shown in the Artwork Guidelines panel */

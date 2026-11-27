@@ -1,4 +1,10 @@
-import type { FaqItem, Milestone, Stat, TeamMember } from "../types";
+import type {
+  FaqItem,
+  Milestone,
+  NavLink,
+  Stat,
+  TeamMember,
+} from "../types";
 import { images } from "./images";
 
 /**
@@ -17,6 +23,8 @@ export interface AboutProcessStep {
   step: string;
   title: string;
   text: string;
+  /** Optional link under the step, e.g. from Inspect to /quality/ */
+  link?: NavLink;
 }
 
 /** Intro block: heading, body, photo and quick links */
@@ -90,6 +98,10 @@ export const aboutProcess: AboutProcessStep[] = [
     step: "07",
     title: "Inspect",
     text: "Every batch is checked against the approved sample at incoming, in-line and final gates, and the report travels with the order.",
+    link: {
+      label: "review our 3-gate quality control protocol",
+      href: "/quality/",
+    },
   },
   {
     step: "08",
@@ -283,6 +295,10 @@ export const aboutFaq: FaqItem[] = [
     question: "How do you control quality?",
     answer:
       "Five full-time inspectors check every batch at three gates — incoming material, in-line checks at cutting, bending and assembly, and a final check against the approved sample. Dimensions are held to ±1 mm and the inspection report travels with the order.",
+    link: {
+      label: "review our 3-gate quality control protocol",
+      href: "/quality/",
+    },
   },
   {
     question: "How are the displays packed and shipped?",
@@ -306,7 +322,7 @@ export const aboutSections = {
     eyebrow: "03 / Manufacturing process",
     title: "Our **End-to-End Manufacturing Process**",
     subtitle:
-      "From initial concept to mass production, we control structural design, sampling, printing, cutting, assembly, inspection and delivery at every step. Our end-to-end capabilities cover free 3D rendering, 3-working-day sampling, precision UV printing, ±1 mm cutting and export packing for bulk B2B orders.",
+      "From initial concept to mass production, we control structural design, sampling, printing, cutting, assembly, inspection and delivery at every step. Our end-to-end capabilities cover free 3D rendering, 2-day sampling, precision UV printing, ±1 mm cutting and export packing for bulk B2B orders.",
     caption:
       "UV flatbed printing, acrylic assembly and automatic laminating all run on the Gaobu site, in the same building as the sample room.",
   },
