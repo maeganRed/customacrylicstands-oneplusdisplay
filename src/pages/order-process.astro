@@ -8,19 +8,21 @@ import FinalCTA from "../components/FinalCTA.tsx";
 import ProcessSteps from "../components/ProcessSteps.tsx";
 import {
   orderProcessIntro,
+  orderProcessSeo,
+  orderStageLinks,
   orderTerms,
   orderProcessCta,
 } from "../data/orderProcess";
 ---
 
 <BaseLayout
-  title="Order Process"
-  description="How a display stand order runs at One Plus Display: free 3D render, quotation, sample built in 2 days, 12–15 days bulk production, inspection and export packing on FOB, CIF or DDP terms."
+  title={orderProcessSeo.title}
+  description={orderProcessSeo.description}
 >
   <Header client:load />
 
   <PageHeader
-    title="Order Process"
+    title={orderProcessSeo.h1}
     subtitle="From brief and free 3D render to sampling, production and the container — six steps, each with a fixed deliverable."
     breadcrumbs={[{ label: "Order Process" }]}
   />
@@ -34,8 +36,9 @@ import {
             {orderProcessIntro}
           </p>
 
-          {/* Same component and same data as the home page process block */}
-          <ProcessSteps variant="full" />
+          {/* Same component and same data as the home page process block;
+              each card carries its stage-page link on this overview only */}
+          <ProcessSteps variant="full" links={orderStageLinks} />
         </div>
 
         <aside class="lg:col-span-5">

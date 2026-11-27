@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import type { NavLink } from "../types";
 import type { OrderStep } from "../data/orderProcess";
 import { orderSteps } from "../data/orderProcess";
 import ScrollRail from "./ScrollRail";
@@ -25,6 +27,11 @@ interface ProcessStepsProps {
   action?: { label: string; href: string };
   /** `dark` for a dark section ground (the home band). Defaults to `light`. */
   tone?: "light" | "dark";
+  /**
+   * Stage detail links, aligned to `steps` by index. Used by the `full`
+   * variant on /order-process/ only: the home rail carries no detail links.
+   */
+  links?: NavLink[];
 }
 
 /**
@@ -40,6 +47,7 @@ export default function ProcessSteps({
   subtitle,
   action,
   tone = "light",
+  links,
 }: ProcessStepsProps) {
   const dark = tone === "dark";
   /* With a section heading above, the step titles step down to h3 */
@@ -60,7 +68,7 @@ export default function ProcessSteps({
         )}
 
         <ol className="space-y-10">
-          {steps.map((step) => (
+          {steps.map((step, index) => (
             <li key={step.step} className="border-t border-gray-200 pt-6">
               <div className="flex items-baseline gap-4">
                 <span className="text-sm font-bold tracking-widest text-primary-600">
@@ -79,6 +87,15 @@ export default function ProcessSteps({
                   </li>
                 ))}
               </ul>
+              {links?.[index] && (
+                <a
+                  href={links[index].href}
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
+                >
+                  {links[index].label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
             </li>
           ))}
         </ol>

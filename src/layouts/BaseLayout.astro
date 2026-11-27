@@ -28,8 +28,13 @@ const {
   publishedTime,
 } = Astro.props;
 
+/* SEO copy from the plan arrives as a complete <title> that already ends in
+   the site name. Strip it here so the suffix is never printed twice. */
+const titleSuffix = ` | ${site.seo.titleSuffix}`;
 const pageTitle = title
-  ? `${title} | ${site.seo.titleSuffix}`
+  ? title.endsWith(titleSuffix)
+    ? title
+    : `${title}${titleSuffix}`
   : site.seo.defaultTitle;
 /** Ends with a slash whatever form was requested, so canonical matches the sitemap */
 const path = Astro.url.pathname.endsWith("/")
