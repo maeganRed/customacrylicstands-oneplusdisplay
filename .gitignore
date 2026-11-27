@@ -19,3 +19,11 @@ Thumbs.db
 # IDE
 .codebuddy/
 .workbuddy/
+
+# local verification artifacts (screenshots, probes, reports)
+/orca-*
+/verify-*
+
+# design source files, kept on disk only
+*.psd
+*.bak.webp

@@ -28,8 +28,8 @@ add a square media window beside it.
 All eight hero images plus the video were transferred from the group's own
 Chinese-language site (popzhihuojia.com) — same company, same factory.
 
-`hero-bg.webp` is **not** usable here: it is an e-bike assembly line from the
-original template.
+The original template's e-bike photography (`hero-bg.webp` and the other
+leftovers listed at the end of this file) has been deleted.
 
 | File | Used by | Displayed ratio | Notes |
 | --- | --- | --- | --- |
@@ -164,11 +164,11 @@ cards on `/thank-you/`.
 | `07-quality-control.jpg` | `thankYouQualityControl` | Quality Control |
 | `08-delivery.jpg` | `thankYouDelivery` | Delivery |
 
-## Not referenced — safe to delete
+## Removed leftovers (paper trail)
 
-These are leftovers from the e-bike template and are no longer used by any
-component or data file. They are kept only as a paper trail; delete them once
-you no longer need them for reference:
+Deleted from the repository on 2026-11-27. They were e-bike template assets
+that no component or data file referenced. Listed here only so an old link or
+note can still be traced back:
 
 `hero-bg.webp`, `about-factory.webp`, `case-usa.jpg`, `case-germany.jpg`,
 `case-netherlands.jpg`, `gallery-product-city.webp`,
@@ -176,8 +176,10 @@ you no longer need them for reference:
 `product-city-1.jpg`, `product-city-2.jpg`, `product-folding-1.jpg`,
 `product-folding-2.jpg`, `product-mountain-1.jpg`, `product-mountain-2.jpg`,
 `product-cargo-1.jpg`, `category-city.webp`, `category-mountain.webp`,
-`category-folding.webp`, `category-cargo.webp`, `news-tradeshow.jpg`,
-`news-certification.jpg`.
+`category-folding.webp`, `category-cargo.webp`, `news-tradeshow.jpg`.
+
+`news-certification.jpg` was on the same list but is still used: the WordPress
+seed script (`apps/cms/seed/media-map.json`) imports it, so it stays.
 
 ## Replacing images
 
