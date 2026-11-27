@@ -80,6 +80,8 @@ export interface HeroSlide {
   primaryCta: NavLink;
   /** Full-bleed background photo (Ken Burns drift + cross-fade); poster for video slides */
   image: string;
+  /** What the photo shows — announced by screen readers and indexed by image search */
+  imageAlt: string;
 }
 
 /** One headline number of a case study, e.g. "Repeat order rate" / "68%" */

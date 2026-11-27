@@ -90,6 +90,8 @@ export const site = {
           href: "/contact/",
         },
         image: images.heroBg01,
+        imageAlt:
+          "Custom acrylic display cases being assembled by hand on the One Plus Display factory floor in Dongguan",
       },
       {
         badge: "One Plus Display · PVC Foam Board (Sintra / Foamex / Forex)",
@@ -104,6 +106,8 @@ export const site = {
           href: "/contact/",
         },
         image: images.heroBg02,
+        imageAlt:
+          "Showroom of custom PVC foam board floor displays and counter stands printed in full colour for retail brands",
       },
       {
         badge: "One Plus Display · Co-Packing & Pre-Filled Display Service",
@@ -118,6 +122,8 @@ export const site = {
           href: "/contact/",
         },
         image: images.factoryPvcProcess,
+        imageAlt:
+          "Custom floor display stands pre-loaded with products and packed retail-ready on the factory floor",
       },
     ] satisfies HeroSlide[],
   },

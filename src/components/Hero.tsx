@@ -111,7 +111,7 @@ export default function Hero({
           });
         }}
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => (
           <SplideSlide
             key={slide.image}
             className="hero-slide flex flex-col md:justify-center md:py-12"
@@ -119,15 +119,16 @@ export default function Hero({
             {/* Photo: on phones it is scaled to the screen width (1500:733)
                 and sits directly under the header. From md up the same image
                 becomes the full-bleed Ken Burns background. */}
-            <div
-              aria-hidden="true"
-              className="relative aspect-1500/733 w-full shrink-0 md:absolute md:inset-0 md:aspect-auto"
-            >
-              <div
-                className="hero-photo absolute inset-0 bg-cover bg-center"
-                /* Paths contain spaces and commas — the quoted url() is
-                   required or the browser drops the background entirely. */
-                style={{ backgroundImage: `url("${slide.image}")` }}
+            <div className="relative aspect-1500/733 w-full shrink-0 md:absolute md:inset-0 md:aspect-auto">
+              <img
+                src={slide.image}
+                alt={slide.imageAlt}
+                className="hero-photo absolute inset-0 h-full w-full object-cover"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
+                decoding="async"
+                width={1500}
+                height={733}
               />
               {/* Desktop only: the original left-to-right wash that keeps copy
                   legible. On phones the photo stacks above the copy, so it
