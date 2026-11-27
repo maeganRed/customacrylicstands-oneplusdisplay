@@ -93,9 +93,15 @@ export const contactPanel = {
   whyPoints: [
     "13 years of OEM/ODM display production in our own plant.",
     "23,000 m² factory, 350,000 sets monthly capacity.",
-    "FSC, BSCI and Sedex certified. Reports ship with the goods.",
+    "BSCI, CE, FSC, RoHS, Sedex, and UL copies sent with your quote.",
     "Free 3D design and pre-production sample.",
   ],
+
+  /** Closing link at the bottom of the information column */
+  processLink: {
+    label: "Not sure how ordering works? See our 6-step process",
+    href: "/order-process/",
+  },
 
   guideTitle: "What to Include in Your Quote Request",
   guideIntro:

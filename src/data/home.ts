@@ -25,7 +25,7 @@ import { categories } from "./categories";
  * figures in every section:
  *   - factory scale (13+ / 23,000 m² / 350,000+) → the four large figures in
  *     the Why block, nowhere else on the page
- *   - fulfilment times (24 h quote / 3-day sample / 12–15-day bulk) → the
+ *   - fulfilment times (24 h quote / 2-day sample / 12–15-day bulk) → the
  *     process section only; hero description and final CTA stay promise-style
  *   - customers and exports (5,000+ / 40+) → hero badge only
  *   - MOQ and price → definition terms line and FAQ, never in CTA buttons
@@ -315,9 +315,35 @@ export const homeVideo = {
   watchUrl: "https://www.youtube.com/watch?v=WsguGfLwVA8",
 };
 
+/** Guided summary under the main video on /videos/ */
+export const videosPageTour = {
+  title: "What You Will See in This Factory Tour",
+  items: [
+    {
+      title: "Acrylic fabrication",
+      text: "Laser cutting, CNC routing, controlled heat bending, and diamond edge polishing held to ±1 mm.",
+    },
+    {
+      title: "UV flatbed printing",
+      text: "Direct full-color printing on PVC foam board and acrylic sheets up to 1.2 × 2.4 m.",
+    },
+    {
+      title: "Assembly & export packing",
+      text: "Hand-fitted locks and hardware, followed by flat-pack carton preparation for 90%+ container loading.",
+    },
+  ],
+};
+
+/** Internal links under the factory tour */
+export const videosPageLinks = [
+  { label: "Tour our Dongguan factory", href: "/about-us/" },
+  { label: "See how we control quality", href: "/quality/" },
+  { label: "Follow Stage 5 manufacturing", href: "/order-process/manufacturing/" },
+];
+
 /** Closing call to action on the /videos/ page only */
 export const videosPageCta = {
-  title: "Contact Our Team For A Free Custom POP Display Plan",
+  title: "Schedule a Live Video Factory Audit",
   description:
     "Tell us your product size, target quantity and market. We reply with a 3D render, a sample date and a price from 100 sets.",
 };
@@ -341,7 +367,7 @@ export const homeFaqSubtitle =
  * Full home page FAQ, merged to fifteen items: overlapping design, material
  * and quotation questions are combined so each topic is answered once, in
  * full. Answers use the same facts as /faq/ and the order process page:
- * 100-set minimum, 3-day samples, 12–15 day bulk production, ±1 mm tolerance,
+ * 100-set minimum, 2-day samples, 12–15 day bulk production, ±1 mm tolerance,
  * 1.2 × 2.4 m sheet, FOB / CIF / DDP. No prices beyond the sample fee and no
  * certificate numbers are claimed.
  */
@@ -367,9 +393,9 @@ export const homeFaq: FaqItem[] = [
       "Send your product photos or drawings, display dimensions, preferred material (acrylic, PVC foam board, or both), logo/artwork files, estimated quantity, and destination country. Editable artwork speeds up print setup, and we typically return a detailed line-item quote within 24 hours.",
   },
   {
-    question: "What is your minimum order quantity (MOQ)?",
+    question: "What is your MOQ, sample time, and bulk lead time?",
     answer:
-      "Our MOQ is 100 sets per design for both acrylic and PVC foam board displays. We are a B2B wholesale factory and do not accept single-unit or retail orders.",
+      "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 2 days (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
   },
   {
     question: "Can I order a physical sample before committing to a bulk order?",
@@ -387,20 +413,19 @@ export const homeFaq: FaqItem[] = [
       "Bulk production takes 12–15 days after sample approval and deposit receipt. Because printing, fabrication, assembly, inspection, and packing all happen on our own factory floor, we keep your schedule tight and predictable.",
   },
   {
-    // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
     question: "How much weight can each display shelf hold?",
     answer:
-      "Standard shelves are engineered to hold 20–55 kg (44–121 lb) each, depending on shelf span, material, and thickness. We calculate load capacity during the 3D design stage—adding thicker sheets, folded bases, or center spines for heavier items—and provide a load test sheet with your quote.",
+      "Shelf load capacity is engineered around your exact product weight, shelf span, and material thickness during the 3D design stage. For heavier bottles or boxed goods, we add thicker sheets, folded lips, or center support spines and test the load before bulk shipment.",
   },
   {
-    question: "Do displays ship flat-packed or pre-assembled?",
+    question: "Do displays ship flat-packed, pre-assembled, or pre-filled?",
     answer:
-      "We offer both, decided during the drawing stage. Flat-pack is the default for export because it lowers freight costs, reaches a 90%+ container load rate, and assembles in under 3 minutes without tools. If your stores lack assembly staff, we ship pre-assembled units in foam-lined wooden crates.",
+      "We offer all three. Flat-pack is our default for export to reach a 90%+ container load rate and cut freight costs. We also ship pre-assembled units in wooden crates, or co-pack your merchandise into pre-filled displays at our Dongguan factory for direct delivery to your warehouse or distribution center.",
   },
   {
     question: "Can you print our brand logo and full-color graphics on acrylic and PVC?",
     answer:
-      "Yes. We run direct-to-substrate UV flatbed printers for both acrylic and PVC foam board, matching colors to your Pantone references. We confirm all branding placement and print finishes on your drawing before production begins.",
+      "Yes. Because every display is built from scratch, we send a custom die-line template based on your signed structural drawing. Your team places brand graphics directly onto the template, or our designers lay out your artwork before direct-to-substrate UV flatbed printing.",
   },
   {
     question: "Do you work with acrylic, PVC foam board, or a mix of both?",
@@ -413,10 +438,9 @@ export const homeFaq: FaqItem[] = [
       "Yes. Our 23,000 m² factory produces over 350,000 displays per month for global brands and retail chains. We also support phased production and split shipments to match your regional warehouse or store rollout schedule.",
   },
   {
-    // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
     question: "How do you guarantee quality across a bulk order?",
     answer:
-      "Five full-time QC inspectors run three strict checkpoints: incoming material checks, in-line checks during fabrication and assembly (±1 mm tolerance), and pre-shipment load, drop, and packing tests sampled to ISO 2859-1. We film and photograph every batch and send the report with your shipping documents.",
+      "Five full-time QC inspectors run three gates on every batch: incoming sheet checks, in-line dimensional and print checks (±1 mm tolerance), and pre-shipment load, drop, and packing tests. Every order ships with a signed batch inspection sheet and test videos.",
   },
   {
     question: "Do you ship custom display stands internationally?",
@@ -424,9 +448,9 @@ export const homeFaq: FaqItem[] = [
       "Yes. Roughly half of our shipments go to the United States, 20% to Europe, 10% to Australia, and the rest to the Middle East and global markets. We quote FOB, CIF, or DDP, pack for 90%+ container utilization in export cartons or wooden crates, and handle all export documentation.",
   },
   {
-    question: "How is the unit price of a custom display stand calculated?",
+    question: "How much does a custom acrylic or PVC display stand cost?",
     answer:
-      "Unit pricing depends on display dimensions, material type and thickness, UV print coverage, hardware (such as locks or LEDs), packing method, and order volume—with unit costs dropping significantly as quantities scale from 100 sets to 1,000+ or 10,000+ sets. Send your product size and target quantity, and we will send a transparent, line-item quote within 24 hours.",
+      "Unit price depends on stand dimensions, material type and thickness, UV print coverage, hardware (locks, LEDs, spinners), packing method, and order volume. Unit costs drop as quantities scale from 100 sets to 1,000+ or 10,000+ sets. Send your product size and target quantity for a clear line-item quote within 24 hours.",
   },
   {
     question: "Can I review a quality inspection report before placing my order?",
@@ -486,7 +510,7 @@ export const homeTierThumbnails: GalleryImage[] = [...categories]
 
 export const homeOffer = {
   eyebrow: "ZERO-RISK ORDERING SINCE 2013",
-  title: "Your One-Stop Display Partner: From **Free 3D Design** to Doorstep Delivery",
+  title: "Your One-Stop Display Partner: From **Free 3D Design** to Warehouse Delivery",
   items: [
     "Free 3D render within 24 hours, built to your exact product size and artwork",
     "Unlimited free drawing revisions until you sign off on every detail",

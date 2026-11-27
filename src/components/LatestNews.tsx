@@ -10,6 +10,8 @@ interface LatestNewsProps {
   action?: { label: string; href: string } | null;
   /** `center` stacks the heading and the "view all" link; `left` keeps them apart */
   align?: "left" | "center";
+  /** /news/ carries no page banner, so its section heading is the page h1 */
+  headingLevel?: "h1" | "h2" | "h3";
 }
 
 /** Three latest articles; also reused on /news */
@@ -19,6 +21,7 @@ export default function LatestNews({
   subtitle = "Company updates and industry insights",
   action = { label: "View All", href: "/news/" },
   align = "left",
+  headingLevel = "h2",
 }: LatestNewsProps) {
   return (
     <section className="section bg-gray-50" id="news">
@@ -27,6 +30,7 @@ export default function LatestNews({
           title={title}
           subtitle={subtitle}
           align={align}
+          headingLevel={headingLevel}
           action={action ?? undefined}
         />
 

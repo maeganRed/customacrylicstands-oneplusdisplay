@@ -14,6 +14,8 @@ interface CaseStudiesProps {
    * `/case-studies` passes `false` because its PageHeader already carries the title.
    */
   showHeader?: boolean;
+  /** Lead paragraph above the grid, used by the /case-studies/ index */
+  intro?: string;
   /** Render the headline result metrics on each card (home page) */
   showResults?: boolean;
   /**
@@ -37,6 +39,7 @@ export default function CaseStudies({
   title = "Success Stories",
   subtitle = "See how brands, retail chains and distributors have taken acrylic and PVC foam board displays into store",
   showHeader = true,
+  intro,
   showResults = false,
   action,
   currentPage = 1,
@@ -58,6 +61,12 @@ export default function CaseStudies({
             align="center"
             action={action}
           />
+        )}
+
+        {intro && (
+          <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-gray-600">
+            {intro}
+          </p>
         )}
 
         <div className="grid gap-8 md:grid-cols-3">

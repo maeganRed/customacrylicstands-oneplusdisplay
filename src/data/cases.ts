@@ -387,6 +387,15 @@ export const caseBySlug = (slug: string): CaseStudy | undefined =>
 export const relatedCases = (slug: string, limit = 3): CaseStudy[] =>
   caseStudies.filter((item) => item.slug !== slug).slice(0, limit);
 
+/** Head and lead paragraph for the case study index */
+export const caseIndexHeader = {
+  title: "Custom Retail Display Case Studies",
+  subtitle:
+    "Display programmes for brands, retail chains and distributors — what the brief asked for, how the structure was resolved, and how it was produced and packed.",
+  intro:
+    "Each project below shows how One Plus Display turns a retail brief into a finished acrylic or PVC foam board display rollout. Every case covers target market, structural design, lead time, and export packing—with client names anonymized under NDA.",
+};
+
 /** Closing call to action on the case study index */
 export const casesIndexCta = {
   title: "Contact Our Team For A Free Custom POP Display Plan",

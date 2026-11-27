@@ -27,7 +27,7 @@ rg "\[VERIFY\]" src
 | HP-12 | `US$18–65 per set at 500+ units` | `src/data/home.ts` → FAQ 价格题；`src/data/faq.ts` → 同一题 | 换成销售部的价格矩阵；页面已注 `typical, confirmed against artwork` |
 | HP-13 | Video `uploadDate: 2025-06-01` | `src/pages/index.astro` → `videoSchema` | 换成 YouTube 后台的实际发布日期 |
 | HP-14 | `US$9M+ annual sales` | `src/data/home.ts` → `homeTrustBar` | 换成财务台账的年销售额；确认口径（出厂价/含税）后在文案中注明 |
-| HP-15 | `ISO 2859-1 sampling`、六项测试清单（承重/色差/跌落/环境/包装/合规） | `src/data/home.ts` → `homeWhy.pillars.quality`、`homeQuality`、FAQ 质量题；`faq.ts` → 质量控制题 | 请 QC 确认抽样标准与 AQL 等级；确认后可补跌落高度、ΔE 阈值；测试视频到位后替换 `homeQuality.videos` 占位块 |
+| HP-15 | `agreed AQL inspection standards`（原 ISO 口径已撤下）、六项测试清单（承重/色差/跌落/环境/包装/合规） | `src/data/home.ts` → `homeWhy.pillars.quality`、`homeQuality`、FAQ 质量题；`faq.ts` → 质量控制题 | 请 QC 确认抽样标准与 AQL 等级；确认后可补跌落高度、ΔE 阈值；测试视频到位后替换 `homeQuality.videos` 占位块 |
 | HP-16 | `20–55 kg (44–121 lb) per shelf` | `src/data/home.ts` → `homeSpecStrip`、`homeCustomizationRows[0]`、`homeWhy.pillars.quality`、`homeQuality.tests`、新增 FAQ 承重题；`site.ts` → Hero slide 1/2/3 与 `homeDefinition.terms`；`advantages.ts`；`productDetails.ts` → 三个产品的 `Load per shelf` 行 | 口径来源：竞品 popdisplay.me 的 15–50 kg 上浮 5 kg，**不是实测值**。上线前须由 QC 按实际结构做承重测试并签字；若无法确认，退回为 `Load rated per structure` 并删除 kg 数值（单点回退，不动结构）。**不得写入任何 JSON-LD**：`index.astro` 的 `Organization` / `Service` / `OfferCatalog` 保持无承重、无价格 |
 
 > 审核方式：把真实值替换进 `value` / 文案字段，删除该行注释；再跑一次
@@ -91,7 +91,7 @@ import `homeQuality`，客户评价取 `testimonials` 前三条，因此只有�
 | JP-02 | `A batch is not finished when the last unit is packed…` | `src/data/jackLi.ts` → `quote.text` | 草稿口吻，待 Jack 本人确认或改写后再当作引述发布 |
 | JP-03 | `15+ years` factory production & quality | `src/data/jackLi.ts` → `hero.facts`；源头 `src/data/about.ts` → `aboutTeam` | 与 About 团队简介同一口径，确认年限后两边一起改 |
 
-> `ISO 2859-1` 抽样与六项测试沿用 HP-15，人物页不新增检测数值
+> `agreed AQL inspection standards` 抽样与六项测试沿用 HP-15，人物页不新增检测数值
 > （承重 kg、跌落高度、ΔE、AQL 等级仍为空白）。
 
 ---
@@ -120,7 +120,7 @@ import `homeQuality`，客户评价取 `testimonials` 前三条，因此只有�
 
 - `/home2/`（noindex 预览页）：文案在 `src/data/home2.ts`。信任带从 7 个数字减到 5 个
   （删掉 5,000+ / 98.6% / US$9M+，即 HP-02 / HP-06 / HP-14 不再出现在该页），
-  其余 HP 标记沿用：HP-04（3–15 mm）、HP-15（ISO 2859-1）、HP-16（承重，
+  其余 HP 标记沿用：HP-04（3–15 mm）、HP-15（agreed AQL）、HP-16（承重，
   仅出现在 hero qualifier 与 FAQ，不进 JSON-LD）。
 - `/quality/`：质检大块从首页移出后的完整承载页，文案在 `src/data/quality.ts`，
   沿用 HP-15 / HP-16，无新增数值。
@@ -150,7 +150,7 @@ import `homeQuality`，客户评价取 `testimonials` 前三条，因此只有�
 - 全页主语从"这款陈列卖得好"改为"你的品牌在线下的实体表达，我们负责落地"。首屏一屏 `Built Around Your Brand`、三屏 `Build Your Brand / One Shelf at a Time`（原 `Make Your Product`，业主认为定制客户买的是品牌表达）。
 - **本页不出现现货/在售/上市语义**：`in stores now`、`available now`、`on the market`、`in stock`、`shelf-ready` 一律不用；门店关系只写位置（"stands in those brands' stores"）。案例区标题由 `Displays in Stores Now` 改为 `Custom Display Programs We Manufacture`，副标题删除 `right now`。
 - `shelf-ready` 属零售包装（SRP）术语，已从定制区标题删除，改为 `From Brand Sketch to Finished Stand`。
-- 数字、认证与交期口径全部未变（MOQ 100 / 24 小时 / 3 个工作日 / 12–15 天 / ±1 mm / 3–15 mm / ISO 2859-1 / 六项认证）；工厂规模仍只在 `home2Scale` 一行；BP-01（客户 logo）状态不变。
+- 数字、认证与交期口径全部未变（MOQ 100 / 24 小时 / 3 个工作日 / 12–15 天 / ±1 mm / 3–15 mm / agreed AQL / 六项认证）；工厂规模仍只在 `home2Scale` 一行；BP-01（客户 logo）状态不变。
 
 ---
 

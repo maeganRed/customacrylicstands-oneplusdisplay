@@ -6,18 +6,15 @@ import Footer from "../components/Footer.tsx";
 import PageHeader from "../components/PageHeader.tsx";
 import FinalCTA from "../components/FinalCTA.tsx";
 import FaqAccordion from "../components/FaqAccordion.tsx";
-import { faqGroups, faqCta } from "../data/faq";
+import { faqPage, faqGroups, faqCta } from "../data/faq";
 ---
 
-<BaseLayout
-  title="FAQ"
-  description="Answers on minimum order quantity, free 3D design, sample lead times and fees, acrylic versus PVC foam board, bulk production, packing and FOB / CIF / DDP terms at One Plus Display."
->
+<BaseLayout title={faqPage.title} description={faqPage.description}>
   <Header client:load />
 
   <PageHeader
-    title="Frequently Asked Questions"
-    subtitle="Minimum order, sampling, materials, lead times, packing and trade terms — the answers buyers ask for first."
+    title={faqPage.h1}
+    subtitle={faqPage.subtitle}
     breadcrumbs={[
       { label: "Resources", href: "/news/" },
       { label: "FAQ" },

@@ -15,9 +15,9 @@ export const faqGroups: FaqGroup[] = [
     title: "Ordering & minimums",
     items: [
       {
-        question: "What is your minimum order quantity?",
+        question: "What is your MOQ, sample time, and bulk lead time?",
         answer:
-          "100 sets per design, for both acrylic and PVC foam board builds. We supply wholesale and bulk orders only, so we do not take single-unit or sample-only retail orders.",
+          "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 2 days (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
       },
       {
         question: "Can several designs share one order?",
@@ -30,10 +30,9 @@ export const faqGroups: FaqGroup[] = [
           "No. We work business to business with brands, retail chains, distributors and display companies. Every order starts from a project brief rather than a shopping cart.",
       },
       {
-        // [VERIFY] HP-12 US$18–65 per set at 500+ — typical range pending the sales team's price matrix
-        question: "How much does a custom acrylic display stand cost?",
+        question: "How much does a custom acrylic or PVC display stand cost?",
         answer:
-          "Most custom acrylic and PVC foam board displays fall between US$18 and US$65 per set at 500+ units, depending on size, material thickness, print coverage, fittings and packing. A 100-set test run sits at the upper end per unit. Send your product dimensions and target quantity for a line-item quote within 24 hours; the price is confirmed against artwork and the approved sample.",
+          "Unit price depends on stand dimensions, material type and thickness, UV print coverage, hardware (locks, LEDs, spinners), packing method, and order volume. Unit costs drop as quantities scale from 100 sets to 1,000+ or 10,000+ sets. Send your product size and target quantity for a clear line-item quote within 24 hours.",
       },
       {
         question: "How long is a quotation valid?",
@@ -71,9 +70,10 @@ export const faqGroups: FaqGroup[] = [
           "Yes. We print against Pantone references and check the result under color-calibrated lighting before sending a physical proof, because a screen render will not settle a color match.",
       },
       {
-        question: "Can we supply our own artwork?",
+        question:
+          "Can you print our brand logo and full-color graphics on acrylic and PVC?",
         answer:
-          "That is the fastest route. Send print-ready files with bleed and we will confirm the layout on the 3D render. If you only have a logo and product photography, our designers can build the artwork for approval before printing.",
+          "Yes. Because every display is built from scratch, we send a custom die-line template based on your signed structural drawing. Your team places brand graphics directly onto the template, or our designers lay out your artwork before direct-to-substrate UV flatbed printing.",
       },
     ],
   },
@@ -101,10 +101,9 @@ export const faqGroups: FaqGroup[] = [
           "Yes. Irregular and multi-tier structures are routine, usually screw-fixed. Rotating stands are built with turntable or castor fittings, and units can carry LED lighting or an LED screen. Hardware we do not produce ourselves is sourced and assembled in-house.",
       },
       {
-        // [VERIFY] HP-16 20–55 kg per shelf — competitor comparison figure, needs the QC load test
-        question: "How much weight can a stand carry?",
+        question: "How much weight can each display shelf hold?",
         answer:
-          "Standard shelves are rated at 20–55 kg (44–121 lb) each, depending on span, material and thickness. The rating is set with the drawing, not after it: heavier product or a longer span gets a thicker sheet, a folded base or a centre spine. Tell us the product weight per shelf and we size the structure to it, then send the load test sheet with the quote.",
+          "Shelf load capacity is engineered around your exact product weight, shelf span, and material thickness during the 3D design stage. For heavier bottles or boxed goods, we add thicker sheets, folded lips, or center support spines and test the load before bulk shipment.",
       },
     ],
   },
@@ -117,10 +116,9 @@ export const faqGroups: FaqGroup[] = [
           "12–15 days after the sample is approved and the deposit is received. The window covers printing, cutting, edge finishing, bonding, assembly, inspection and packing, because every step runs on our own floor.",
       },
       {
-        // [VERIFY] HP-15 ISO 2859-1 sampling — confirm the AQL level the QC team applies
-        question: "How is quality controlled?",
+        question: "How do you guarantee quality across a bulk order?",
         answer:
-          "Five full-time QC staff cover three gates: incoming material inspection, in-line checks at cutting, bending and assembly, and pre-shipment tests on the packed unit — load, drop and packing, sampled to ISO 2859-1. Dimensions, print color and hardware function are checked before packing, and every result is filed under the batch number.",
+          "Five full-time QC inspectors run three gates on every batch: incoming sheet checks, in-line dimensional and print checks (±1 mm tolerance), and pre-shipment load, drop, and packing tests. Every order ships with a signed batch inspection sheet and test videos.",
       },
       {
         question:
@@ -149,9 +147,9 @@ export const faqGroups: FaqGroup[] = [
           "Cartons for flat-packed and knock-down units, wooden crates with foam blocking for assembled acrylic, paper corner protection on printed faces and edges, and pallets where the destination warehouse needs them. Container load rate is above 90%.",
       },
       {
-        question: "Do the displays arrive assembled or flat-packed?",
+        question: "Do displays ship flat-packed, pre-assembled, or pre-filled?",
         answer:
-          "Both ways, and the choice is made at the drawing. Flat-packed is the default for export because it cuts freight and reaches a container load rate above 90%; a flat-packed unit assembles in under three minutes with no tools. Assembled units ship in wooden crates with foam blocking where store labour is not available.",
+          "We offer all three. Flat-pack is our default for export to reach a 90%+ container load rate and cut freight costs. We also ship pre-assembled units in wooden crates, or co-pack your merchandise into pre-filled displays at our Dongguan factory for direct delivery to your warehouse or distribution center.",
       },
       {
         question: "Which trade terms do you quote?",
@@ -172,6 +170,17 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
 ];
+
+/** Head copy for the /faq/ page */
+export const faqPage = {
+  title:
+    "Custom Display Stand FAQ: MOQ, Samples, Materials & Shipping | One Plus Display",
+  description:
+    "Direct answers for B2B buyers ordering custom acrylic and PVC foam board display stands: 100-set MOQ, free 24h 3D renders, 2-day samples, lead times, and FOB/CIF/DDP shipping.",
+  h1: "Custom Display Stand Manufacturer FAQ",
+  subtitle:
+    "Minimum order, sampling, materials, lead times, packing and trade terms — the answers buyers ask for first.",
+};
 
 /** Closing call to action on the FAQ page */
 export const faqCta = {

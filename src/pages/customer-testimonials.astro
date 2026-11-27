@@ -10,7 +10,7 @@ import { testimonials, testimonialsPage } from "../data/testimonials";
 ---
 
 <BaseLayout
-  title={testimonialsPage.title}
+  title={testimonialsPage.seoTitle}
   description={testimonialsPage.description}
 >
   <Header client:load />
@@ -18,7 +18,7 @@ import { testimonials, testimonialsPage } from "../data/testimonials";
   <main class="flex-grow">
     <!-- About Us subpage: full feedback list, signed by the named contact -->
     <PageHeader
-      title={testimonialsPage.title}
+      title={testimonialsPage.h1}
       subtitle={testimonialsPage.subtitle}
       breadcrumbs={[
         { label: "About Us", href: "/about-us/" },
@@ -31,6 +31,17 @@ import { testimonials, testimonialsPage } from "../data/testimonials";
       items={testimonials}
       title={testimonialsPage.sectionTitle}
     />
+
+    <div class="bg-gray-50 pb-14">
+      <div class="container-page flex flex-wrap justify-center gap-4">
+        <a href="/case-studies/" class="btn-outline">
+          Read detailed B2B display case studies
+        </a>
+        <a href="/quality/" class="btn-outline">
+          See how we verify batch consistency
+        </a>
+      </div>
+    </div>
 
     <FinalCTA />
   </main>

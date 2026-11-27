@@ -198,9 +198,15 @@ const structuredData = {
 
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
-            <h3 class="mb-6 text-sm font-bold uppercase tracking-wider text-gray-500">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500">
               {jackLi.quality.gatesLabel}
             </h3>
+            <a
+              href={jackLi.quality.gatesLink.href}
+              class="mb-5 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
+            >
+              {jackLi.quality.gatesLink.label}
+            </a>
             <ol class="border-l border-gray-200">
               {
                 qualityGates.map((gate) => (

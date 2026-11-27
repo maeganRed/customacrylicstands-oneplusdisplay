@@ -12,8 +12,9 @@ interface SectionHeaderProps {
   /**
    * `h2` for a page section (default). `h3` for a pillar inside a section that
    * already carries an h2 — the home page "Why One Plus Display" block.
+   * `h1` for a listing page whose section heading is the page heading (/news/).
    */
-  headingLevel?: "h2" | "h3";
+  headingLevel?: "h1" | "h2" | "h3";
   /** `dark` for dark section grounds: white title, gold highlight, light subtitle/link. Defaults to `light`. */
   tone?: "light" | "dark";
 }

@@ -33,9 +33,9 @@ export interface JackVerifyLink {
 
 export const jackLi = {
   seo: {
-    title: "Jack Li — Production & Quality Director",
+    title: "Jack Li | Production & Quality Director | One Plus Display",
     description:
-      "Jack Li runs production and quality at One Plus Display: scheduling, three inspection gates, six pre-shipment tests and the batch record that ships with every order. 15+ years on the factory floor.",
+      "Meet Jack Li, Production & Quality Director at One Plus Display in Dongguan. 15+ years leading custom acrylic and PVC display scheduling, 3-gate QC, and batch testing.",
   },
 
   hero: {
@@ -98,7 +98,7 @@ export const jackLi = {
     {
       title: "Pre-shipment testing",
       description:
-        "Load, drop, environmental and packaging tests run on the packed unit, sampled to ISO 2859-1. Results are photographed or filmed and filed under the batch number.",
+        "Load, drop, environmental and packaging tests run on the packed unit, sampled to agreed AQL sampling standards. Results are photographed or filmed and filed under the batch number.",
       meta: "Six tests per batch",
       icon: "shield",
     },
@@ -119,6 +119,10 @@ export const jackLi = {
       "The same protocol runs on a 100-set test order and a 5,000-set rollout. Nothing is sampled to a looser standard because the order is small.",
     gatesLabel: "The three gates",
     testsLabel: "The six tests",
+    gatesLink: {
+      label: "View the full 3-gate QC checklist",
+      href: "/quality/",
+    },
   },
 
   /* 04 — Factory floor proof */

@@ -43,7 +43,7 @@ export const advantages: Advantage[] = [
     title: "Checked Three Times, Not Once",
     description:
       "Incoming sheet, in-line unit, packed batch — results photographed, filed under the batch number and shipped with the documents.",
-    meta: "5 QC inspectors · ISO 2859-1",
+    meta: "5 QC inspectors · agreed AQL standards",
     icon: "shield",
   },
   {

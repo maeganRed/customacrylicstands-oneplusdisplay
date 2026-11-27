@@ -4,7 +4,7 @@ import type { Crumb } from "./Breadcrumbs";
 import PageHeader from "./PageHeader.tsx";
 import CaseStudies from "./CaseStudies.tsx";
 import FinalCTA from "./FinalCTA.tsx";
-import { casesIndexCta } from "../data/cases";
+import { caseIndexHeader, casesIndexCta } from "../data/cases";
 
 interface Props {
   /** Programmes of the current page */
@@ -22,13 +22,14 @@ const { items, breadcrumbs, currentPage, totalPages, basePath, pageBasePath } =
 
 <main class="flex-grow">
   <PageHeader
-    title="Case Studies"
-    subtitle="Display programmes for brands, retail chains and distributors — what the brief asked for, how the structure was resolved, and how it was produced and packed."
+    title={caseIndexHeader.title}
+    subtitle={caseIndexHeader.subtitle}
     breadcrumbs={breadcrumbs}
   />
 
   <CaseStudies
     showHeader={false}
+    intro={caseIndexHeader.intro}
     cases={items}
     currentPage={currentPage}
     totalPages={totalPages}

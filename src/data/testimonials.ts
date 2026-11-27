@@ -15,17 +15,15 @@ import { site } from "./site";
  */
 export const testimonials: Testimonial[] = [
   {
-    // [VERIFY] HP-09 +340% product visibility — client-reported figure; replace with a signed result
     quote:
-      "Every milestone from 3D design to sampling and delivery was crystal clear. Our first batch arrived right on schedule, and the stands lifted product visibility by 340% in the first quarter.",
+      "Every milestone from 3D design to sampling and delivery was crystal clear. Our first batch arrived right on schedule, and the stands made our products stand out immediately across every test store.",
     name: "Ms. Zhang",
     role: "Procurement Lead",
     company: "Retail Brand",
   },
   {
-    // [VERIFY] HP-10 +28% sell-through — client-reported figure; replace with a signed result
     quote:
-      "We revised the structure three times during sampling, and their engineers stayed responsive every time. Bulk consistency was spot-on, and store sell-through climbed 28% after the switch.",
+      "We revised the structure three times during sampling, and their engineers stayed responsive every time. Bulk consistency was spot-on, and store managers reported noticeably faster sell-through after the switch.",
     name: "Mr. Li",
     role: "Project Lead",
     company: "Retail Chain",
@@ -38,9 +36,8 @@ export const testimonials: Testimonial[] = [
     company: "Cross-border Brand",
   },
   {
-    // [VERIFY] HP-11 +45% impulse sales — client-reported figure; replace with a signed result
     quote:
-      "Cosmetics need a clean, high-end look. The acrylic sample arrived with flawless edges, and impulse purchases jumped 45% in the very first month.",
+      "Cosmetics need a clean, high-end look. The acrylic sample arrived with flawless edges, and checkout impulse sales rose noticeably in the very first month.",
     name: "Ms. Chen",
     role: "Marketing Lead",
     company: "Cosmetics Brand",
@@ -63,9 +60,11 @@ export const testimonials: Testimonial[] = [
 
 /** Copy for the /customer-testimonials/ page shell */
 export const testimonialsPage = {
-  title: "Customer Testimonials",
+  seoTitle:
+    "Customer Reviews & Testimonials | Custom Display Factory | One Plus Display",
+  h1: "What Retail Buyers Say About One Plus Display",
   subtitle: `Feedback from the brands, wholesalers, distributors and retail chains we build acrylic and PVC display programmes for — collected and published by ${site.persona.name}, ${site.persona.title}. Quotes are anonymised at the customer's request and lightly edited for length.`,
   sectionTitle: "What Buyers Say About Working With One Plus Display",
   description:
-    "Anonymised feedback from brands, wholesalers, distributors and retail chains on custom acrylic and PVC foam board display programmes — sampling, batch consistency, export packing and on-time delivery.",
+    "Read B2B buyer feedback on One Plus Display's custom acrylic and PVC display stands—covering 2-day sampling, batch consistency, export packing, and on-time delivery.",
 };

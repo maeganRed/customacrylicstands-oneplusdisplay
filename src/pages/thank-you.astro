@@ -3,9 +3,9 @@ export const prerender = true;
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
-import SectionHeader from "../components/SectionHeader.tsx";
+import ProcessSteps from "../components/ProcessSteps.tsx";
 import { Check, Factory } from "lucide-react";
-import { thankYouCopy, customizationSteps } from "../data/thankYou";
+import { thankYouCopy } from "../data/thankYou";
 ---
 
 <BaseLayout
@@ -54,36 +54,12 @@ import { thankYouCopy, customizationSteps } from "../data/thankYou";
 
     <section class="section border-t border-gray-100 bg-gray-50">
       <div class="container-page">
-        <SectionHeader title={thankYouCopy.processTitle} align="center" />
-
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
-          {
-            customizationSteps.map((step) => (
-              <article class="overflow-hidden rounded-xs border border-gray-200 bg-white shadow-sm">
-                <div class="relative aspect-video overflow-hidden bg-gray-100">
-                  <img
-                    src={step.image}
-                    alt={step.alt}
-                    loading="lazy"
-                    class="h-full w-full object-cover"
-                  />
-                  <span
-                    class="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-xs font-bold text-white ring-2 ring-white"
-                    aria-hidden="true"
-                  >
-                    {step.number}
-                  </span>
-                </div>
-                <div class="p-5">
-                  <h3 class="font-semibold text-gray-900">{step.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-gray-600">
-                    {step.text}
-                  </p>
-                </div>
-              </article>
-            ))
-          }
-        </div>
+        {/* Same six steps, titles and copy as /order-process/ */}
+        <ProcessSteps
+          variant="full"
+          title={thankYouCopy.processTitle}
+          eyebrow="What happens next"
+        />
       </div>
     </section>
   </main>

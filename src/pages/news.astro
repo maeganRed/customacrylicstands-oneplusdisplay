@@ -9,16 +9,17 @@ const posts = await getPosts();
 ---
 
 <BaseLayout
-  title="News"
-  description="Buying guides and production notes from the One Plus Display factory: acrylic versus PVC foam board, MOQ and sampling terms, lead times and export packing."
+  title="Custom Display Buying Guides & Factory Notes | One Plus Display"
+  description="Practical B2B buying guides on custom acrylic vs. PVC foam board displays, MOQ and sampling terms, retail load engineering, and 90%+ container export packing."
 >
   <Header client:load />
 
   <main class="flex-grow">
     <LatestNews
       posts={posts}
-      title="Buying Guides & Production Notes"
-      subtitle="What we have learned building acrylic and PVC foam board displays: material choice, order terms and freight."
+      headingLevel="h1"
+      title="Custom Display Buying Guides & Production Notes"
+      subtitle="Practical engineering and sourcing guides from our Dongguan display factory—covering material selection, order terms, store durability, and export freight."
       action={null}
     />
   </main>
