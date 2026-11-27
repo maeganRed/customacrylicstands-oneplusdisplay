@@ -18,6 +18,7 @@ import {
   productTrust,
 } from "../data/productPage";
 import { inquiryForm } from "../data/inquiry";
+import { orderStages } from "../data/orderProcess";
 import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
 import { images } from "../data/images";
@@ -58,6 +59,40 @@ const groups = product.specGroups;
 /** Per-product copy where supplied, otherwise the shared copy */
 const highlights = product.highlights ?? productHighlights;
 const features = product.features ?? productFeatures;
+
+/* Fixed factory-photo carousels beside the specification table. Alt text reuses
+   the order-process stage names so the two pages can never drift. */
+const specCarousels = [
+  {
+    href: "/order-process/",
+    title: "Order Process",
+    slides: [
+      images.placeholderProcess01,
+      images.placeholderProcess02,
+      images.placeholderProcess03,
+      images.placeholderProcess04,
+      images.placeholderProcess05,
+      images.placeholderProcess06,
+    ].map((src, index) => ({
+      src,
+      alt: `Step ${index + 1}: ${orderStages[index].label}`,
+    })),
+  },
+  {
+    href: "/about-us/",
+    title: "About One Plus Display",
+    slides: [
+      {
+        src: images.factoryManufacturing,
+        alt: "Factory line at One Plus Display",
+      },
+      {
+        src: images.placeholderFactoryStrength,
+        alt: "Factory strength at One Plus Display",
+      },
+    ],
+  },
+];
 
 /* Specification cells. Symmetric vertical padding on every row keeps a
    two-line PS note centred exactly like a single-line value. */
@@ -346,46 +381,88 @@ const structuredData = [
         <div class="lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-12">
           <!-- Fixed factory photos — identical on every product page. Two
                across above the table on phones, stacked in the left column
-               from lg up. Each photo plus its caption is one link. -->
+               from lg up. Each card is a photo carousel; the image area and
+               the caption below both link to the matching inner page. -->
           <div class="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
-            <a
-              href="/order-process/"
-              class="group flex flex-col overflow-hidden rounded-xs border border-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
-            >
-              <img
-                src={images.aboutAcrylicLine}
-                alt="Printing workshop at the One Plus Display factory in Dongguan"
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-                class="aspect-[4/3] w-full shrink-0 object-cover"
-              />
-              <span
-                class="flex flex-1 items-center justify-center bg-[#f6f8fb] px-2 py-2.5 text-center text-[13px] font-medium leading-snug text-gray-900 transition-colors group-hover:bg-primary-600 group-hover:text-white md:text-sm"
-              >
-                Order Process
-              </span>
-            </a>
-            <a
-              href="/about-us/"
-              class="group flex flex-col overflow-hidden rounded-xs border border-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
-            >
-              <img
-                src={images.aboutUvPrinter}
-                alt="Acrylic cutting and polishing equipment"
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-                class="aspect-[4/3] w-full shrink-0 object-cover"
-              />
-              <span
-                class="flex flex-1 items-center justify-center bg-[#f6f8fb] px-2 py-2.5 text-center text-[13px] font-medium leading-snug text-gray-900 transition-colors group-hover:bg-primary-600 group-hover:text-white md:text-sm"
-              >
-                About One Plus Display
-              </span>
-            </a>
+            {
+              specCarousels.map((carousel) => (
+                <div
+                  class="group flex flex-col overflow-hidden rounded-xs border border-gray-100"
+                  data-spec-carousel
+                >
+                  <div class="relative aspect-[4/3] w-full shrink-0 overflow-hidden">
+                    {carousel.slides.map((slide, index) => (
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        class={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                          index === 0 ? "opacity-100" : "opacity-0"
+                        }`}
+                        data-spec-slide
+                      />
+                    ))}
+                    <a
+                      href={carousel.href}
+                      class="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600"
+                    >
+                      <span class="sr-only">{carousel.title}</span>
+                    </a>
+                    {carousel.slides.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label="Previous image"
+                          data-spec-prev
+                          class="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/55 text-white transition-colors hover:bg-slate-900/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 md:left-2.5 md:h-10 md:w-10"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="h-4 w-4 md:h-5 md:w-5"
+                            aria-hidden="true"
+                          >
+                            <path d="M15 18l-6-6 6-6" />
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next image"
+                          data-spec-next
+                          class="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/55 text-white transition-colors hover:bg-slate-900/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 md:right-2.5 md:h-10 md:w-10"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="h-4 w-4 md:h-5 md:w-5"
+                            aria-hidden="true"
+                          >
+                            <path d="M9 18l6-6-6-6" />
+                          </svg>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <a
+                    href={carousel.href}
+                    class="flex flex-1 items-center justify-center bg-[#f6f8fb] px-2 py-2.5 text-center text-[13px] font-medium leading-snug text-gray-900 transition-colors group-hover:bg-primary-600 group-hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600 md:text-sm"
+                  >
+                    {carousel.title}
+                  </a>
+                </div>
+              ))
+            }
           </div>
           <div class="mt-6 overflow-hidden rounded-md bg-[#f6f8fb] lg:mt-0">
             <table class="spec-table w-full border-collapse">
@@ -450,6 +527,30 @@ const structuredData = [
 
   <!-- 08 — Inquiry CTA -->
   <FinalCTA title={productCta.title} description={productCta.description} />
+
+  {/* Photo carousels in Specifications — one handler for both cards */}
+  <script is:inline>
+    (() => {
+      for (const carousel of document.querySelectorAll("[data-spec-carousel]")) {
+        const slides = [...carousel.querySelectorAll("[data-spec-slide]")];
+        const previous = carousel.querySelector("[data-spec-prev]");
+        const next = carousel.querySelector("[data-spec-next]");
+        if (slides.length < 2 || !previous || !next) continue;
+
+        let current = 0;
+        const show = (index) => {
+          current = (index + slides.length) % slides.length;
+          slides.forEach((slide, i) => {
+            slide.classList.toggle("opacity-100", i === current);
+            slide.classList.toggle("opacity-0", i !== current);
+          });
+        };
+
+        previous.addEventListener("click", () => show(current - 1));
+        next.addEventListener("click", () => show(current + 1));
+      }
+    })();
+  </script>
 
   {/* Inline and last so every anchor target exists when it runs */}
   <script is:inline>

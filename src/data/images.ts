@@ -124,6 +124,7 @@ export const images = {
      `process-01…06.webp` (800×600) are still flat #dbe8f7 placeholders:
      overwrite the file in `public/images/placeholders/` (same name) to drop
      in real photography. */
+  factoryManufacturing: "/images/placeholders/factory-manufacturing.webp",
   placeholderFactoryStrength:
     "/images/placeholders/factory-strength.webp",
   placeholderProcess01: "/images/placeholders/process-01.webp",
