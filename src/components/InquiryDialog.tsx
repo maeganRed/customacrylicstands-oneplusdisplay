@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, MessageCircle, X } from "lucide-react";
 import { quoteDialog } from "../data/inquiry";
-import { jackLi } from "../data/jackLi";
 import { site } from "../data/site";
 import InquiryForm from "./InquiryForm";
+import QuotePanel from "./QuotePanel";
 
 /**
  * Pop-up quote form. Mounted once in BaseLayout, so every page gets the same
@@ -151,48 +151,7 @@ export default function InquiryDialog() {
 
               <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
                 {/* Left rail: the offer, on the same blueprint ground as the CTA band */}
-                <aside className="relative overflow-hidden bg-linear-to-br from-primary-700 via-navy-900 to-navy-950 px-6 py-7 text-white sm:px-8">
-                  <div className="texture-grid" aria-hidden="true" />
-
-                  <div className="relative z-10">
-                    <p className="eyebrow text-primary-200">{quoteDialog.eyebrow}</p>
-                    <h2
-                      id="quote-dialog-title"
-                      className="mt-3 text-xl leading-tight font-bold sm:text-2xl"
-                    >
-                      {quoteDialog.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-primary-100">
-                      {quoteDialog.subtitle}
-                    </p>
-
-                    {/* Portrait: the person who signs the sample and the batch
-                        record, so the form has a face behind it */}
-                    <img
-                      src={jackLi.hero.image}
-                      alt={jackLi.hero.imageAlt}
-                      className="mx-auto mt-6 aspect-square w-full max-w-[15rem] rounded-card object-cover shadow-lg ring-1 ring-white/20"
-                    />
-                    <p className="mt-3 text-center text-sm font-semibold text-white">
-                      {site.persona.name}
-                    </p>
-                    <p className="text-center text-xs text-primary-200">
-                      {site.persona.title}
-                    </p>
-
-                    <ul className="mt-6 hidden space-y-3 border-t border-white/15 pt-6 text-sm text-primary-100 lg:block">
-                      {quoteDialog.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5">
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-primary-300"
-                            aria-hidden="true"
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </aside>
+                <QuotePanel showPoints titleId="quote-dialog-title" />
 
                 {/* Right side: the five fields, identical to the product page form */}
                 <div className="px-5 py-6 sm:px-8 sm:py-8">

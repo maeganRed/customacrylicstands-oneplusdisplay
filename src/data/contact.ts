@@ -29,16 +29,13 @@ export interface ContactChannel {
 }
 
 /**
- * The quote panel itself: heading, the field labels, the MOQ confirmation and
- * the copy around the email-draft submit. Field hints that already exist
- * elsewhere (`inquiryForm.privacy`, upload label and note,
- * `quantitySelect.options`) are imported by the page rather than repeated here.
+ * The inquiry form's field copy: labels, the MOQ confirmation and the submit
+ * button. The panel heading uses `quoteDialog` (same as the inquiry dialog);
+ * hints that already exist elsewhere (`inquiryForm.privacy`, upload label and
+ * note, `quantitySelect.options`) are imported by the form rather than
+ * repeated here.
  */
 export const contactForm = {
-  title: "Request a Free Quote",
-  subtitle:
-    "Please send us a message if you have any questions or request a quote. We will be back to you within 24 hours.",
-
   nameLabel: "Name",
   emailLabel: "Email",
   companyLabel: "Company / Brand Name",
