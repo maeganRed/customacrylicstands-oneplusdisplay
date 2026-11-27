@@ -421,7 +421,30 @@ export const CATALOGUE_PAGE_SIZE = 12;
  * the buyer, so the page is a reference library rather than stock.
  */
 export const catalogueSubtitle =
-  "These are reference builds, not stock items. Every one is re-drawn to your product, shelf and brand — start from the closest and tell us what to change.";
+  "One Plus Display manufactures 100% custom acrylic and PVC foam board POP retail displays in Dongguan, China, starting at 100 sets per design. None of the builds below are off-the-shelf stock. Every stand is re-engineered from scratch around your product dimensions, weight load, brand artwork, and store planogram—backed by a free 24-hour 3D render and a 2-day physical sample.";
+
+/** "How to Use This Catalog" block under the catalogue grid */
+export const catalogueGuide = {
+  title: "How to Use This Catalog",
+  items: [
+    {
+      title: "Start by display style",
+      text: "Choose from floor-standing units, countertop stands, pegboard hook racks, lockable cases, LED displays, or rotating spinners.",
+    },
+    {
+      title: "Start by retail sector",
+      text: "Filter builds engineered for cosmetics, vape and smoke shops, food and beverage, jewelry, tech accessories, toys, or trade shows.",
+    },
+    {
+      title: "Combine materials freely",
+      text: "Build in clear or colored acrylic, full-color UV-printed PVC foam board, or a hybrid structure—all produced under one 23,000 m² roof.",
+    },
+  ],
+  cta: {
+    label: "Send Your SKU Specs for a Free 3D Display Plan",
+    href: "/contact/",
+  },
+};
 
 export const productsByCategory = (slug: string): Product[] =>
   products.filter((product) => product.categorySlug === slug);

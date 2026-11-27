@@ -1,0 +1,96 @@
+---
+import { ArrowRight, Check } from "lucide-react";
+import type { Category } from "../types";
+import { categoryBySlug } from "../data/categories";
+import { categoryHref } from "../data/routes";
+import FaqAccordion from "./FaqAccordion.tsx";
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+
+/** Related categories, resolved by slug and dropped if a slug no longer exists */
+const related = (category.relatedSlugs ?? [])
+  .map((slug) => categoryBySlug(slug))
+  .filter((item): item is Category => Boolean(item));
+
+/** "Materials: sentence" → bold label + sentence; plain sentences stay plain */
+const splitSpec = (spec: string): { label: string; text: string } => {
+  const colon = spec.indexOf(": ");
+  if (colon === -1) return { label: "", text: spec };
+  return { label: spec.slice(0, colon), text: spec.slice(colon + 2) };
+};
+---
+
+<section class="mt-12 border-t border-gray-200 pt-10">
+  {category.intro && (
+    <p class="max-w-3xl text-lg leading-relaxed text-gray-600">
+      {category.intro}
+    </p>
+  )}
+
+  {category.specs && category.specs.length > 0 && (
+    <div class="mt-10">
+      <h2 class="text-xl font-bold text-gray-900">
+        Engineering &amp; Customization Specs
+      </h2>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {category.specs.map((spec) => {
+          const { label, text } = splitSpec(spec);
+          return (
+            <li class="flex gap-2.5 border-l border-gray-200 pl-4">
+              <Check
+                className="mt-1 h-4 w-4 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              <span class="text-sm leading-relaxed text-gray-600">
+                {label && (
+                  <strong class="font-semibold text-gray-900">{label}: </strong>
+                )}
+                {text}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
+
+  {category.faqs && category.faqs.length > 0 && (
+    <div class="mt-10">
+      <h2 class="mb-4 text-xl font-bold text-gray-900">
+        Frequently Asked Questions
+      </h2>
+      <FaqAccordion variant="list" items={category.faqs} />
+    </div>
+  )}
+
+  {related.length > 0 && (
+    <div class="mt-10 border-t border-gray-200 pt-6">
+      <p class="eyebrow mb-3">Related Categories</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {related.map((item) => (
+          <li>
+            <a
+              href={categoryHref(item)}
+              class="inline-flex items-center gap-1 font-medium text-primary-600 hover:underline"
+            >
+              {item.name}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {category.ctaLabel && (
+    <div class="mt-8">
+      <a href="/contact/" class="btn-primary" data-inquiry-open>
+        {category.ctaLabel}
+      </a>
+    </div>
+  )}
+</section>

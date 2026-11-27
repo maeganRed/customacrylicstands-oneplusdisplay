@@ -62,13 +62,17 @@ const meta =
       }
     : props.kind === "industry"
       ? {
-          title: `Display Stands for ${sectorName(props.category.name)}`,
-          description: props.category.description,
+          title:
+            props.category.seoTitle ??
+            `Display Stands for ${sectorName(props.category.name)}`,
+          description:
+            props.category.seoDescription ?? props.category.description,
           image: props.category.image,
         }
       : {
-          title: props.category.name,
-          description: props.category.description,
+          title: props.category.seoTitle ?? props.category.name,
+          description:
+            props.category.seoDescription ?? props.category.description,
           image: props.category.image,
         };
 
@@ -76,7 +80,7 @@ const meta =
 const listing =
   props.kind === "style"
     ? {
-        title: props.category.name,
+        title: props.category.h1 ?? props.category.name,
         subtitle: `${props.category.description} Every build here is a starting point: we re-draw it around your product, your shelf and your brand.`,
         breadcrumbs: [
           { label: "POP Retail Displays", href: "/pop-retail-displays/" },
@@ -84,10 +88,13 @@ const listing =
         ],
         items: allProducts.filter((p) => p.categorySlug === props.category.slug),
         activeSlug: props.category.slug,
+        category: props.category,
       }
     : props.kind === "industry"
       ? {
-          title: `Display Stands for ${sectorName(props.category.name)}`,
+          title:
+            props.category.h1 ??
+            `Display Stands for ${sectorName(props.category.name)}`,
           subtitle: `${props.category.description} The builds below are starting points for this sector, not stock — we re-size, re-print and re-finish them for your planogram.`,
           breadcrumbs: [
             { label: "POP Retail Displays", href: "/pop-retail-displays/" },
@@ -95,6 +102,7 @@ const listing =
           ],
           items: allProducts.filter((p) => p.industrySlugs.includes(props.category.slug)),
           activeSlug: props.category.slug,
+          category: props.category,
         }
       : null;
 
@@ -127,6 +135,7 @@ const pageTitle = meta.title.endsWith(titleSuffix)
         breadcrumbs={listing.breadcrumbs}
         items={listing.items}
         activeSlug={listing.activeSlug}
+        category={listing.category}
       />
     )
   }

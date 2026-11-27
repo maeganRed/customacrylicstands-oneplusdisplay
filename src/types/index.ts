@@ -91,6 +91,12 @@ export interface CaseResult {
 /** Style = how the stand is built; industry = who it is merchandised for */
 export type CategoryGroup = "style" | "industry";
 
+/** Conversion card shown on a category that has no reference builds yet */
+export interface CategoryEmptyCard {
+  title: string;
+  body: string;
+}
+
 export interface Category {
   slug: string;
   name: string;
@@ -99,6 +105,24 @@ export interface Category {
   description: string;
   image: string;
   alt: string;
+  /** Full <title> from the SEO plan; falls back to `name` when absent */
+  seoTitle?: string;
+  /** <meta name="description">; falls back to `description` */
+  seoDescription?: string;
+  /** Page heading; falls back to the name-based heading */
+  h1?: string;
+  /** One-paragraph GEO introduction under the product grid */
+  intro?: string;
+  /** Three engineering / customization points, each "Label: sentence" */
+  specs?: string[];
+  /** Two sector questions under the specs */
+  faqs?: FaqItem[];
+  /** Slugs of three related categories, rendered as cross-links */
+  relatedSlugs?: string[];
+  /** Label of the closing call-to-action button */
+  ctaLabel?: string;
+  /** Shown instead of the plain empty message when the category has no builds */
+  emptyCard?: CategoryEmptyCard;
 }
 
 /** One short label in the 2×2 highlight strip under the product gallery */

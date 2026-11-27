@@ -3,7 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import CataloguePage from "../components/CataloguePage.astro";
-import { CATALOGUE_PAGE_SIZE, catalogueSubtitle } from "../data/products";
+import {
+  CATALOGUE_PAGE_SIZE,
+  catalogueGuide,
+  catalogueSubtitle,
+} from "../data/products";
 import { getProducts } from "../lib/cms";
 
 const products = await getProducts();
@@ -12,13 +16,13 @@ const items = products.slice(0, CATALOGUE_PAGE_SIZE);
 ---
 
 <BaseLayout
-  title="POP Retail Display Builds"
-  description="Reference builds for custom acrylic and PVC foam board POP displays: floor-standing, countertop, pegboard and hook, collectible and toy, LED, spinner and rotating units. Each one is re-drawn to your product, shelf and brand."
+  title="Custom POP Retail Displays | Acrylic & PVC Display Stands | One Plus Display"
+  description="Browse custom acrylic and PVC foam board POP retail display builds by style or industry. 100% custom-engineered to your SKU, MOQ 100 sets, free 3D render in 24h."
 >
   <Header client:load />
 
   <CataloguePage
-    title="POP Retail Display Builds"
+    title="Custom POP Retail Display Builds"
     subtitle={catalogueSubtitle}
     breadcrumbs={[{ label: "POP Retail Displays" }]}
     items={items}
@@ -26,7 +30,28 @@ const items = products.slice(0, CATALOGUE_PAGE_SIZE);
     totalPages={totalPages}
     basePath="/pop-retail-displays/"
     pageBasePath="/pop-retail-displays/page"
-  />
+  >
+    <section class="mt-12 border-t border-gray-200 pt-10">
+      <h2 class="text-xl font-bold text-gray-900">{catalogueGuide.title}</h2>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {
+          catalogueGuide.items.map((item) => (
+            <li class="border-l border-gray-200 pl-4">
+              <h3 class="text-sm font-semibold text-gray-900">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                {item.text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={catalogueGuide.cta.href}
+        class="btn-primary mt-8"
+        data-inquiry-open>{catalogueGuide.cta.label}</a
+      >
+    </section>
+  </CataloguePage>
 
   <Footer />
 </BaseLayout>

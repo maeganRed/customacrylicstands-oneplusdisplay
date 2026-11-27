@@ -277,6 +277,16 @@ function mapCategory(row: WpEntity, group: Category["group"]): Category {
     description: decodeHtml(row.description ?? ""),
     image: local?.image ?? images.styleFloorStanding,
     alt: local?.alt ?? "",
+    /* SEO/GEO copy lives only in categories.ts; WP owns the taxonomy itself */
+    seoTitle: local?.seoTitle,
+    seoDescription: local?.seoDescription,
+    h1: local?.h1,
+    intro: local?.intro,
+    specs: local?.specs,
+    faqs: local?.faqs,
+    relatedSlugs: local?.relatedSlugs,
+    ctaLabel: local?.ctaLabel,
+    emptyCard: local?.emptyCard,
   };
 }
 
