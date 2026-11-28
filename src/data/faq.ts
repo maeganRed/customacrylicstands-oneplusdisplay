@@ -17,7 +17,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is your MOQ, sample time, and bulk lead time?",
         answer:
-          "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 2 days (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
+          "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 48 hours (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
       },
       {
         question: "Can several designs share one order?",
@@ -57,7 +57,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long does a sample take?",
         answer:
-          "2 days for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer and we say so before you commit.",
+          "48 hours for a standard acrylic or PVC foam board build, counted from approved artwork and dimensions. Structures with locks, lighting or multiple bonded parts take longer and we say so before you commit.",
       },
       {
         question: "What does a sample cost?",
@@ -176,7 +176,7 @@ export const faqPage = {
   title:
     "Custom Display Stand FAQ: MOQ, Samples, Materials & Shipping | One Plus Display",
   description:
-    "Direct answers for B2B buyers ordering custom acrylic and PVC foam board display stands: 100-set MOQ, free 24h 3D renders, 2-day samples, lead times, and FOB/CIF/DDP shipping.",
+    "Direct answers for B2B buyers ordering custom acrylic and PVC foam board display stands: 100-set MOQ, free 24h 3D renders, 48H samples, lead times, and FOB/CIF/DDP shipping.",
   h1: "Custom Display Stand Manufacturer FAQ",
   subtitle:
     "Minimum order, sampling, materials, lead times, packing and trade terms — the answers buyers ask for first.",

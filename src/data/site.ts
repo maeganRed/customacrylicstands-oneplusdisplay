@@ -11,7 +11,7 @@ export const site = {
   legalName: "One Plus Display Co., Ltd.",
   tagline: "Custom Acrylic & PVC Foam Board Display Stands",
   description:
-    "Factory-direct custom acrylic and PVC foam board display manufacturer for brands, retailers and distributors worldwide — MOQ 100 sets, free 3D render in 24 hours, sample built in 2 days.",
+    "Factory-direct custom acrylic and PVC foam board display manufacturer for brands, retailers and distributors worldwide — MOQ 100 sets, free 3D render in 24 hours, sample built in 48 hours.",
   /** Used for canonical URLs, sitemap and Open Graph. Keep in sync with astro.config.mjs */
   url: "https://www.customacrylicstands.com",
   locale: "en",
@@ -75,7 +75,7 @@ export const site = {
    */
   hero: {
     ctaNote:
-      "Free 3D render in 24h · Sample in 2 days · Bulk in 12–15 days · MOQ 100 sets",
+      "Solution in 24 Hours · Samples in 48 Hours · Bulk in 12–15 Days · MOQ 100 Sets",
     slides: [
       {
         badge: "One Plus Display · Direct Acrylic Display Factory Since 2013",
@@ -84,7 +84,7 @@ export const site = {
         qualifiers: [],
         highlights: [],
         description:
-          "Turn crowded retail aisles into your brand's spotlight. Send your product dimensions and launch date—we handle 3D design, 2-day sampling, bulk production, and global shipping from our Dongguan factory.",
+          "Turn crowded retail aisles into your brand's spotlight. Send your product dimensions and launch date—we handle 3D design, 48H sampling, bulk production, and global shipping from our Dongguan factory.",
         primaryCta: {
           label: "Get Your Free 3D Design & Quote",
           href: "/contact/",
@@ -138,7 +138,7 @@ export const site = {
 
   // [VERIFY] HP-02 5,000+ brands served — replace with the customer count on file
   footerBlurb:
-    "Custom acrylic and PVC foam board display stands, made by One Plus Display in our own 23,000 m² plant since 2013. MOQ 100 sets · free 3D render in 24 hours · sample built in 2 days · 5,000+ brands served.",
+    "Custom acrylic and PVC foam board display stands, made by One Plus Display in our own 23,000 m² plant since 2013. MOQ 100 sets · free 3D render in 24 hours · sample built in 48 hours · 5,000+ brands served.",
 
   seo: {
     defaultTitle:
@@ -146,7 +146,7 @@ export const site = {
     /** Set to "" to skip the suffix, e.g. "About Us | One Plus Display" */
     titleSuffix: "One Plus Display",
     defaultDescription:
-      "Factory-direct custom acrylic and PVC foam board display stands: MOQ 100 sets, free 3D render in 24 hours, sample built in 2 days, bulk runs in 12–15 days.",
+      "Factory-direct custom acrylic and PVC foam board display stands: MOQ 100 sets, free 3D render in 24 hours, sample built in 48 hours, bulk runs in 12–15 days.",
     ogImage: images.ogImage,
   },
 };

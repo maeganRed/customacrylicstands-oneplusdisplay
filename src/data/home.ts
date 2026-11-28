@@ -25,7 +25,7 @@ import { categories } from "./categories";
  * figures in every section:
  *   - factory scale (13+ / 23,000 m² / 350,000+) → the four large figures in
  *     the Why block, nowhere else on the page
- *   - fulfilment times (24 h quote / 2-day sample / 12–15-day bulk) → the
+ *   - fulfilment times (24 h quote / 48H sample / 12–15-day bulk) → the
  *     process section only; hero description and final CTA stay promise-style
  *   - customers and exports (5,000+ / 40+) → hero badge only
  *   - MOQ and price → definition terms line and FAQ, never in CTA buttons
@@ -59,7 +59,7 @@ export const homeFacts = {
   stats: [
     { value: "±1 mm", label: "CUT & DRILL TOLERANCE" },
     { value: "100 sets", label: "MINIMUM ORDER (MOQ)" },
-    { value: "2 days", label: "SAMPLE WITH PHOTO & VIDEO" },
+    { value: "48H", label: "SAMPLE DELIVERY · PHOTO & VIDEO" },
     { value: "12–15 days", label: "BULK PRODUCTION LEAD TIME" },
   ],
 };
@@ -142,7 +142,7 @@ export const homeSections = {
   customization: {
     title: "**Design, Sampling & Production** Under One Roof",
     subtitle:
-      "Complete custom acrylic display solutions with no middlemen. Our Dongguan factory manages concept design, 2-day prototyping, bulk production, and export shipping in-house.",
+      "Complete custom acrylic display solutions with no middlemen. Our Dongguan factory manages concept design, 48H prototyping, bulk production, and export shipping in-house.",
     cta: {
       label: "Start Your Custom Display Project",
       href: "/contact/",
@@ -274,8 +274,8 @@ export const homeCustomizationRows: CustomizationRow[] = [
   },
   {
     label: "02 · PROTOTYPING",
-    title: "2-Day Prototyping Before Bulk Runs",
-    body: "Validate the structure, size, and finish with a physical prototype built on our own line in 2 days. We catch and fix every detail before mass production starts.",
+    title: "48H Sample Delivery Before Bulk Runs",
+    body: "Validate the structure, size, and finish with a physical prototype built on our own line in 48 hours. We catch and fix every detail before mass production starts.",
     image: {
       src: images.aboutLaminating,
       alt: "One Plus Display sample room holding approved custom display prototypes",
@@ -358,13 +358,13 @@ export const videosPageCta = {
 
 export const homeFaqTitle = "Common **Buyer Questions**";
 export const homeFaqSubtitle =
-  "Straight answers from a direct custom acrylic display supplier on MOQ, 2-day samples, shelf load, pricing, and global shipping.";
+  "Straight answers from a direct custom acrylic display supplier on MOQ, 48H samples, shelf load, pricing, and global shipping.";
 
 /**
  * Full home page FAQ, merged to fifteen items: overlapping design, material
  * and quotation questions are combined so each topic is answered once, in
  * full. Answers use the same facts as /faq/ and the order process page:
- * 100-set minimum, 2-day samples, 12–15 day bulk production, ±1 mm tolerance,
+ * 100-set minimum, 48H samples, 12–15 day bulk production, ±1 mm tolerance,
  * 1.2 × 2.4 m sheet, FOB / CIF / DDP. No prices beyond the sample fee and no
  * certificate numbers are claimed.
  */
@@ -392,7 +392,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "What is your MOQ, sample time, and bulk lead time?",
     answer:
-      "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 2 days (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
+      "Our MOQ is 100 sets per design. Free 3D renders arrive within 24 hours, standard physical samples take 48 hours (about US$100, refunded at 100 sets), and bulk production ships in 12–15 days after sample approval and deposit.",
   },
   {
     question: "Can I order a physical sample before committing to a bulk order?",
@@ -402,7 +402,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "How fast can you make a custom sample?",
     answer:
-      "Standard acrylic or PVC foam board samples take 2 days after you approve the dimensions and artwork. Complex units with locks, LED lighting, or multi-part structures take slightly longer, and we confirm the exact timeline before you pay.",
+      "Standard acrylic or PVC foam board samples take 48 hours after you approve the dimensions and artwork. Complex units with locks, LED lighting, or multi-part structures take slightly longer, and we confirm the exact timeline before you pay.",
   },
   {
     question: "How long does bulk production take?",
@@ -478,7 +478,7 @@ export interface HomeDefinition {
 export const homeDefinition: HomeDefinition = {
   title: "Your Factory-Direct **Custom Acrylic Display Supplier**",
   paragraph:
-    "One Plus Display is a direct custom acrylic display supplier in Dongguan, China. We manufacture acrylic and PVC foam board promotional displays for retail stores, brands, and wholesalers. One team handles your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+    "One Plus Display is a direct custom acrylic display supplier in Dongguan, China. We manufacture acrylic and PVC foam board promotional displays for retail stores, brands, and wholesalers. One team handles your 24H solution confirmation, 48H sample delivery, mass production, and FOB, CIF, or DDP delivery.",
   terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
     { label: "Tour our factory", href: "/about-us/" },
@@ -508,11 +508,11 @@ export const homeOffer = {
   eyebrow: "ZERO-RISK ORDERING SINCE 2013",
   title: "One-Stop **Custom Acrylic Display Solutions**",
   subtitle:
-    "From free 24-hour 3D design and 2-day sampling to bulk production and global warehouse delivery.",
+    "From 24H solution confirmation and 48H sample delivery to bulk production and global warehouse delivery.",
   items: [
-    "Free 3D render within 24 hours, built to your exact product size and artwork",
+    "24H solution confirmation, with a free 3D render built to your exact product size and artwork",
     "Unlimited free drawing revisions until you sign off on every detail",
-    "Physical sample in 2 days, backed by inspection photos and an assembly video",
+    "48H sample delivery, backed by inspection photos and an assembly video",
     "Load, drop, and packing test videos included with every bulk shipment",
   ],
   tiersTitle: "Scale Your Rollout, Lower Your Unit Cost",
@@ -551,7 +551,7 @@ export const homeCta = {
   description:
     "Send your product details, rough sketch, or reference photos today. Our engineering team will review feasibility and reply with a free 3D render and quote within 24 hours.",
   bullets: [
-    "Free 3D render delivered in 24 hours",
+    "Free 3D render in 24H and a physical sample in 48H",
     "Unlimited free drawing revisions until sign-off",
     "Sample fee (~US$100) fully refunded at 100 sets",
     "Load, drop, and packing test videos with every batch",

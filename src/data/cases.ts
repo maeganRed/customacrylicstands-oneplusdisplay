@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
     year: "2025",
     volume: "1,200 sets",
     quote:
-      "The brief called for a stand the brand could photograph product on directly, so the acrylic had to stay optically clear at 8 mm thick while carrying a powered header. We prototyped the shelf bracket in 2 days and moved the cable channel into the rear extrusion.",
+      "The brief called for a stand the brand could photograph product on directly, so the acrylic had to stay optically clear at 8 mm thick while carrying a powered header. We prototyped the shelf bracket in 48 hours and moved the cable channel into the rear extrusion.",
     quoteBy: engineeringNote,
     image: images.caseElectronicsUs,
     alt: "Four-tier clear acrylic floor display stand with a black backlit header",
@@ -42,7 +42,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Sets produced", value: "1,200" },
       // [VERIFY] HP-09 +340% product visibility — client-reported figure; replace with a signed result
       { label: "Product visibility", value: "+340%" },
-      { label: "Sample build", value: "2 days" },
+      { label: "Sample build", value: "48 hours" },
       { label: "Bulk lead time", value: "15 days" },
     ],
     body: [
@@ -135,7 +135,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Where it stands now",
         paragraphs: [
-          "The structure has since been adapted for two further categories in the same chain, with the shelf count changed and the print panel re-issued. Because the tooling lives with the cut file, a new version can sample in 2 days rather than weeks.",
+          "The structure has since been adapted for two further categories in the same chain, with the shelf count changed and the print panel re-issued. Because the tooling lives with the cut file, a new version can sample in 48 hours rather than weeks.",
         ],
       },
     ],

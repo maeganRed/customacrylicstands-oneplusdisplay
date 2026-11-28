@@ -50,8 +50,8 @@ export const quoteDialog = {
   subtitle:
     "Send the details below and Jack's team replies within one business day with a free 3D render, pricing and lead time.",
   points: [
-    "Free 3D render in 24 hours",
-    "Sample built in 2 days, fee refunded at 100 sets",
+    "24H solution confirmation, free 3D render",
+    "48H sample delivery, fee refunded at 100 sets",
     "Factory-direct price from 100 sets",
   ],
   closeLabel: "Close the quote form",

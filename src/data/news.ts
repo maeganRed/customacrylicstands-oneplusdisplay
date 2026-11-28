@@ -70,14 +70,14 @@ export const news: NewsPost[] = [
         heading: "How we decide, in practice",
         paragraphs: [
           "For a first order, we usually build one sample in the material we recommend rather than two half-samples in both. Seeing a real unit under real store lighting settles the argument faster than a comparison table.",
-          "Samples are built in 2 days for standard builds in either material, and the sample fee — normally around US$100 depending on complexity — is refunded once your order reaches 100 sets.",
+          "Samples are built in 48 hours for standard builds in either material, and the sample fee — normally around US$100 depending on complexity — is refunded once your order reaches 100 sets.",
         ],
       },
     ],
   },
   {
     slug: "moq-samples-and-lead-times",
-    title: "100 Sets, 2-Day Samples, 12–15 Day Bulk: How Our Factory Terms Work",
+    title: "100 Sets, 48H Samples, 12–15 Day Bulk: How Our Factory Terms Work",
     excerpt:
       "A clear breakdown of what our 100-set MOQ covers, how the US$100 sample refund works, what happens during 12–15 day mass production, and how to lock in your quote.",
     date: "2026-08-05",
@@ -101,14 +101,14 @@ export const news: NewsPost[] = [
         ],
       },
       {
-        heading: "Sampling: 2 days, about US$100",
+        heading: "Sampling: 48 hours, about US$100",
         paragraphs: [
-          "A standard acrylic or PVC foam board sample is built in 2 days once the drawing and artwork are approved. Complex structures with lighting, locks or multi-part assembly take longer, and we say so at the quotation stage rather than after the fact.",
+          "A standard acrylic or PVC foam board sample is built in 48 hours once the drawing and artwork are approved. Complex structures with lighting, locks or multi-part assembly take longer, and we say so at the quotation stage rather than after the fact.",
           "The sample fee is normally around US$100 for mainstream builds and varies with the complexity of the project. It is refunded when your order reaches 100 sets — so the sample effectively becomes free on a production order.",
         ],
         bullets: [
           "3D render before sampling — free, revised until you approve",
-          "Physical sample built in 2 days for standard structures",
+          "Physical sample built in 48 hours for standard structures",
           "Around US$100 depending on complexity, refunded at 100 sets",
         ],
       },

@@ -32,7 +32,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Floor-Standing Display Stands | Acrylic & PVC Floor Displays | One Plus Display",
     seoDescription:
-      "Factory-direct custom floor-standing acrylic and PVC foam board display stands for retail aisles and promotions. MOQ 100 sets, flat-pack export, 2-day sample.",
+      "Factory-direct custom floor-standing acrylic and PVC foam board display stands for retail aisles and promotions. MOQ 100 sets, flat-pack export, 48H sample.",
     h1: "Custom Floor-Standing Display Stands",
     intro:
       "Custom floor-standing display stands put your full product line directly into high-traffic supermarket aisles, end caps, and specialty store floors. One Plus Display engineers freestanding acrylic and PVC foam board floor units to match your exact shelf load, brand artwork, and store footprint—with MOQ 100 sets and flat-pack shipping for a 90%+ container load rate.",
@@ -72,7 +72,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Countertop Display Stands | Acrylic & PVC Counter Displays | One Plus Display",
     seoDescription:
-      "Custom acrylic and PVC countertop display stands for checkout lanes, tester bars, and retail counters. Built to your product size, MOQ 100 sets, 2-day sampling.",
+      "Custom acrylic and PVC countertop display stands for checkout lanes, tester bars, and retail counters. Built to your product size, MOQ 100 sets, 48H sampling.",
     h1: "Custom Countertop Display Stands",
     intro:
       "Custom countertop display stands capture impulse purchases at checkout counters, beauty bars, and reception desks without wasting valuable counter space. One Plus Display builds compact acrylic and PVC foam board counter units sized to the exact millimeter of your packaging, starting at 100 sets per design.",
@@ -94,7 +94,7 @@ export const categories: Category[] = [
       {
         question: "What is the minimum order for custom counter displays?",
         answer:
-          "Our MOQ is 100 sets per design, with a 2-day physical sample built before mass production.",
+          "Our MOQ is 100 sets per design, with a 48H physical sample built before mass production.",
       },
     ],
     relatedSlugs: [
@@ -166,7 +166,7 @@ export const categories: Category[] = [
       "Custom collectible and toy display cases protect high-margin figurines, blind boxes, model kits, and graded trading cards from dust and handling while keeping 360-degree visibility. One Plus Display fabricates clear, diamond-polished acrylic cases with hinged doors, cam locks, and rear-restocking access for retail chains and collectible brands.",
     emptyCard: {
       title: "Precision Fit for Figurines, Blind Boxes & Graded Cards",
-      body: "Every collectible line has unique box dimensions and riser heights. Send your figure or card slab sizes and target shelf count—we deliver a free 3D case render in 24 hours and a physical sample in 2 days.",
+      body: "Every collectible line has unique box dimensions and riser heights. Send your figure or card slab sizes and target shelf count—we deliver a free 3D case render in 24 hours and a physical sample in 48 hours.",
     },
     specs: [
       "Optical clarity: High-transparency cast acrylic panels with flame- or diamond-polished edges and clean solvent-bonded seams.",
@@ -226,7 +226,7 @@ export const categories: Category[] = [
       {
         question: "How long does an LED display sample take?",
         answer:
-          "Simple lighted units take slightly longer than our standard 2-day non-lit sample. We confirm the exact sample date before you pay.",
+          "Simple lighted units take slightly longer than our standard 48H non-lit sample. We confirm the exact sample date before you pay.",
       },
     ],
     relatedSlugs: [
@@ -332,7 +332,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom PVC Foam Board Displays (Sintra / Foamex) | Factory Direct | One Plus Display",
     seoDescription:
-      "Custom UV-printed PVC foam board (Sintra / Foamex) retail display stands. Rigid, moisture-resistant, flat-packed for 90%+ container load. MOQ 100 sets, 2-day sample.",
+      "Custom UV-printed PVC foam board (Sintra / Foamex) retail display stands. Rigid, moisture-resistant, flat-packed for 90%+ container load. MOQ 100 sets, 48H sample.",
     h1: "Custom PVC Foam Board Displays (Sintra / Foamex)",
     intro:
       "Custom PVC foam board displays—also known as Sintra, Foamex, or Forex—deliver rigid, moisture-resistant retail merchandising with vibrant full-color UV printing at a lower unit cost than solid acrylic. One Plus Display cuts, prints, and flat-packs PVC floor and counter stands in Dongguan for a 90%+ container load rate, starting at 100 sets.",
@@ -387,7 +387,7 @@ export const categories: Category[] = [
       {
         question: "Can you match our exact brand Pantone colors on acrylic panels?",
         answer:
-          "Yes. We color-match UV prints and source or laminate colored acrylic sheets against your Pantone references, verified on your 2-day sample.",
+          "Yes. We color-match UV prints and source or laminate colored acrylic sheets against your Pantone references, verified on your 48H sample.",
       },
       {
         question: "Can one tester stand hold different bottle sizes?",
@@ -414,7 +414,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Vape, CBD & Smoke Shop Display Cases | Lockable Acrylic | One Plus Display",
     seoDescription:
-      "Factory-direct lockable acrylic vape display cases, LED e-liquid racks, and lighter cabinets for smoke shops and convenience stores. MOQ 100 sets, 2-day sample.",
+      "Factory-direct lockable acrylic vape display cases, LED e-liquid racks, and lighter cabinets for smoke shops and convenience stores. MOQ 100 sets, 48H sample.",
     h1: "Custom Display Stands for Vape, CBD & Smoke Shops",
     intro:
       "Custom vape, CBD, and smoke shop display stands balance high-visibility product presentation with strict theft prevention for age-restricted retail counters. One Plus Display manufactures lockable acrylic cabinets, LED-lit multi-tier e-liquid racks, and compact counter pushers engineered to your exact device or cartridge pack size.",
@@ -454,7 +454,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Food, Snack & Bakery Display Stands | Acrylic & PVC | One Plus Display",
     seoDescription:
-      "Custom acrylic bakery cases, cafe organizers, and moisture-resistant PVC snack and beverage floor display stands. MOQ 100 sets, flat-pack export, 2-day sample.",
+      "Custom acrylic bakery cases, cafe organizers, and moisture-resistant PVC snack and beverage floor display stands. MOQ 100 sets, flat-pack export, 48H sample.",
     h1: "Custom Display Stands for Food, Bakery & Cafe Brands",
     intro:
       "Custom food, bakery, and cafe display stands must handle heavy bottled or bagged loads, resist chilled-aisle moisture, and clean easily in daily food-service environments. One Plus Display builds clear dust-proof acrylic pastry cases, cafe condiment organizers, and rigid PVC foam board floor stands for snack and beverage promotions.",
@@ -467,7 +467,7 @@ export const categories: Category[] = [
       {
         question: "Can PVC floor stands hold heavy glass bottles or canned beverages?",
         answer:
-          "Yes. We calculate total shelf weight during structural design and add thicker boards, center spines, or reinforced shelf lips before building your 2-day sample.",
+          "Yes. We calculate total shelf weight during structural design and add thicker boards, center spines, or reinforced shelf lips before building your 48H sample.",
       },
       {
         question: "Can you pre-fill snack displays before shipping?",
@@ -494,7 +494,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Jewelry, Watch & Eyewear Display Stands | Acrylic | One Plus Display",
     seoDescription:
-      "Wholesale custom acrylic eyewear racks, lockable watch showcases, and rotating jewelry display stands with mirrors and LED options. MOQ 100 sets, 2-day sample.",
+      "Wholesale custom acrylic eyewear racks, lockable watch showcases, and rotating jewelry display stands with mirrors and LED options. MOQ 100 sets, 48H sample.",
     h1: "Custom Display Stands for Jewelry, Watch & Eyewear Brands",
     intro:
       "Custom jewelry, watch, and eyewear display stands combine scratch-free finishes, secure locking options, and space-saving rotation to highlight fine details at retail. One Plus Display produces diamond-polished acrylic sunglasses towers, C-ring watch holders, and T-bar jewelry stands tailored to optical shops, boutiques, and department stores.",
@@ -574,7 +574,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Collectible, TCG & Toy Display Stands | Acrylic Cases | One Plus Display",
     seoDescription:
-      "Wholesale custom acrylic blind-box display cases, TCG card stands, and shaped PVC toy promo displays. Dust-free, lockable, MOQ 100 sets, 2-day sample.",
+      "Wholesale custom acrylic blind-box display cases, TCG card stands, and shaped PVC toy promo displays. Dust-free, lockable, MOQ 100 sets, 48H sample.",
     h1: "Custom Display Stands for Collectibles, TCG & Toy Brands",
     intro:
       "Custom collectible, trading card, and toy display stands protect high-demand blind boxes, graded card slabs, and action figures while creating bold aisle impact. One Plus Display builds dust-free acrylic display cases, multi-tier risers, and shaped UV-printed PVC character standees from 100 sets per design.",
@@ -654,7 +654,7 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Trade Show, Event & Office Display Stands | One Plus Display",
     seoDescription:
-      "Custom flat-pack PVC standees, acrylic brochure holders, award stands, and branded event displays for trade shows and offices. MOQ 100 sets, 2-day sample.",
+      "Custom flat-pack PVC standees, acrylic brochure holders, award stands, and branded event displays for trade shows and offices. MOQ 100 sets, 48H sample.",
     h1: "Custom Display Stands for Trade Shows, Events & Offices",
     intro:
       "Custom trade show, event, and office display stands deliver crisp branding with lightweight, reusable flat-pack structures that travel easily between venues. One Plus Display manufactures contour-cut PVC standees, acrylic brochure and business-card holders, desk plates, and product pedestals from 100 sets per design.",
@@ -672,7 +672,7 @@ export const categories: Category[] = [
       {
         question: "What is the lead time for an upcoming trade show rollout?",
         answer:
-          "Standard samples take 2 days and bulk runs finish in 12–15 days. Share your event date early so we can align air or ocean freight.",
+          "Standard samples take 48 hours and bulk runs finish in 12–15 days. Share your event date early so we can align air or ocean freight.",
       },
     ],
     relatedSlugs: [

@@ -21,12 +21,12 @@ export const orderProcessSeo = {
   title:
     "Custom Display Stand Order Process | 3D Design to Export Shipping | One Plus Display",
   description:
-    "See how One Plus Display manages custom acrylic and PVC display orders in 6 stages: free 24-hour 3D render, 2-day sample, 12–15 day bulk production, QC, and FOB/CIF/DDP shipping.",
+    "See how One Plus Display manages custom acrylic and PVC display orders in 6 stages: free 24-hour 3D render, 48H sample, 12–15 day bulk production, QC, and FOB/CIF/DDP shipping.",
   h1: "Custom Display Stand Order Process: From Brief to Export Container",
 };
 
 export const orderProcessIntro =
-  "One Plus Display runs every custom acrylic and PVC foam board display order through six fixed stages in our Dongguan factory. The first three stages are free: concept review, structural 3D rendering in 24 hours, and drawing revisions until sign-off. A physical sample takes 2 days for about US$100, which we refund at 100 sets. Bulk production ships in 12–15 days on FOB, CIF, or DDP terms.";
+  "One Plus Display runs every custom acrylic and PVC foam board display order through six fixed stages in our Dongguan factory. The first three stages are free: concept review, structural 3D rendering in 24 hours, and drawing revisions until sign-off. A physical sample takes 48 hours for about US$100, which we refund at 100 sets. Bulk production ships in 12–15 days on FOB, CIF, or DDP terms.";
 
 export const orderSteps: OrderStep[] = [
   {
@@ -67,10 +67,10 @@ export const orderSteps: OrderStep[] = [
   },
   {
     step: "04",
-    title: "Test Your 2-Day Sample",
+    title: "Test Your 48H Sample",
     text: "We build your physical sample on our main production line and ship it for hands-on approval. That approved unit becomes our QC benchmark.",
     bullets: [
-      "Sample built in 2 days for standard structures",
+      "Sample built in 48 hours for standard structures",
       "Sample fee about US$100, refunded at 100 sets",
       "Sample becomes the inspection reference for the batch",
     ],
@@ -309,17 +309,17 @@ export const orderStages: OrderStage[] = [
     subtitle:
       "The fourth stage: a physical sample built and checked before bulk production is released.",
     seoTitle:
-      "Stage 4: 2-Day Custom Display Stand Prototyping | One Plus Display",
+      "Stage 4: 48H Custom Display Stand Sample Delivery | One Plus Display",
     seoDescription:
-      "Approve a real physical acrylic or PVC display sample built on our Dongguan production line in 2 days. Sample fee (~US$100) is fully refunded at 100 sets.",
-    h1: "Stage 4: 2-Day Physical Prototyping & Sample Sign-Off",
+      "Approve a real physical acrylic or PVC display sample built on our Dongguan production line in 48 hours. Sample fee (~US$100) is fully refunded at 100 sets.",
+    h1: "Stage 4: 48H Sample Delivery & Sign-Off",
     intro:
-      "Prototyping lets you test your custom acrylic or PVC display stand in person before bulk production starts. One Plus Display builds standard physical samples in 2 days directly on our main Dongguan production line, never in a separate sample room. That guarantees your mass-produced order matches the exact material, print quality, and fit of your approved sample.",
+      "Prototyping lets you test your custom acrylic or PVC display stand in person before bulk production starts. One Plus Display builds standard physical samples in 48 hours directly on our main Dongguan production line, never in a separate sample room. That guarantees your mass-produced order matches the exact material, print quality, and fit of your approved sample.",
     sections: [
       {
         title: "Sample Terms & Timeline",
         bullets: [
-          "Build time: 2 days for standard acrylic or PVC foam board structures after drawing and artwork sign-off. Units with LED strips, locks, or motorized spinners take slightly longer, confirmed before payment.",
+          "Build time: 48 hours for standard acrylic or PVC foam board structures after drawing and artwork sign-off. Units with LED strips, locks, or motorized spinners take slightly longer, confirmed before payment.",
           "Sample fee: About US$100 per standard unit, fully refunded when your bulk order reaches 100 sets.",
           "Remote verification: Before shipping the sample by courier, we send clear inspection photos and a full assembly video.",
         ],
@@ -346,7 +346,7 @@ export const orderStages: OrderStage[] = [
           "Yes. If your products fit too tight or too loose, we update the drawing and confirm the fix before cutting bulk materials.",
       },
     ],
-    ctaLabel: "Start Your 2-Day Custom Sample",
+    ctaLabel: "Start Your 48H Custom Sample",
     relatedLinks: [
       {
         label: "Production & Quality Director Jack Li",
@@ -474,7 +474,7 @@ export const orderStageLinks: NavLink[] = orderStages.map((stage, index) => ({
 export const orderTerms: { label: string; value: string }[] = [
   { label: "Minimum order", value: "100 sets per design" },
   { label: "3D design", value: "Free, revised until approved" },
-  { label: "Sample build time", value: "2 days" },
+  { label: "Sample build time", value: "48 hours" },
   { label: "Sample fee", value: "About US$100, refunded at 100 sets" },
   { label: "Bulk lead time", value: "12–15 days" },
   { label: "Quotation validity", value: "7 days" },

@@ -39,7 +39,7 @@ export interface ContactChecklist {
 export const contactPage = {
   hero: {
     title: "Request a Quote (RFQ)",
-    lead: "Contact your direct custom acrylic display supplier for a free 24-hour 3D render, 2-day sample, and B2B wholesale quote starting at 100 sets.",
+    lead: "Contact your direct custom acrylic display supplier for a free 24-hour 3D render, 48H sample delivery, and B2B wholesale quote starting at 100 sets.",
   },
 
   /** Note directly under the form card */
@@ -95,7 +95,7 @@ export const contactPage = {
         "Our sales team confirms your requirements and project scope",
         "Engineering reviews structural and production feasibility",
         "You receive a quotation and production schedule",
-        "Sample approved, then mass production (sample in 2 days · bulk in 12–15 days)",
+        "Sample approved, then mass production (sample in 48 hours · bulk in 12–15 days)",
       ],
       hint: "We reply within 24 business hours; requests sent during working hours are usually answered within half an hour.",
     },

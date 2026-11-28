@@ -66,5 +66,5 @@ export const testimonialsPage = {
   subtitle: `Feedback from the brands, wholesalers, distributors and retail chains we build acrylic and PVC display programmes for — collected and published by ${site.persona.name}, ${site.persona.title}. Quotes are anonymised at the customer's request and lightly edited for length.`,
   sectionTitle: "What Buyers Say About Working With One Plus Display",
   description:
-    "Read B2B buyer feedback on One Plus Display's custom acrylic and PVC display stands—covering 2-day sampling, batch consistency, export packing, and on-time delivery.",
+    "Read B2B buyer feedback on One Plus Display's custom acrylic and PVC display stands—covering 48H sampling, batch consistency, export packing, and on-time delivery.",
 };

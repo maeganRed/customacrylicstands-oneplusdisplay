@@ -52,7 +52,7 @@ export const products: Product[] = [
     meta: {
       title: "Custom Acrylic Lighter Display Cabinet | Wholesale Supplier",
       description:
-        "Custom acrylic lighter display cabinets for smoke shops and convenience stores. Your size, your print, MOQ 100 sets. Free 3D design, samples in 2 days.",
+        "Custom acrylic lighter display cabinets for smoke shops and convenience stores. Your size, your print, MOQ 100 sets. Free 3D design, samples in 48 hours.",
     },
     categorySlug: "custom-acrylic-displays",
     categoryName: "Custom Acrylic Displays",
@@ -62,7 +62,7 @@ export const products: Product[] = [
       "jewelry-eyewear-displays",
     ],
     description:
-      "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters such as Zippo in rows. The front opens like a door and locks with a key. We make the cabinet to your size and print your artwork on the top and side panels. A sample is ready in 2 days and bulk orders in 12 to 15 days.",
+      "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters such as Zippo in rows. The front opens like a door and locks with a key. We make the cabinet to your size and print your artwork on the top and side panels. A sample is ready in 48 hours and bulk orders in 12 to 15 days.",
     overview:
       "A lockable counter cabinet for lighter ranges and other small, high-value impulse lines: black side panels, a clear front door on a piano hinge and five clear tray shelves on a 50 mm pitch. Lighters sell where the queue forms, but they are easy to lose, so the range has to stay readable from the aisle and locked when nobody is watching. Sides and back are 5 mm black cast acrylic, the door and shelves 4 mm clear, with diamond-polished edges and non-marking feet. Specified for tobacco and convenience counters, kiosks, gift shops and hobby stores; height, shelf count, lock type and print follow your pack dimensions and the counter space you have.",
     specs: [
@@ -72,7 +72,7 @@ export const products: Product[] = [
       "Options: LED strip lighting, tinted door, barrel lock, printed header",
       "Design: Free 3D concept, structure and graphics drawing, revised until signed",
       "MOQ: 100 sets per design",
-      "Lead time: Sample 2 days, bulk 12–15 days after drawing approval",
+      "Lead time: Sample 48 hours, bulk 12–15 days after drawing approval",
       "Packaging: Flat-pack, pre-assembled or pre-filled with your product",
       "Delivery: Your warehouse, single stores or mall docks; FOB, CIF or DDP",
     ],
@@ -183,7 +183,7 @@ export const products: Product[] = [
       "collectibles-toy-displays",
     ],
     description:
-      "This is a black PVC foam board floor display for hot sauce and condiment brands. Three deep shelves hold sauce bottles, flavored oil and BBQ glaze. The top shelf is cut at an angle so labels face the shopper. A flame shaped header sits above it. Rectangular cut-outs on the side panels let light in and work as handles. The photos show a Day of the Dead campaign. A sample is ready in 2 days.",
+      "This is a black PVC foam board floor display for hot sauce and condiment brands. Three deep shelves hold sauce bottles, flavored oil and BBQ glaze. The top shelf is cut at an angle so labels face the shopper. A flame shaped header sits above it. Rectangular cut-outs on the side panels let light in and work as handles. The photos show a Day of the Dead campaign. A sample is ready in 48 hours.",
     overview:
       "A three-tier black PVC foam board floor display for hot sauce and condiment brands. The top shelf is cut at an angle so front labels face the shopper, and the two lower shelves are deep pockets that keep glass bottles upright. A flame-shaped header is die-cut from your artwork and sits above the top shelf, so the brand reads from the aisle. Rectangular cut-outs in both side panels let light reach the bottles and double as carry handles when staff move the stand. Full-colour UV print runs over the black board, edges and header, so dark artwork keeps its contrast. Shelf depth, the gap above each bottle and the header outline are set from your bottle sizes on the drawing. The photos show a Day of the Dead campaign, and any other theme can be printed on the same stand.",
     specs: [
@@ -194,7 +194,7 @@ export const products: Product[] = [
       "Print: Full colour UV print on board, edges and header, matched to Pantone",
       "Design: Free 3D render from your bottle sizes, revised until signed",
       "MOQ: 100 sets per design",
-      "Lead time: Sample 2 days, bulk 12–15 days after approval",
+      "Lead time: Sample 48 hours, bulk 12–15 days after approval",
       "Packing & delivery: Flat-packed cartons; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
@@ -274,7 +274,7 @@ export const products: Product[] = [
       {
         question: "How long do sample and bulk take?",
         answer:
-          "A sample is ready in 2 days. Bulk runs 12 to 15 days after you sign the drawing.",
+          "A sample is ready in 48 hours. Bulk runs 12 to 15 days after you sign the drawing.",
       },
     ],
   }),
@@ -297,7 +297,7 @@ export const products: Product[] = [
       "trade-show-office-displays",
     ],
     description:
-      "This is a five tier PVC foam board snack display stand for chocolate and candy brands. Two columns of stepped trays hold boxed and bagged snacks. The printed header carries your artwork above the aisle. Castors let store staff move the stand for restocking. We print your artwork on the board and set the tray size from your pack sizes. A sample is ready in 2 days.",
+      "This is a five tier PVC foam board snack display stand for chocolate and candy brands. Two columns of stepped trays hold boxed and bagged snacks. The printed header carries your artwork above the aisle. Castors let store staff move the stand for restocking. We print your artwork on the board and set the tray size from your pack sizes. A sample is ready in 48 hours.",
     overview:
       "A five tier PVC foam board floor display for chocolate and candy brands. Two columns of stepped trays step back as they rise, so every row stays visible from the aisle. A cut header carries the brand graphics above the shelf line, and four castors let staff pull the stand out to refill it. The top tray is wide and deep for gift boxes; the lower trays split into separate cells. Wavy side panels are cut to match the campaign. Tray sizes and the header shape follow your pack sizes and the drawing, and the board resists moisture in warm stores.",
     specs: [
@@ -308,7 +308,7 @@ export const products: Product[] = [
       "Print: UV print on the header, side panels and trays",
       "Design: Free 3D render from your pack sizes, revised until signed",
       "MOQ: 100 sets per design",
-      "Lead time: Sample 2 days, bulk 12–15 days after approval",
+      "Lead time: Sample 48 hours, bulk 12–15 days after approval",
       "Packing & delivery: Flat-packed cartons; warehouse, stores or mall docks; FOB, CIF or DDP",
     ],
     images: [
@@ -388,7 +388,7 @@ export const products: Product[] = [
       {
         question: "How long do sample and bulk take?",
         answer:
-          "A sample is ready in 2 days. Bulk runs 12 to 15 days after you sign the drawing.",
+          "A sample is ready in 48 hours. Bulk runs 12 to 15 days after you sign the drawing.",
       },
     ],
   }),
@@ -421,7 +421,7 @@ export const CATALOGUE_PAGE_SIZE = 12;
  * the buyer, so the page is a reference library rather than stock.
  */
 export const catalogueSubtitle =
-  "One Plus Display manufactures 100% custom acrylic and PVC foam board POP retail displays in Dongguan, China, starting at 100 sets per design. None of the builds below are off-the-shelf stock. Every stand is re-engineered from scratch around your product dimensions, weight load, brand artwork, and store planogram—backed by a free 24-hour 3D render and a 2-day physical sample.";
+  "One Plus Display manufactures 100% custom acrylic and PVC foam board POP retail displays in Dongguan, China, starting at 100 sets per design. None of the builds below are off-the-shelf stock. Every stand is re-engineered from scratch around your product dimensions, weight load, brand artwork, and store planogram—backed by a free 24-hour 3D render and a 48H physical sample.";
 
 /** "How to Use This Catalog" block under the catalogue grid */
 export const catalogueGuide = {

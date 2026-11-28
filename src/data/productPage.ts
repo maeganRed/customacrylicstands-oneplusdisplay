@@ -45,9 +45,9 @@ export const productFeatures: ProductValue[] = [
       "Every unit knocks down to panels and packs flat, so a 40HQ carries product instead of air — a container load rate above 90%, which is the difference between a display that ships profitably and one that does not.",
   },
   {
-    title: "2-Day Samples, 12–15 Day Bulk Runs",
+    title: "48H Samples, 12–15 Day Bulk Runs",
     description:
-      "A free 3D render comes back within 24 hours and a physical sample is built and photographed in 2 days. Once you sign the drawing, bulk production runs in 12–15 days.",
+      "A free 3D render comes back within 24 hours and a physical sample is built and photographed in 48 hours. Once you sign the drawing, bulk production runs in 12–15 days.",
   },
   {
     title: "Print That Sells From Across the Aisle",
@@ -110,7 +110,7 @@ export function productFaqsFor(
     {
       question: "How long do the sample and the bulk order take?",
       answer:
-        "A standard sample is built in 2 days once dimensions and artwork are approved, and bulk production runs 12–15 days after sample approval. The sample is around US$100 depending on complexity and is refunded once your order reaches 100 sets.",
+        "A standard sample is built in 48 hours once dimensions and artwork are approved, and bulk production runs 12–15 days after sample approval. The sample is around US$100 depending on complexity and is refunded once your order reaches 100 sets.",
     },
   ];
 }
@@ -126,7 +126,7 @@ export const productCta = {
 export const productOrderTerms: SpecRow[] = [
   { label: "Minimum order", value: "100 sets per design" },
   { label: "3D render", value: "Free, in 24 hours" },
-  { label: "Sample build time", value: "2 days" },
+  { label: "Sample build time", value: "48 hours" },
   { label: "Bulk lead time", value: "12–15 days after approval" },
   { label: "Trade terms", value: "FOB / CIF / DDP" },
 ];
