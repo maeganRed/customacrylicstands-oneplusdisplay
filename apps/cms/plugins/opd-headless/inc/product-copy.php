@@ -232,19 +232,30 @@ function opd_pc_facts_prompt_text() {
 }
 
 /**
- * Parse the 8-line fact card. Tolerates ``` fences, `- ` / `* ` / `**`
- * prefixes, full-width colons and blank lines. Unknown lines are collected
- * for the UI instead of failing the request.
+ * Parse the 8-line fact card. Tolerates ``` fences (with or without a
+ * language), unordered and ordered list prefixes, bold/italic/code markers
+ * around the label, full-width colons and blank lines. Unknown lines are
+ * collected for the UI instead of failing the request.
+ *
+ * Result keys (use these exact names):
+ * - `ok`            bool, true when no required label is missing
+ * - `fields`        array keyed by the 8 opd_* meta keys
+ * - `ignored_lines` array of original text lines that were not recognised
+ * - `errors`        array of missing-required-label messages
  *
  * @return array{ok:bool,fields:array,ignored_lines:array,errors:array}
  */
 function opd_pc_parse_facts_block( $block ) {
 	$text = is_string( $block ) ? $block : '';
-	$text = preg_replace( '/^\s*```(?:text|txt|md)?\s*/i', '', $text );
+	$text = preg_replace( '/^\s*```[^\r\n]*\r?\n?/', '', $text );
 	$text = preg_replace( '/\s*```\s*$/', '', $text );
 
 	$values  = array_fill_keys( array_keys( opd_pc_fact_fields() ), '' );
 	$ignored = array();
+
+	// Unordered markers and ordered markers (`1. ` / `1) ` / `(1) `) can be
+	// stacked by the AI, so strip them repeatedly from the line start.
+	$prefix_re = '/^\s*(?:[-*+]\s+|\*{1,2}\s*|\(?\d+[.)]\s*)+/u';
 
 	$lines = preg_split( '/\r\n|\r|\n/u', $text );
 	foreach ( $lines as $line ) {
@@ -252,7 +263,7 @@ function opd_pc_parse_facts_block( $block ) {
 		if ( '' === $line ) {
 			continue;
 		}
-		$clean = trim( preg_replace( '/^\s*(?:[-*]\s+|\*{2}\s*)/u', '', $line ) );
+		$clean = trim( preg_replace( $prefix_re, '', $line ) );
 		$clean = str_replace( '：', ':', $clean );
 
 		if ( false === strpos( $clean, ':' ) ) {
@@ -260,8 +271,11 @@ function opd_pc_parse_facts_block( $block ) {
 			continue;
 		}
 		list( $label, $value ) = explode( ':', $clean, 2 );
-		$label = trim( $label );
-		$value = trim( $value );
+		// Labels may come back as `**中文名**`, `_中文名_`, `` `中文名` `` or
+		// `> 中文名`; strip those markers before comparing.
+		$label = trim( str_replace( array( '*', '_', '`', '>' ), '', $label ) );
+		// Bold/code markers in the value are formatting, not content.
+		$value = trim( str_replace( array( '*', '`' ), '', $value ) );
 
 		$found = false;
 		foreach ( opd_pc_fact_fields() as $key => $canonical ) {
