@@ -103,11 +103,11 @@ function opd_pc_render_images( $post_id ) {
 	return implode( "\n", $lines );
 }
 
-/** -[categories]: every industry term as `name — slug`. */
-function opd_pc_render_categories() {
+/** One `name — slug` list for a taxonomy. */
+function opd_pc_term_list( $taxonomy ) {
 	$terms = get_terms(
 		array(
-			'taxonomy'   => 'industry',
+			'taxonomy'   => $taxonomy,
 			'hide_empty' => false,
 			'orderby'    => 'name',
 			'order'      => 'ASC',
@@ -119,10 +119,23 @@ function opd_pc_render_categories() {
 
 	$lines = array();
 	foreach ( $terms as $term ) {
-		$name = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+		$name    = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
 		$lines[] = '- ' . $name . ' — ' . $term->slug;
 	}
-	return $lines ? implode( "\n", $lines ) : '(industry 分类为空)';
+	return $lines ? implode( "\n", $lines ) : '(' . $taxonomy . ' 分类为空)';
+}
+
+/** -[categories]: both taxonomies, each with its own slug list. */
+function opd_pc_render_categories() {
+	return implode(
+		"\n\n",
+		array(
+			'行业分类 industry（category 字段从这里选一个 slug）：',
+			opd_pc_term_list( 'industry' ),
+			'展示类型 product_category（product_category 字段从这里选一个 slug）：',
+			opd_pc_term_list( 'product_category' ),
+		)
+	);
 }
 
 /** The JSON contract and one complete example, injected as -[schema]. */
@@ -142,7 +155,8 @@ JSON 字段契约（字段名固定，不可增删改名）：
   "specs": [{"label": "", "value": ""}],
   "spec_note": "",
   "faqs": [{"question": "", "answer": ""}],
-  "category": "category-slug",
+  "category": "industry-slug",
+  "product_category": "product-category-slug",
   "image_alts": [{"filename": "exact-file-name.webp", "alt": ""}],
   "internal_links": [{"anchor": "", "url": "/path/"}]
 }
@@ -178,6 +192,7 @@ JSON 字段契约（字段名固定，不可增删改名）：
     {"question": "Who does the graphic design?", "answer": "Your art team can place artwork on our die-lines. If you have no design capacity, we can do it."}
   ],
   "category": "vape-cbd-displays",
+  "product_category": "countertop-displays",
   "image_alts": [{"filename": "product-front.webp", "alt": "Lockable clear acrylic lighter display cabinet with five tray levels"}],
   "internal_links": [{"anchor": "Custom acrylic displays", "url": "/custom-acrylic-displays/"}]
 }
@@ -371,6 +386,7 @@ function opd_pc_empty_fields() {
 		'spec_note'        => '',
 		'faqs'             => array(),
 		'category'         => '',
+		'product_category' => '',
 		'image_alts'       => array(),
 		'internal_links'   => array(),
 	);
@@ -399,7 +415,7 @@ function opd_pc_clean_objects( $value, $subkeys ) {
 /** Normalize decoded JSON into the exact contract shape. */
 function opd_pc_normalize_fields( $decoded ) {
 	$fields            = opd_pc_empty_fields();
-	$string_keys       = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'spec_note', 'category' );
+	$string_keys       = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'spec_note', 'category', 'product_category' );
 	$highlight_list    = isset( $decoded['highlights'] ) && is_array( $decoded['highlights'] ) ? $decoded['highlights'] : array();
 
 	foreach ( $string_keys as $key ) {
@@ -569,11 +585,15 @@ function opd_pc_parse( $post_id, $raw ) {
 
 	$fields = opd_pc_normalize_fields( $decoded );
 
-	// Required fields.
-	$required = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'category' );
+	// Required fields. There are two taxonomies: industry and product_category.
+	$required = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'category', 'product_category' );
+	$required_labels = array(
+		'category'         => 'category（行业分类 industry）',
+		'product_category' => 'product_category（展示类型 product_category）',
+	);
 	foreach ( $required as $key ) {
 		if ( '' === $fields[ $key ] ) {
-			$errors[] = '缺少必填字段：' . $key;
+			$errors[] = '缺少必填字段：' . ( isset( $required_labels[ $key ] ) ? $required_labels[ $key ] : $key );
 		}
 	}
 
@@ -619,11 +639,18 @@ function opd_pc_parse( $post_id, $raw ) {
 		$errors[] = 'faqs 数量 ' . $faqs . '，应为 5–6 条';
 	}
 
-	// Category whitelist.
-	if ( '' !== $fields['category'] ) {
-		$term = get_term_by( 'slug', $fields['category'], 'industry' );
+	// Both taxonomy whitelists.
+	$taxonomies = array(
+		'category'         => 'industry',
+		'product_category' => 'product_category',
+	);
+	foreach ( $taxonomies as $field_key => $taxonomy ) {
+		if ( '' === $fields[ $field_key ] ) {
+			continue;
+		}
+		$term = get_term_by( 'slug', $fields[ $field_key ], $taxonomy );
 		if ( ! $term || is_wp_error( $term ) ) {
-			$errors[] = '分类 slug 不存在于 industry：' . $fields['category'];
+			$errors[] = '分类 slug 不存在于 ' . $taxonomy . ' 分类法（' . $field_key . '）：' . $fields[ $field_key ];
 		}
 	}
 
@@ -747,10 +774,12 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 		update_post_meta( $post_id, $meta_key, $fields[ $key ] );
 	}
 
-	// Replace (not append) the single industry term.
-	$term = get_term_by( 'slug', $fields['category'], 'industry' );
-	if ( $term && ! is_wp_error( $term ) ) {
-		wp_set_object_terms( $post_id, array( (int) $term->term_id ), 'industry', false );
+	// Replace (not append) the single term in each taxonomy.
+	foreach ( array( 'category' => 'industry', 'product_category' => 'product_category' ) as $field_key => $taxonomy ) {
+		$term = get_term_by( 'slug', $fields[ $field_key ], $taxonomy );
+		if ( $term && ! is_wp_error( $term ) ) {
+			wp_set_object_terms( $post_id, array( (int) $term->term_id ), $taxonomy, false );
+		}
 	}
 
 	// Match gallery attachments by exact filename and update their alt meta.
@@ -769,6 +798,24 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 		}
 	}
 
+	// A new-product screen starts as auto-draft. Turn it into a real draft so
+	// the post shows in "All Products" and the Publish button works.
+	if ( 'auto-draft' === get_post_status( $post_id ) ) {
+		$promoted = wp_update_post(
+			array(
+				'ID'          => $post_id,
+				'post_status' => 'draft',
+			),
+			true
+		);
+		if ( is_wp_error( $promoted ) ) {
+			$result['ok']     = false;
+			$result['status'] = 500;
+			$result['error']  = $promoted->get_error_message();
+			return $result;
+		}
+	}
+
 	$result['ok']      = true;
 	$result['post_id'] = (int) $post_id; // tell the UI which post actually received the fields
 	$result['applied'] = array(
@@ -784,6 +831,7 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 		'spec_note'        => $fields['spec_note'],
 		'faqs'             => $fields['faqs'],
 		'category'         => $fields['category'],
+		'product_category' => $fields['product_category'],
 		'image_alts'       => $fields['image_alts'],
 	);
 	return $result;
@@ -807,7 +855,8 @@ function opd_pc_preview_fields() {
 		array( 'key' => 'specs', 'label' => '规格', 'mode' => 'items', 'min' => 3, 'max' => 10 ),
 		array( 'key' => 'spec_note', 'label' => '规格备注', 'mode' => 'chars', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'faqs', 'label' => 'FAQ', 'mode' => 'items', 'min' => 5, 'max' => 6 ),
-		array( 'key' => 'category', 'label' => '分类', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
+		array( 'key' => 'category', 'label' => '行业分类 industry', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
+		array( 'key' => 'product_category', 'label' => '展示类型 product_category', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'image_alts', 'label' => '图片 Alt', 'mode' => 'items', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'internal_links', 'label' => '内链建议（不写入）', 'mode' => 'items', 'min' => 0, 'max' => 0 ),
 	);

@@ -23,7 +23,10 @@ The product fact card below is the only source of product-specific facts. The fi
 Write one `image_alts` entry for each filename below, using the exact filename. The current alt is shown so you can improve it, not copy a mistake.
 {{images}}
 
-## 可用分类（category 必须是下面其中一个 slug）
+## 可用分类（两个分类法，category 与 product_category 都必填，各从对应清单选一个 slug）
+
+industry = 这个展架卖给哪个行业。product_category = 这个展架属于哪种展示类型，按结构判断，如 pegboard/hook、countertop、floor-standing、spinner、led-lighted。
+
 {{categories}}
 
 ## 站点固定事实
