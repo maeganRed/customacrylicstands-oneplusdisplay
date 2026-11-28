@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { FormEvent } from "react";
-import { inquiryForm, quoteDialog } from "../data/inquiry";
+import { contactFormHints, inquiryForm, quoteDialog } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
 
@@ -11,6 +11,12 @@ interface InquiryFormProps {
   productLabel?: string;
   /** Called after a valid submit; the dialog uses it to show its confirmation. */
   onSubmitted?: () => void;
+  /**
+   * "contact" is the full-page RFQ form: RFQ placeholders and no
+   * "write directly" line under the button. "dialog" (default) is the pop-up
+   * and keeps the compact examples plus that line.
+   */
+  variant?: "dialog" | "contact";
 }
 
 /**
@@ -23,8 +29,10 @@ export default function InquiryForm({
   idPrefix,
   productLabel = "",
   onSubmitted,
+  variant = "dialog",
 }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const hints = variant === "contact" ? contactFormHints : inquiryForm;
 
   /* Flag + dial-code selector on the phone field. initTelInput overwrites the
      value with the full international number at submit, so the FormData below
@@ -57,6 +65,7 @@ export default function InquiryForm({
       value("company") && `Company: ${value("company")}`,
       `Email: ${value("email")}`,
       value("phone") && `Phone & WhatsApp: ${value("phone")}`,
+      value("quantity") && `QTY (sets): ${value("quantity")}`,
       `Destination country / port: ${value("country")}`,
       ...(productLabel ? [`Product: ${productLabel}`] : []),
       files && `Drawings / references to follow: ${files}`,
@@ -100,7 +109,7 @@ export default function InquiryForm({
             name="name"
             type="text"
             autoComplete="name"
-            placeholder={inquiryForm.nameHint}
+            placeholder={hints.nameHint}
             required
           />
         </div>
@@ -114,7 +123,7 @@ export default function InquiryForm({
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder={inquiryForm.companyHint}
+            placeholder={hints.companyHint}
           />
         </div>
         <div>
@@ -127,7 +136,7 @@ export default function InquiryForm({
             name="email"
             type="email"
             autoComplete="email"
-            placeholder={inquiryForm.emailHint}
+            placeholder={hints.emailHint}
             required
           />
         </div>
@@ -144,7 +153,19 @@ export default function InquiryForm({
             placeholder={inquiryForm.phoneHint}
           />
         </div>
-        <div className="sm:col-span-2">
+        <div>
+          <label className="form-label" htmlFor={fieldId("quantity")}>
+            Estimated Quantity
+          </label>
+          <input
+            className="form-input"
+            id={fieldId("quantity")}
+            name="quantity"
+            type="text"
+            placeholder={inquiryForm.quantityHint}
+          />
+        </div>
+        <div>
           <label className="form-label" htmlFor={fieldId("country")}>
             Destination country / port{" "}
             <span className="text-primary-600">*</span>
@@ -154,7 +175,7 @@ export default function InquiryForm({
             id={fieldId("country")}
             name="country"
             type="text"
-            placeholder={inquiryForm.countryHint}
+            placeholder={hints.countryHint}
             required
           />
         </div>
@@ -169,7 +190,7 @@ export default function InquiryForm({
           id={fieldId("requirements")}
           name="requirements"
           rows={4}
-          placeholder={inquiryForm.requirementsHint}
+          placeholder={hints.requirementsHint}
           required
         ></textarea>
       </div>
@@ -202,24 +223,26 @@ export default function InquiryForm({
         {inquiryForm.submit}
       </button>
 
-      <p className="text-[11px] leading-snug text-gray-500">
-        {inquiryForm.directLabel}{" "}
-        <a
-          className="font-medium underline hover:text-primary-600"
-          href={`mailto:${site.contact.email}`}
-        >
-          {site.contact.email}
-        </a>
-        {" · "}
-        <a
-          className="font-medium underline hover:text-primary-600"
-          href={site.contact.whatsappHref}
-          target="_blank"
-          rel="noopener"
-        >
-          WhatsApp
-        </a>
-      </p>
+      {variant !== "contact" && (
+        <p className="text-[11px] leading-snug text-gray-500">
+          {inquiryForm.directLabel}{" "}
+          <a
+            className="font-medium underline hover:text-primary-600"
+            href={`mailto:${site.contact.email}`}
+          >
+            {site.contact.email}
+          </a>
+          {" · "}
+          <a
+            className="font-medium underline hover:text-primary-600"
+            href={site.contact.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </p>
+      )}
     </form>
   );
 }

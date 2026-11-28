@@ -16,6 +16,7 @@ export const inquiryForm = {
   companyHint: "Bluepeak Foods",
   emailHint: "you@company.com",
   phoneHint: "415 555 0132",
+  quantityHint: "e.g. 500 sets",
   countryHint: "Los Angeles, US",
   requirementsHint: "e.g. 150 sets, printed header, DDP to Los Angeles",
   uploadLabel: "Upload drawings / reference images",
@@ -33,6 +34,20 @@ export const inquiryForm = {
     afterLink: ".",
   },
   directLabel: "Prefer to write directly?",
+};
+
+/**
+ * Placeholders for the full RFQ form on /contact/, worded like the CN site.
+ * The pop-up dialog and the product-page form keep the compact examples in
+ * `inquiryForm` above; only the /contact/ instance switches to these.
+ */
+export const contactFormHints = {
+  nameHint: "Your name",
+  companyHint: "Company / brand name",
+  emailHint: "name@company.com",
+  countryHint: "e.g. USA / Port of Los Angeles",
+  requirementsHint:
+    "Dimensions, quantity, material and printing requirements — the more detail you give, the faster we can quote.",
 };
 
 /**

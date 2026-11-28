@@ -1,111 +1,112 @@
 import { site } from "./site";
 
 /**
- * /contact/ page: the information column that sits beside the inquiry form
- * (Let's connect → why this factory → what to include).
- * Each card carries one heading and its list; no eyebrow, no lead paragraph.
- *
- * Channel values are read from `site.contact`, so the email, WhatsApp,
- * website and address never drift from the header, footer and structured
- * data. The phone number stays in the header and footer only; the panel
- * keeps four channels (email, WhatsApp, address, website).
- * Figures (13 years, 23,000 m², MOQ 100 sets) are the ones already on file in
- * `site.ts` and `home.ts` — nothing new is claimed here.
+ * /contact/ page copy, laid out like the CN site (popzhihuojia.com/contact):
+ * a hero line, the RFQ form, one note under the card, the factory map and
+ * three side cards. Values that already live in `site.contact` (email,
+ * mobile, factory address) are read from there so they cannot drift from the
+ * header, footer and structured data.
  */
 
-export interface ContactChannel {
+export type ContactRowIcon =
+  | "email"
+  | "phone"
+  | "mobile"
+  | "office"
+  | "factory"
+  | "hours";
+
+export interface ContactRow {
   /** Picks the icon in the page template */
-  key: "email" | "whatsapp" | "factory" | "website";
-  /** Short label above the value */
+  key: ContactRowIcon;
+  /** Small label above the value */
   label: string;
-  /** Value shown in bold: an address, a number or a link label */
+  /** Value shown in bold; addresses wrap over several lines */
   value: string;
-  /** One line on what the visitor gets from this channel */
-  note: string;
-  /** Link on the value text itself; omit for display-only rows (address) */
+  /** Link on the value text itself; omit for display-only rows */
   href?: string;
-  /** Opens in a new tab (WhatsApp, website) */
-  external?: boolean;
+  /** Address rows sit at font-weight 500 so the wrapped lines stay readable */
+  address?: boolean;
 }
 
-/**
- * The inquiry form's field copy: labels, the MOQ confirmation and the submit
- * button. The panel heading uses `quoteDialog` (same as the inquiry dialog);
- * hints that already exist elsewhere (upload label and note) are imported by
- * the form rather than repeated here.
- */
-export const contactForm = {
-  nameLabel: "Name",
-  emailLabel: "Email",
-  companyLabel: "Company / Brand Name",
-  quantityLabel: "Estimated Quantity",
-  quantityPlaceholder: "Select an estimated quantity",
+export interface ContactChecklist {
+  title: string;
+  items: string[];
+  /** Small print under the list, used by the post-submit card */
+  hint?: string;
+}
 
-  moqLabel: "I understand the minimum order quantity is 100 sets.",
-
-  messageLabel: "Your Message",
-  messagePlaceholder:
-    "Product size, shelf count, print, artwork status, destination port…",
-
-  submit: "Get a Quick Quote",
-};
-
-export const contactPanel = {
-  /** The card's only heading — the channel list needs no sub-heading */
-  connectTitle: "Let's Connect",
-  channels: [
-    {
-      key: "email",
-      label: "Email Us",
-      value: site.contact.email,
-      note: "Get a response within 24 hours",
-      href: `mailto:${site.contact.email}`,
-    },
-    {
-      key: "whatsapp",
-      label: "WhatsApp Chat",
-      value: site.contact.whatsapp,
-      note: "Instant messaging for quick questions",
-      href: site.contact.whatsappHref,
-      external: true,
-    },
-    {
-      key: "factory",
-      label: "Visit the Plant",
-      value: site.contact.address,
-      note: "23,000 m² production floor — audits and visits are welcome",
-    },
-    {
-      key: "website",
-      label: "Visit Our Website",
-      value: site.contact.website,
-      note: "Explore our portfolio and services",
-      href: site.contact.websiteHref,
-      external: true,
-    },
-  ] satisfies ContactChannel[],
-
-  whyTitle: "Why Choose One Plus Display?",
-  whyPoints: [
-    "13 years of OEM/ODM display production in our own plant.",
-    "23,000 m² factory, 350,000 sets monthly capacity.",
-    "BSCI, CE, FSC, RoHS, Sedex, and UL copies sent with your quote.",
-    "Free 3D design and pre-production sample.",
-  ],
-
-  /** Closing link at the bottom of the information column */
-  processLink: {
-    label: "Not sure how ordering works? See our 6-step process",
-    href: "/order-process/",
+export const contactPage = {
+  hero: {
+    title: "Request a Quote (RFQ)",
+    lead: "Tell us what you need — upload drawings if you have them, or just an idea. Our sales and engineering team will check feasibility and reply.",
   },
 
-  guideTitle: "What to Include in Your Quote Request",
-  guideIntro:
-    "A few project details help us reply faster and give a more accurate display quote.",
-  guidePoints: [
-    "Product size and weight, plus how many pieces each stand should hold.",
-    "The display type you have in mind, or a reference image of one.",
-    "Estimated quantity and the retail channel it ships to.",
-    "Artwork status and the date you need the goods in store.",
-  ],
+  /** Note directly under the form card */
+  formNote:
+    "We reply within 24 business hours — usually within half an hour during working hours.",
+
+  direct: {
+    title: "Direct Contact",
+    rows: [
+      {
+        key: "email",
+        label: "Email",
+        value: site.contact.email,
+        href: `mailto:${site.contact.email}`,
+      },
+      {
+        key: "phone",
+        label: "Office phone",
+        value: "+86 755 2321 6405",
+        href: "tel:+8675523216405",
+      },
+      {
+        key: "mobile",
+        label: "Mobile / WhatsApp",
+        value: site.contact.whatsapp,
+        href: `tel:${site.contact.phoneHref}`,
+      },
+      {
+        key: "office",
+        label: "Office",
+        value:
+          "Room 702, Building 1, Jinhuayu Mansion, No. 56 Tiezi Road, Gongle Community, Xixiang Subdistrict, Bao'an District, Shenzhen",
+        address: true,
+      },
+      {
+        key: "factory",
+        label: "Factory",
+        value: site.contact.address,
+        address: true,
+      },
+      {
+        key: "hours",
+        label: "Working hours",
+        value: "Mon–Sat, 9:00–18:00 (China Standard Time)",
+      },
+    ] satisfies ContactRow[],
+  } satisfies { title: string; rows: ContactRow[] },
+
+  checklists: [
+    {
+      title: "What Happens After You Submit?",
+      items: [
+        "Our sales team confirms your requirements and project scope",
+        "Engineering reviews structural and production feasibility",
+        "You receive a quotation and production schedule",
+        "Sample approved, then mass production (sample in 2 days · bulk in 12–15 days)",
+      ],
+      hint: "We reply within 24 business hours; requests sent during working hours are usually answered within half an hour.",
+    },
+    {
+      title: "What to Prepare for a Faster Quote",
+      items: [
+        "Product type and where it will be used",
+        "Quantity and target market",
+        "Size, material and branding elements",
+        "Drawings or reference images",
+      ],
+    },
+  ] satisfies ContactChecklist[],
 };

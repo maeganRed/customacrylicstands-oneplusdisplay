@@ -346,7 +346,7 @@
   .form-input,
   .form-select,
   .form-textarea {
-    @apply w-full rounded-xs border bg-white px-3 py-[9px] text-base leading-5 transition-colors placeholder:text-[#9aa4b2] focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100;
+    @apply w-full rounded-xs border bg-white px-3 py-[9px] text-base leading-5 transition-colors placeholder:text-[#757575] focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100;
     border-color: #e3e8f0;
     color: #3d4757;
   }
@@ -385,6 +385,12 @@
       font-size: 14px;
     }
   }
+}
+
+/* Leaflet's unlayered .leaflet-container paints #ddd over the /contact/ map
+   frame; keep the frame's soft grey from the CN site. */
+#factory-map.leaflet-container {
+  background: #eef1f7;
 }
 
 /* ProductGallery: Splide's own theme is unlayered, so its arrows and dots are
