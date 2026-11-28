@@ -101,7 +101,7 @@ export default function InquiryForm({
       <div className="grid gap-x-[18px] gap-y-3.5 sm:grid-cols-2">
         <div>
           <label className="form-label" htmlFor={fieldId("name")}>
-            Name <span className="text-primary-600">*</span>
+            Name <span className="text-[#D0342C]">*</span>
           </label>
           <input
             className="form-input"
@@ -128,7 +128,7 @@ export default function InquiryForm({
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("email")}>
-            Email <span className="text-primary-600">*</span>
+            Email <span className="text-[#D0342C]">*</span>
           </label>
           <input
             className="form-input"
@@ -168,7 +168,7 @@ export default function InquiryForm({
         <div>
           <label className="form-label" htmlFor={fieldId("country")}>
             Destination country / port{" "}
-            <span className="text-primary-600">*</span>
+            <span className="text-[#D0342C]">*</span>
           </label>
           <input
             className="form-input"
@@ -183,7 +183,7 @@ export default function InquiryForm({
 
       <div>
         <label className="form-label" htmlFor={fieldId("requirements")}>
-          Requirements <span className="text-primary-600">*</span>
+          Requirements <span className="text-[#D0342C]">*</span>
         </label>
         <textarea
           className="form-textarea"
