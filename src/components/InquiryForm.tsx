@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { FormEvent } from "react";
 import { inquiryForm, quoteDialog } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
-import FilePicker from "./FilePicker";
 
 interface InquiryFormProps {
   /** Prefix for every DOM id, so two instances never collide on one page. */
@@ -25,10 +24,6 @@ export default function InquiryForm({
   productLabel = "",
   onSubmitted,
 }: InquiryFormProps) {
-  /** Names only: the picked files stay in the browser, so the draft lists them */
-  const [fileNames, setFileNames] = useState<string[]>([]);
-  /** Incremented after a submit so FilePicker wipes its selection */
-  const [pickerReset, setPickerReset] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
 
   /* Flag + dial-code selector on the phone field. initTelInput overwrites the
@@ -49,7 +44,13 @@ export default function InquiryForm({
     const value = (field: string): string => String(form.get(field) ?? "").trim();
 
     /** Drawing names are listed in the email; the files themselves are attached later */
-    const files = fileNames.join(", ");
+    const filesInput = event.currentTarget.elements.namedItem("files");
+    const files =
+      filesInput instanceof HTMLInputElement && filesInput.files
+        ? Array.from(filesInput.files)
+            .map((file) => file.name)
+            .join(", ")
+        : "";
 
     const body = [
       `Name: ${value("name")}`,
@@ -71,8 +72,6 @@ export default function InquiryForm({
       subject,
     )}&body=${encodeURIComponent(body)}`;
 
-    setFileNames([]);
-    setPickerReset((token) => token + 1);
     onSubmitted?.();
   };
 
@@ -90,7 +89,7 @@ export default function InquiryForm({
           <span className="font-semibold text-gray-900">{productLabel}</span>
         </p>
       )}
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid gap-x-[18px] gap-y-3.5 sm:grid-cols-2">
         <div>
           <label className="form-label" htmlFor={fieldId("name")}>
             Name <span className="text-primary-600">*</span>
@@ -107,10 +106,7 @@ export default function InquiryForm({
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("company")}>
-            Company{" "}
-            <span className="text-[13px] font-normal text-gray-400">
-              (optional)
-            </span>
+            Company
           </label>
           <input
             className="form-input"
@@ -137,10 +133,7 @@ export default function InquiryForm({
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("phone")}>
-            Phone &amp; WhatsApp{" "}
-            <span className="text-[13px] font-normal text-gray-400">
-              (optional)
-            </span>
+            Phone &amp; WhatsApp
           </label>
           <input
             className="form-input"
@@ -181,15 +174,21 @@ export default function InquiryForm({
         ></textarea>
       </div>
 
-      <FilePicker
-        label={inquiryForm.uploadLabel}
-        labelShort={inquiryForm.uploadLabelShort}
-        note={inquiryForm.uploadNote}
-        sizeNote={inquiryForm.uploadSize}
-        hint={inquiryForm.uploadHint}
-        onChange={setFileNames}
-        resetToken={pickerReset}
-      />
+      <div>
+        <label className="form-label" htmlFor={fieldId("files")}>
+          {inquiryForm.uploadLabel}{" "}
+          <span className="font-normal text-gray-400">
+            ({inquiryForm.uploadNote})
+          </span>
+        </label>
+        <input
+          className="form-file"
+          id={fieldId("files")}
+          name="files"
+          type="file"
+          accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.psd,.dwg,.dxf,.step,.stp"
+        />
+      </div>
 
       <p className="text-left text-sm leading-relaxed text-gray-500">
         {inquiryForm.detailPrivacy.beforeLink}
@@ -199,7 +198,7 @@ export default function InquiryForm({
         {inquiryForm.detailPrivacy.afterLink}
       </p>
 
-      <button type="submit" className="btn-primary w-full">
+      <button type="submit" className="btn-primary h-[52px] w-full">
         {inquiryForm.submit}
       </button>
 

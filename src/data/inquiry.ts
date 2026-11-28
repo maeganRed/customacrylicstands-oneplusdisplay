@@ -19,13 +19,7 @@ export const inquiryForm = {
   countryHint: "Los Angeles, US",
   requirementsHint: "e.g. 150 sets, printed header, DDP to Los Angeles",
   uploadLabel: "Upload drawings / reference images",
-  /** Narrow screens cannot fit the full label beside the add-files action */
-  uploadLabelShort: "Upload drawings",
-  uploadNote: "Optional",
-  /** Shown above the open picker, where the full size limit is explained */
-  uploadSize: "Up to 20 MB per file",
-  uploadHint:
-    "The file itself is not attached to the email draft — add it in your email app after submitting, or send it via WhatsApp.",
+  uploadNote: "Optional, up to 20 MB",
   submit: "Send Inquiry",
   /** Shown above the fields when a product card opened the dialog */
   productLabel: "Quoting:",

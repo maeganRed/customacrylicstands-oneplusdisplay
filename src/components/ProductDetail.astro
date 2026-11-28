@@ -201,11 +201,11 @@ const structuredData = [
           action={`mailto:${site.contact.email}`}
           method="post"
           enctype="text/plain"
-          class="space-y-3 opd-form-compact"
+          class="space-y-3.5 opd-form-compact"
         >
           <input type="hidden" name="product" value={product.name} />
 
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-x-[18px] gap-y-3.5 sm:grid-cols-2">
             <div>
               <label class="form-label" for="quote-name">
                 Name <span class="text-primary-600">*</span>
@@ -273,7 +273,7 @@ const structuredData = [
 
           <p class="text-left text-sm leading-relaxed text-gray-500">{inquiryForm.detailPrivacy.beforeLink}<a class="nav-link" href={inquiryForm.detailPrivacy.href}>{inquiryForm.detailPrivacy.linkLabel}</a>{inquiryForm.detailPrivacy.afterLink}</p>
 
-          <button type="submit" class="btn-primary w-full">{inquiryForm.submit}</button>
+          <button type="submit" class="btn-primary h-[52px] w-full">{inquiryForm.submit}</button>
         </form>
       </div>
     </div>

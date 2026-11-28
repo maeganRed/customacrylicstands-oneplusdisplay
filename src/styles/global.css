@@ -333,22 +333,41 @@
     background-size: 100% 2px;
   }
 
-  /* Native form controls (quote / contact pages)
-     One baseline for every form on the site: 16px fields at every breakpoint
-     (iOS Safari zooms on focus below that), ~52px control height, and a 15px
-     semibold label so a long form reads as blocks rather than a dense grid. */
+  /* Native form controls (quote form, contact page and product page)
+     Matches the reference form: 40px controls, 14px labels and text on
+     desktop, 2px corners and a light #E3E8F0 hairline. Controls stay 16px
+     below 640px because iOS Safari zooms the page when a focused control
+     is under that. */
   .form-label {
-    @apply mb-2 block text-[15px] font-semibold text-gray-700;
+    @apply mb-[7px] block text-sm font-semibold;
+    color: #101828;
   }
 
   .form-input,
   .form-select,
   .form-textarea {
-    @apply w-full rounded-xs border border-gray-300 bg-white px-3.5 py-3 text-base text-gray-900 transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100;
+    @apply w-full rounded-xs border bg-white px-3 py-[9px] text-base leading-5 transition-colors placeholder:text-[#9aa4b2] focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100;
+    border-color: #e3e8f0;
+    color: #3d4757;
+  }
+
+  .form-input,
+  .form-select {
+    height: 40px;
   }
 
   .form-textarea {
-    @apply min-h-28;
+    min-height: 110px;
+  }
+
+  /* Native file picker: a dashed, tinted well that matches the reference
+     form without replacing the browser control */
+  .form-file {
+    @apply w-full cursor-pointer rounded-xs border border-dashed px-2 py-2 text-[13px] transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100;
+    min-height: 43px;
+    border-color: #e3e8f0;
+    background-color: #fbfcfe;
+    color: #3d4757;
   }
 
   /* intl-tel-input wraps phone fields in .iti, which defaults to inline-block;
@@ -357,21 +376,13 @@
     width: 100%;
   }
 
-  /* Compact inquiry forms: 14px controls and labels on desktop so the
-     example placeholders fit; below 640px keep 16px because iOS Safari
-     zooms the page when a focused input is under 16px. Line heights keep
-     the 50px control height and the label rhythm unchanged. */
+  /* Compact inquiry forms keep 14px text on desktop; below 640px the base
+     16px stays so iOS Safari does not zoom on focus. */
   @media (min-width: 640px) {
     .opd-form-compact .form-input,
     .opd-form-compact .form-select,
     .opd-form-compact .form-textarea {
       font-size: 14px;
-      line-height: 24px;
-    }
-
-    .opd-form-compact .form-label {
-      font-size: 14px;
-      line-height: 22px;
     }
   }
 }
@@ -675,121 +686,4 @@ details[open] .faq-answer {
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-/* Inquiry form file picker (Uppy dashboard, see FilePicker.tsx).
-   FilePicker appends Uppy's stylesheet after this file, when the field first
-   mounts. Prefixing each rule with `.file-picker` scopes it to that field and
-   outranks the library defaults, so no `!important` is needed except where
-   Uppy writes the panel height inline. */
-.file-picker .uppy-Root {
-  font-family: var(--font-sans);
-  color: var(--color-gray-700);
-}
-
-.file-picker .uppy-Dashboard-inner,
-.file-picker .uppy-Dashboard-innerWrap {
-  border-radius: var(--radius-xs);
-}
-
-.file-picker .uppy-Dashboard-inner {
-  border: 1px solid var(--color-gray-300);
-  background-color: #fff;
-}
-
-.file-picker .uppy-Dashboard .uppy-Dashboard-AddFiles {
-  border: 1px dashed var(--color-gray-300);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-gray-50);
-}
-
-.file-picker .uppy-Dashboard .uppy-Dashboard-AddFiles-title {
-  padding: 0 12px;
-  color: var(--color-gray-600);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.file-picker .uppy-Dashboard .uppy-Dashboard-browse {
-  color: var(--color-primary-600);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.file-picker .uppy-Dashboard .uppy-Dashboard-browse:hover,
-.file-picker .uppy-Dashboard .uppy-Dashboard-browse:focus {
-  color: var(--color-primary-700);
-  border-bottom-color: currentColor;
-}
-
-/* Source rows: the two tabs sit below the drop hint at this narrow width */
-.file-picker .uppy-Dashboard .uppy-DashboardTab {
-  border-color: var(--color-gray-200);
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardTab-btn {
-  padding: 8px 12px;
-  color: var(--color-gray-600);
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardTab-btn:hover {
-  background-color: var(--color-gray-100);
-}
-
-/* Keep Uppy's keyboard focus cue, in the site's accent instead of its blue */
-.file-picker .uppy-Dashboard .uppy-DashboardTab-btn:active,
-.file-picker .uppy-Dashboard .uppy-DashboardTab-btn:focus {
-  background-color: var(--color-primary-50);
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardTab-inner {
-  width: 28px;
-  height: 28px;
-  margin-inline-end: 10px;
-  border: 1px solid var(--color-gray-200);
-  border-radius: var(--radius-xs);
-  background-color: #fff;
-  box-shadow: none;
-}
-
-/* The source list is a flex child that would otherwise stretch to the bottom
-   edge and leave the hint stranded at the top; let it size to its tabs so
-   the drop hint and sources sit together in the middle of the panel. */
-.file-picker .uppy-Dashboard .uppy-Dashboard-AddFiles-list {
-  flex: 0 1 auto;
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardTab-name {
-  font-size: 13px;
-}
-
-/* The webcam icon ships with its own blue/green fills; desaturating the tab
-   icons keeps both sources neutral like the rest of the panel. */
-.file-picker .uppy-Dashboard .uppy-DashboardTab-inner svg {
-  filter: grayscale(1);
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardContent-bar {
-  height: 40px;
-  border-bottom: 1px solid var(--color-gray-200);
-  background-color: #fff;
-}
-
-.file-picker .uppy-Dashboard .uppy-DashboardContent-title {
-  color: var(--color-gray-600);
-  font-size: 13px;
-}
-
-/* The panel height is written inline by Uppy (`height` option), so the mobile
-   cap has to be `!important`. Keeping the drop area under 200px leaves the
-   rest of the form on screen on a 390px-wide phone. */
-@media (max-width: 639px) {
-  .file-picker .uppy-Dashboard-inner {
-    height: 200px !important;
-  }
-
-  .file-picker .uppy-Dashboard .uppy-DashboardTab-btn {
-    padding: 6px 12px;
-  }
 }
