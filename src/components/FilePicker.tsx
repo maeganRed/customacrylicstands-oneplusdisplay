@@ -11,8 +11,12 @@ import webcamCssUrl from "@uppy/webcam/css/style.css?url";
 interface FilePickerProps {
   /** Row label, e.g. "Upload drawings / reference images" */
   label: string;
-  /** Muted suffix in the row, e.g. "Optional, up to 20 MB" */
+  /** Shorter label for narrow screens, where the full one would wrap */
+  labelShort: string;
+  /** Muted suffix in the row, e.g. "Optional" */
   note: string;
+  /** Size limit shown above the open dashboard */
+  sizeNote: string;
   /** Explanation shown under the open dashboard */
   hint: string;
   /** Called with the current file names whenever the selection changes */
@@ -66,7 +70,9 @@ function loadStylesheet(href: string): Promise<void> {
  */
 export default function FilePicker({
   label,
+  labelShort,
   note,
+  sizeNote,
   hint,
   onChange,
   resetToken = 0,
@@ -177,8 +183,9 @@ export default function FilePicker({
             className="h-4 w-4 shrink-0 text-gray-400"
             aria-hidden="true"
           />
-          <span className="text-[12px] leading-snug text-gray-700 sm:text-[13px]">
-            {label}{" "}
+          <span className="text-[13px] leading-snug text-gray-700">
+            <span className="sm:hidden">{labelShort}</span>
+            <span className="hidden sm:inline">{label}</span>{" "}
             <span className="text-gray-400">({note})</span>
           </span>
         </span>
@@ -188,6 +195,9 @@ export default function FilePicker({
       </button>
 
       <div id={panelId} hidden={!expanded} className="mt-2">
+        <p className="mb-1.5 text-[12px] leading-snug text-gray-500">
+          {sizeNote}
+        </p>
         <div
           ref={targetRef}
           className="file-picker"

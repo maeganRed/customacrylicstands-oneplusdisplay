@@ -151,7 +151,7 @@ export default function InquiryForm({
             placeholder={inquiryForm.phoneHint}
           />
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label className="form-label" htmlFor={fieldId("country")}>
             Destination country / port{" "}
             <span className="text-primary-600">*</span>
@@ -183,7 +183,9 @@ export default function InquiryForm({
 
       <FilePicker
         label={inquiryForm.uploadLabel}
+        labelShort={inquiryForm.uploadLabelShort}
         note={inquiryForm.uploadNote}
+        sizeNote={inquiryForm.uploadSize}
         hint={inquiryForm.uploadHint}
         onChange={setFileNames}
         resetToken={pickerReset}
