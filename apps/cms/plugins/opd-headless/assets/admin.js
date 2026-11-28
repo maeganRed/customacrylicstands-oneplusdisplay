@@ -455,8 +455,9 @@
 	} );
 
 	promptBtn.addEventListener( 'click', function () {
-		if ( ! cfg.postId ) {
-			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
+		// post-new.php already has an auto-draft ID, so check the screen too.
+		if ( cfg.isNew || ! cfg.postId ) {
+			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff08\u4e8b\u5b9e\u5361\uff09\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
 			return;
 		}
 		say( '\u6b63\u5728\u751f\u6210\u63d0\u793a\u8bcd\u2026', 'info' );

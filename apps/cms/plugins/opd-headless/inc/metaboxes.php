@@ -338,6 +338,7 @@ function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 			'restUrl' => rest_url(),
 			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'postId'  => (int) get_the_ID(),
+			'isNew'   => 'post-new.php' === $hook_suffix,
 			'fields'  => opd_pc_preview_fields(),
 		)
 	);

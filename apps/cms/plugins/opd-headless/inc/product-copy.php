@@ -167,6 +167,12 @@ function opd_pc_generate_prompt( $post_id ) {
 	if ( 'product' !== get_post_type( $post_id ) ) {
 		return new WP_Error( 'opd_pc_invalid_post', __( '产品不存在。', 'opd-headless' ), array( 'status' => 404 ) );
 	}
+	// post-new.php creates an auto-draft with a real ID. Refuse it so the
+	// button always returns an explicit "save first" message, never a prompt
+	// built from an empty fact card.
+	if ( 'auto-draft' === get_post_status( $post_id ) ) {
+		return new WP_Error( 'opd_pc_unsaved', __( '请先保存产品（事实卡）再生成提示词。', 'opd-headless' ), array( 'status' => 409 ) );
+	}
 
 	$template = file_get_contents( OPD_HEADLESS_DIR . 'templates/product-prompt.md' );
 	if ( false === $template ) {
@@ -266,16 +272,20 @@ function opd_pc_collect_text( $fields ) {
 }
 
 /**
- * Extract number tokens. "Ignoring pure serials" means a bare number used as
- * a list marker (`1.` / `2)`) is not treated as a claim.
+ * Extract number tokens. Bare numbers used as list markers (`1.` / `2)`) are
+ * ignored, as are numbers glued to letters (`q1`, `v2`, `H1`, `ISO9001`):
+ * those are labels or model names, not numeric claims. A unit written with a
+ * letter (`48H`, `5 mm`) is still a number, because the letter belongs to the
+ * unit rather than to the surrounding word.
  *
  * @return array<string,string> normalized token => original token
  */
 function opd_pc_extract_numbers( $text ) {
+	$text    = (string) $text;
 	$pattern = '/\d[\d,.]*\s?(?:mm|cm|m²|kg|sets?|days?|hours?|h|%|years?|people|staff|US\$)?/iu';
 	$unit_re = '/(mm|cm|m²|m2|kg|sets?|days?|hours?|hour|h|%|years?|year|people|staff|US\$)$/iu';
 
-	preg_match_all( $pattern, (string) $text, $matches, PREG_OFFSET_CAPTURE );
+	preg_match_all( $pattern, $text, $matches, PREG_OFFSET_CAPTURE );
 
 	$out = array();
 	foreach ( $matches[0] as $match ) {
@@ -283,7 +293,27 @@ function opd_pc_extract_numbers( $text ) {
 		$offset = $match[1];
 		$unit   = preg_match( $unit_re, $token, $unit_match ) ? $unit_match[1] : '';
 
-		if ( '' === $unit && preg_match( '/^\s*[.)\]]/', substr( (string) $text, $offset + strlen( $token ), 3 ) ) ) {
+		// Work from the digits, not the optional whitespace/unit suffix: a
+		// space after "5 tier" means the "t" is not glued to the number.
+		preg_match( '/^[\d,.]+/', $token, $digit_match );
+		$digits_end = $offset + strlen( $digit_match[0] );
+		$before     = $offset > 0 ? substr( $text, $offset - 1, 1 ) : '';
+		$after      = substr( $text, $digits_end, 1 );
+
+		// A letter that starts a matched unit (48H) is allowed; any other
+		// letter touching the number marks it as a label (q1, 1st, ISO9001).
+		$immediate_unit = '';
+		if ( '' !== $unit && preg_match( '/^' . preg_quote( $unit, '/' ) . '/iu', substr( $text, $digits_end ) ) ) {
+			$immediate_unit = $unit;
+		}
+		if ( preg_match( '/[A-Za-z]/', $before ) ) {
+			continue;
+		}
+		if ( preg_match( '/[A-Za-z]/', $after ) && '' === $immediate_unit ) {
+			continue;
+		}
+
+		if ( '' === $unit && preg_match( '/^\s*[.)\]]/', substr( $text, $offset + strlen( $token ), 3 ) ) ) {
 			continue; // pure list marker
 		}
 
