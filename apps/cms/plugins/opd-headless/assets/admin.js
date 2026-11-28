@@ -300,6 +300,7 @@
 	var softBox    = preview.querySelector( '.opd-ai-soft-errors' );
 	var applyBtn   = preview.querySelector( '.opd-ai-apply' );
 	var statusEl   = root.querySelector( '.opd-ai-status' );
+	var savedAtEl  = root.querySelector( '.opd-ai-saved-at' );
 	var lastResult = null;
 
 	function say( message, kind ) {
@@ -471,7 +472,7 @@
 			|| !! ( document.body && /(?:^|\s)post-new-php(?:\s|$)/.test( document.body.className ) );
 	}
 
-	function getPostId() {
+	function getPostId( quiet ) {
 		if ( cfg.postId ) {
 			return cfg.postId;
 		}
@@ -482,8 +483,71 @@
 		if ( id > 0 ) {
 			return id;
 		}
-		say( '\u8bf7\u5148\u4fdd\u5b58\u4e00\u6b21\u8349\u7a3f\u3002', 'error' );
+		if ( ! quiet ) {
+			say( '\u8bf7\u5148\u4fdd\u5b58\u4e00\u6b21\u8349\u7a3f\u3002', 'error' );
+		}
 		return 0;
+	}
+
+	function aiState() {
+		return {
+			opd_ai_brief: briefInput ? briefInput.value : '',
+			opd_ai_facts_prompt: factsPromptOut.value,
+			opd_ai_detail_prompt: promptOut.value,
+			opd_ai_raw: rawInput.value
+		};
+	}
+
+	function saveState() {
+		// post-new.php starts as an auto-draft. Idle autosave is skipped there;
+		// the apply request writes the whole panel once the post is a draft.
+		if ( isNewPostScreen() ) {
+			return;
+		}
+		var postId = getPostId( true );
+		if ( ! postId ) {
+			return;
+		}
+		var payload = aiState();
+		payload.post_id = postId;
+		return fetch( cfg.restUrl.replace( /\/+$/, '' ) + '/opd/v1/ai-save', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-WP-Nonce': cfg.nonce
+			},
+			body: JSON.stringify( payload )
+		} ).then( function ( response ) {
+			return response.json().catch( function () {
+				return {};
+			} ).then( function ( body ) {
+				return { status: response.status, body: body };
+			} );
+		} ).then( function ( result ) {
+			if ( result.status >= 200 && result.status < 300 && result.body.saved_at && savedAtEl ) {
+				savedAtEl.textContent = '\u4e0a\u6b21\u81ea\u52a8\u4fdd\u5b58\uff1a' + result.body.saved_at;
+			}
+		} ).catch( function () {
+			// Best effort only: a failed autosave must never block editing.
+		} );
+	}
+
+	var saveTimer = null;
+	function queueSave() {
+		if ( saveTimer ) {
+			clearTimeout( saveTimer );
+		}
+		saveTimer = setTimeout( function () {
+			saveTimer = null;
+			saveState();
+		}, 1500 );
+	}
+
+	if ( briefInput ) {
+		briefInput.addEventListener( 'input', queueSave );
+	}
+	if ( rawInput ) {
+		rawInput.addEventListener( 'input', queueSave );
 	}
 
 	function copyTextarea( textarea ) {
@@ -517,6 +581,7 @@
 			if ( result.status >= 200 && result.status < 300 && result.body.prompt ) {
 				factsPromptOut.value = result.body.prompt;
 				factsCopyBtn.disabled = false;
+				saveState();
 				say( '\u4e8b\u5b9e\u5361\u63d0\u793a\u8bcd\u5df2\u751f\u6210\u3002', 'ok' );
 			} else {
 				say( errorMessage( result ), 'error' );
@@ -544,6 +609,7 @@
 			if ( result.status === 200 && result.body.ok && result.body.prompt ) {
 				promptOut.value = result.body.prompt;
 				copyBtn.disabled = false;
+				saveState();
 				var ignored = result.body.ignored_lines ? result.body.ignored_lines.length : 0;
 				say( '\u4e8b\u5b9e\u5361\u5df2\u4fdd\u5b58\uff08\u8349\u7a3f\uff09\uff0c\u63d0\u793a\u8bcd\u5df2\u751f\u6210' + ( ignored ? '\uff08\u5ffd\u7565\u4e86 ' + ignored + ' \u884c\uff09' : '' ) + '\u3002', 'ok' );
 				return;
@@ -640,11 +706,16 @@
 		function send( confirm, forceApply, retried ) {
 			setBusy( true );
 			say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
+			var state = aiState();
 			api( 'apply', {
 				post_id: getPostId(),
 				raw: rawInput.value,
 				confirm_warnings: confirm,
-				force: forceApply
+				force: forceApply,
+				opd_ai_brief: state.opd_ai_brief,
+				opd_ai_facts_prompt: state.opd_ai_facts_prompt,
+				opd_ai_detail_prompt: state.opd_ai_detail_prompt,
+				opd_ai_raw: state.opd_ai_raw
 			} ).then( function ( result ) {
 				if ( result.status === 200 && result.body.ok ) {
 					// On post-new.php a reload would open a brand-new empty

@@ -1313,6 +1313,66 @@ function opd_pc_preview_fields() {
 }
 
 /* -------------------------------------------------------------------------
+ * AI panel editor state (autosave / backfill)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * The four AI panel values kept as plain post meta. Deliberately NOT part of
+ * opd_fields[] / opd_headless_get_fields(): they record how the final copy was
+ * produced, they are not front-end copy fields with word counters.
+ */
+function opd_pc_ai_state_keys() {
+	return array( 'opd_ai_brief', 'opd_ai_facts_prompt', 'opd_ai_detail_prompt', 'opd_ai_raw' );
+}
+
+/**
+ * Keep newlines and JSON quoting intact. These values are only echoed through
+ * esc_textarea(), so no tag stripping here (it would corrupt the raw JSON).
+ */
+function opd_pc_clean_ai_state( $value ) {
+	$value = is_scalar( $value ) ? (string) $value : '';
+	return trim( wp_check_invalid_utf8( $value ) );
+}
+
+/**
+ * Write any supplied AI panel values plus the "saved at" timestamp.
+ *
+ * @param int   $post_id Product ID.
+ * @param array $state   Subset of opd_pc_ai_state_keys() => value.
+ * @return array All six values as currently stored.
+ */
+function opd_pc_save_ai_state( $post_id, $state ) {
+	$post_id = (int) $post_id;
+	foreach ( opd_pc_ai_state_keys() as $key ) {
+		if ( array_key_exists( $key, $state ) ) {
+			update_post_meta( $post_id, $key, opd_pc_clean_ai_state( $state[ $key ] ) );
+		}
+	}
+	update_post_meta( $post_id, 'opd_ai_saved_at', current_time( 'mysql' ) );
+
+	return array(
+		'opd_ai_brief'         => get_post_meta( $post_id, 'opd_ai_brief', true ),
+		'opd_ai_facts_prompt'  => get_post_meta( $post_id, 'opd_ai_facts_prompt', true ),
+		'opd_ai_detail_prompt' => get_post_meta( $post_id, 'opd_ai_detail_prompt', true ),
+		'opd_ai_raw'           => get_post_meta( $post_id, 'opd_ai_raw', true ),
+		'opd_ai_saved_at'      => get_post_meta( $post_id, 'opd_ai_saved_at', true ),
+		'opd_ai_applied_at'    => get_post_meta( $post_id, 'opd_ai_applied_at', true ),
+	);
+}
+
+/** Read the four optional AI panel values from a REST request. */
+function opd_pc_ai_state_from_request( $request ) {
+	$state = array();
+	foreach ( opd_pc_ai_state_keys() as $key ) {
+		$value = $request->get_param( $key );
+		if ( null !== $value ) {
+			$state[ $key ] = wp_unslash( $value );
+		}
+	}
+	return $state;
+}
+
+/* -------------------------------------------------------------------------
  * REST routes
  * ---------------------------------------------------------------------- */
 
@@ -1345,6 +1405,21 @@ function opd_pc_register_routes() {
 		'block' => array(
 			'required' => true,
 		),
+	);
+	$ai_state_args = array();
+	foreach ( opd_pc_ai_state_keys() as $ai_key ) {
+		$ai_state_args[ $ai_key ] = array( 'required' => false );
+	}
+
+	register_rest_route(
+		'opd/v1',
+		'/ai-save',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_ai_save',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => array_merge( $post_id_arg, $ai_state_args ),
+		)
 	);
 
 	register_rest_route(
@@ -1409,6 +1484,7 @@ function opd_pc_register_routes() {
 			'args'                => array_merge(
 				$post_id_arg,
 				$raw_arg,
+				$ai_state_args,
 				array(
 					'confirm_warnings' => array(
 						'required'          => false,
@@ -1420,6 +1496,20 @@ function opd_pc_register_routes() {
 					),
 				)
 			),
+		)
+	);
+}
+
+function opd_pc_route_ai_save( $request ) {
+	$saved = opd_pc_save_ai_state(
+		(int) $request->get_param( 'post_id' ),
+		opd_pc_ai_state_from_request( $request )
+	);
+	return rest_ensure_response(
+		array(
+			'ok'       => true,
+			'saved_at' => $saved['opd_ai_saved_at'],
+			'fields'   => $saved,
 		)
 	);
 }
@@ -1465,6 +1555,16 @@ function opd_pc_route_apply( $request ) {
 	$result  = opd_pc_apply( (int) $request->get_param( 'post_id' ), (string) wp_unslash( $request->get_param( 'raw' ) ), $confirm, $force );
 
 	$status = $result['status'];
+	if ( 200 === (int) $status && ! empty( $result['ok'] ) ) {
+		// A successful "应用到字段" is the moment the auto-draft becomes a real
+		// draft, so persist the whole panel state together with the raw JSON.
+		$post_id = (int) $request->get_param( 'post_id' );
+		$state   = opd_pc_ai_state_from_request( $request );
+		$state['opd_ai_raw'] = (string) wp_unslash( $request->get_param( 'raw' ) );
+		opd_pc_save_ai_state( $post_id, $state );
+		update_post_meta( $post_id, 'opd_ai_applied_at', current_time( 'mysql' ) );
+	}
+
 	unset( $result['status'] );
 	return new WP_REST_Response( $result, $status );
 }

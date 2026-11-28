@@ -76,7 +76,7 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	}
 
 	if ( 'ai' === $group ) {
-		opd_headless_render_ai_metabox();
+		opd_headless_render_ai_metabox( $post );
 		return;
 	}
 
@@ -168,18 +168,24 @@ function opd_headless_render_facts_metabox( $post ) {
 }
 
 /** AI prompt / parse / apply panel. All interaction lives in assets/admin.js. */
-function opd_headless_render_ai_metabox() {
+function opd_headless_render_ai_metabox( $post ) {
+	$ai_values = array();
+	foreach ( opd_pc_ai_state_keys() as $key ) {
+		$ai_values[ $key ] = get_post_meta( $post->ID, $key, true );
+	}
+	$saved_at = get_post_meta( $post->ID, 'opd_ai_saved_at', true );
+
 	echo '<div class="opd-ai" id="opd-ai">';
 
 	echo '<div class="opd-ai-block">';
 	echo '<p class="opd-ai-note">' . esc_html__( '① 填一句你对这个产品的理解（可选），点生成，复制后连同产品照片发给网页版 AI。', 'opd-headless' ) . '</p>';
 	echo '<label class="opd-label" for="opd-ai-brief">' . esc_html__( '我对这个产品的理解 / 描述（可选）', 'opd-headless' ) . '</label>';
-	echo '<textarea id="opd-ai-brief" class="large-text opd-ai-brief" rows="4" placeholder="' . esc_attr__( '例如：亚克力打火机展示柜，五层托盘，前门可上锁，主要卖烟店和便利店', 'opd-headless' ) . '"></textarea>';
+	echo '<textarea id="opd-ai-brief" name="opd_ai_fields[opd_ai_brief]" class="large-text opd-ai-brief" rows="4" placeholder="' . esc_attr__( '例如：亚克力打火机展示柜，五层托盘，前门可上锁，主要卖烟店和便利店', 'opd-headless' ) . '">' . esc_textarea( $ai_values['opd_ai_brief'] ) . '</textarea>';
 	echo '<p class="opd-ai-actions">';
 	echo '<button type="button" class="button opd-ai-facts-prompt">' . esc_html__( '生成事实卡提示词', 'opd-headless' ) . '</button> ';
 	echo '<button type="button" class="button opd-ai-facts-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
 	echo '</p>';
-	echo '<textarea class="large-text opd-ai-facts-prompt-output" rows="10" readonly aria-label="' . esc_attr__( '事实卡提示词', 'opd-headless' ) . '"></textarea>';
+	echo '<textarea class="large-text opd-ai-facts-prompt-output" name="opd_ai_fields[opd_ai_facts_prompt]" rows="10" readonly aria-label="' . esc_attr__( '事实卡提示词', 'opd-headless' ) . '">' . esc_textarea( $ai_values['opd_ai_facts_prompt'] ) . '</textarea>';
 	echo '</div>';
 
 	echo '<div class="opd-ai-block">';
@@ -188,12 +194,12 @@ function opd_headless_render_ai_metabox() {
 	echo '<button type="button" class="button opd-ai-convert">' . esc_html__( '转化为详情页文案生成提示词', 'opd-headless' ) . '</button> ';
 	echo '<button type="button" class="button opd-ai-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
 	echo '</p>';
-	echo '<textarea class="large-text opd-ai-prompt-output" rows="12" readonly aria-label="' . esc_attr__( '详情页提示词', 'opd-headless' ) . '"></textarea>';
+	echo '<textarea class="large-text opd-ai-prompt-output" name="opd_ai_fields[opd_ai_detail_prompt]" rows="12" readonly aria-label="' . esc_attr__( '详情页提示词', 'opd-headless' ) . '">' . esc_textarea( $ai_values['opd_ai_detail_prompt'] ) . '</textarea>';
 	echo '</div>';
 
 	echo '<div class="opd-ai-block">';
 	echo '<label class="opd-label" for="opd-ai-raw">' . esc_html__( '③ 粘贴 AI 返回的 JSON', 'opd-headless' ) . '</label>';
-	echo '<textarea id="opd-ai-raw" class="large-text opd-ai-raw" rows="8"></textarea>';
+	echo '<textarea id="opd-ai-raw" name="opd_ai_fields[opd_ai_raw]" class="large-text opd-ai-raw" rows="8">' . esc_textarea( $ai_values['opd_ai_raw'] ) . '</textarea>';
 	echo '<p class="opd-ai-actions"><button type="button" class="button opd-ai-parse">' . esc_html__( '解析', 'opd-headless' ) . '</button></p>';
 	echo '<div class="opd-ai-preview" hidden>';
 	echo '<table class="opd-ai-table"><thead><tr><th>' . esc_html__( '字段', 'opd-headless' ) . '</th><th>' . esc_html__( '新值', 'opd-headless' ) . '</th><th>' . esc_html__( '字数 / 条数', 'opd-headless' ) . '</th></tr></thead><tbody></tbody></table>';
@@ -204,6 +210,10 @@ function opd_headless_render_ai_metabox() {
 	echo '</div>';
 	echo '</div>';
 
+	$saved_label = $saved_at
+		? sprintf( __( '上次自动保存：%s', 'opd-headless' ), $saved_at )
+		: __( '尚未自动保存', 'opd-headless' );
+	echo '<p class="opd-ai-saved-at" aria-live="polite">' . esc_html( $saved_label ) . '</p>';
 	echo '<div class="opd-ai-status" aria-live="polite"></div>';
 	echo '</div>';
 }
@@ -328,6 +338,22 @@ function opd_headless_save_fields( $post_id ) {
 			foreach ( $parsed['fields'] as $key => $value ) {
 				update_post_meta( $post_id, $key, $value );
 			}
+		}
+	}
+
+	// AI panel history is a separate, plain-meta record: it is not part of
+	// opd_fields[] and never passes through the word-count field registry.
+	if ( 'product' === get_post_type( $post_id )
+		&& isset( $_POST['opd_ai_fields'] )
+		&& is_array( $_POST['opd_ai_fields'] ) ) {
+		$ai_state = array();
+		foreach ( opd_pc_ai_state_keys() as $ai_key ) {
+			if ( array_key_exists( $ai_key, $_POST['opd_ai_fields'] ) ) {
+				$ai_state[ $ai_key ] = wp_unslash( $_POST['opd_ai_fields'][ $ai_key ] );
+			}
+		}
+		if ( $ai_state ) {
+			opd_pc_save_ai_state( $post_id, $ai_state );
 		}
 	}
 }
