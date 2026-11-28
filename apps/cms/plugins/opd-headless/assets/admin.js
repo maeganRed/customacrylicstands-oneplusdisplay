@@ -268,3 +268,287 @@
 		initGallery();
 	}
 }() );
+
+/**
+ * AI copy panel: prompt -> web AI -> parse -> preview -> apply.
+ * Every request is a fetch() with the wp_rest nonce; nothing is submitted
+ * through the post form, so unsaved edits are never lost.
+ */
+( function () {
+	'use strict';
+
+	var cfg = window.opdCopyCfg;
+	var root = document.getElementById( 'opd-ai' );
+	if ( ! cfg || ! root ) {
+		return;
+	}
+
+	var promptBtn  = root.querySelector( '.opd-ai-prompt' );
+	var copyBtn    = root.querySelector( '.opd-ai-copy' );
+	var promptOut  = root.querySelector( '.opd-ai-prompt-output' );
+	var rawInput   = root.querySelector( '.opd-ai-raw' );
+	var parseBtn   = root.querySelector( '.opd-ai-parse' );
+	var preview    = root.querySelector( '.opd-ai-preview' );
+	var tableBody  = preview.querySelector( 'tbody' );
+	var warnBox    = preview.querySelector( '.opd-ai-warnings' );
+	var errorBox   = preview.querySelector( '.opd-ai-errors' );
+	var applyBtn   = preview.querySelector( '.opd-ai-apply' );
+	var statusEl   = root.querySelector( '.opd-ai-status' );
+	var lastResult = null;
+	var warningsConfirmed = false;
+
+	function say( message, kind ) {
+		statusEl.textContent = message || '';
+		statusEl.className = 'opd-ai-status' + ( kind ? ' opd-ai-msg-' + kind : '' );
+	}
+
+	function api( action, payload ) {
+		return fetch( cfg.restUrl.replace( /\/+$/, '' ) + '/opd/v1/product-copy/' + action, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-WP-Nonce': cfg.nonce
+			},
+			body: JSON.stringify( payload )
+		} ).then( function ( response ) {
+			return response.text().then( function ( text ) {
+				var body;
+				try {
+					body = JSON.parse( text );
+				} catch ( error ) {
+					body = { error: text || response.statusText || 'HTTP ' + response.status };
+				}
+				return { status: response.status, body: body };
+			} );
+		} );
+	}
+
+	function errorMessage( result ) {
+		if ( ! result.body ) {
+			return '请求失败';
+		}
+		if ( result.body.error ) {
+			return result.body.error;
+		}
+		if ( result.body.message ) {
+			return result.body.message;
+		}
+		if ( result.body.errors && result.body.errors.length ) {
+			return result.body.errors.join( '；' );
+		}
+		return '请求失败（HTTP ' + result.status + '）';
+	}
+
+	function displayValue( value ) {
+		if ( Array.isArray( value ) ) {
+			return value.map( function ( item ) {
+				if ( item && typeof item === 'object' ) {
+					return Object.keys( item ).map( function ( key ) {
+						return key + ': ' + ( item[ key ] || '' );
+					} ).join( ' / ' );
+				}
+				return String( item );
+			} ).join( ' | ' );
+		}
+		return value === null || value === undefined ? '' : String( value );
+	}
+
+	function countInfo( field, value ) {
+		var text = displayValue( value );
+		if ( 'items' === field.mode ) {
+			return { count: Array.isArray( value ) ? value.length : 0, unit: ' 条' };
+		}
+		if ( 'words' === field.mode ) {
+			return { count: text.trim() ? text.trim().split( /\s+/ ).length : 0, unit: ' 词' };
+		}
+		return { count: text.length, unit: ' 字符' };
+	}
+
+	function renderList( host, title, items, className ) {
+		host.innerHTML = '';
+		host.className = className;
+		if ( ! items || ! items.length ) {
+			host.hidden = true;
+			return;
+		}
+		var heading = document.createElement( 'strong' );
+		heading.textContent = title + '（' + items.length + '）';
+		host.appendChild( heading );
+		var list = document.createElement( 'ul' );
+		items.forEach( function ( item ) {
+			var li = document.createElement( 'li' );
+			li.textContent = item;
+			list.appendChild( li );
+		} );
+		host.appendChild( list );
+		host.hidden = false;
+	}
+
+	function renderPreview( body ) {
+		tableBody.innerHTML = '';
+		( cfg.fields || [] ).forEach( function ( field ) {
+			var value = body.fields ? body.fields[ field.key ] : '';
+			var full = displayValue( value );
+			var info = countInfo( field, value );
+			var range = ( field.min ? field.min + '\u2013' : '' ) + ( field.max ? field.max : '\u221e' );
+			var bad = ( field.min && info.count < field.min ) || ( field.max && info.count > field.max );
+
+			var tr = document.createElement( 'tr' );
+
+			var labelCell = document.createElement( 'td' );
+			labelCell.textContent = field.label;
+			tr.appendChild( labelCell );
+
+			var valueCell = document.createElement( 'td' );
+			var textSpan = document.createElement( 'span' );
+			textSpan.className = 'opd-ai-value-text';
+			if ( full.length > 160 ) {
+				textSpan.textContent = full.slice( 0, 160 ) + '\u2026';
+			} else {
+				textSpan.textContent = full;
+			}
+			valueCell.appendChild( textSpan );
+
+			if ( full.length > 160 ) {
+				var toggle = document.createElement( 'button' );
+				toggle.type = 'button';
+				toggle.className = 'button-link opd-ai-toggle';
+				toggle.textContent = '\u5c55\u5f00';
+				toggle.setAttribute( 'data-short', textSpan.textContent );
+				toggle.setAttribute( 'data-full', full );
+				valueCell.appendChild( toggle );
+			}
+			tr.appendChild( valueCell );
+
+			var countCell = document.createElement( 'td' );
+			countCell.textContent = info.count + info.unit + ' / ' + range;
+			if ( bad ) {
+				countCell.className = 'opd-ai-count-bad';
+			}
+			tr.appendChild( countCell );
+
+			tableBody.appendChild( tr );
+		} );
+
+		renderList( warnBox, '\u8b66\u544a', body.warnings, 'opd-ai-warnings' );
+		renderList( errorBox, '\u9519\u8bef', body.errors, 'opd-ai-errors' );
+		applyBtn.disabled = !!( body.errors && body.errors.length );
+		preview.hidden = false;
+	}
+
+	preview.addEventListener( 'click', function ( event ) {
+		var toggle = event.target.closest( '.opd-ai-toggle' );
+		if ( ! toggle ) {
+			return;
+		}
+		var span = toggle.parentNode.querySelector( '.opd-ai-value-text' );
+		var expanded = toggle.getAttribute( 'data-expanded' ) === '1';
+		if ( expanded ) {
+			span.textContent = toggle.getAttribute( 'data-short' );
+			toggle.textContent = '\u5c55\u5f00';
+			toggle.setAttribute( 'data-expanded', '0' );
+		} else {
+			span.textContent = toggle.getAttribute( 'data-full' );
+			toggle.textContent = '\u6536\u8d77';
+			toggle.setAttribute( 'data-expanded', '1' );
+		}
+	} );
+
+	promptBtn.addEventListener( 'click', function () {
+		if ( ! cfg.postId ) {
+			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
+			return;
+		}
+		say( '\u6b63\u5728\u751f\u6210\u63d0\u793a\u8bcd\u2026', 'info' );
+		api( 'prompt', { post_id: cfg.postId } ).then( function ( result ) {
+			if ( result.status >= 200 && result.status < 300 && result.body.prompt ) {
+				promptOut.value = result.body.prompt;
+				copyBtn.disabled = false;
+				say( '\u63d0\u793a\u8bcd\u5df2\u751f\u6210\uff0c\u53ef\u590d\u5236\u3002', 'ok' );
+			} else {
+				say( errorMessage( result ), 'error' );
+			}
+		} ).catch( function ( error ) {
+			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
+		} );
+	} );
+
+	copyBtn.addEventListener( 'click', function () {
+		function fallback() {
+			try {
+				promptOut.focus();
+				promptOut.select();
+				return document.execCommand( 'copy' );
+			} catch ( error ) {
+				return false;
+			}
+		}
+		function report( copied ) {
+			say( copied ? '\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\u3002' : '\u590d\u5236\u5931\u8d25\uff0c\u8bf7\u624b\u52a8\u9009\u4e2d\u6587\u672c\u3002', copied ? 'ok' : 'error' );
+		}
+		if ( navigator.clipboard && navigator.clipboard.writeText ) {
+			navigator.clipboard.writeText( promptOut.value ).then( function () {
+				report( true );
+			}, function () {
+				report( fallback() );
+			} );
+		} else {
+			report( fallback() );
+		}
+	} );
+
+	parseBtn.addEventListener( 'click', function () {
+		if ( ! cfg.postId ) {
+			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\u3002', 'error' );
+			return;
+		}
+		say( '\u6b63\u5728\u89e3\u6790\u2026', 'info' );
+		api( 'parse', { post_id: cfg.postId, raw: rawInput.value } ).then( function ( result ) {
+			lastResult = result.body;
+			warningsConfirmed = false;
+			applyBtn.textContent = '\u5e94\u7528\u5230\u5b57\u6bb5';
+			renderPreview( result.body );
+			if ( result.status >= 200 && result.status < 300 ) {
+				say( '\u89e3\u6790\u5b8c\u6210\u3002', result.body.warnings && result.body.warnings.length ? 'info' : 'ok' );
+			} else {
+				say( errorMessage( result ), 'error' );
+			}
+		} ).catch( function ( error ) {
+			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
+		} );
+	} );
+
+	applyBtn.addEventListener( 'click', function () {
+		if ( ! lastResult ) {
+			return;
+		}
+		var warningCount = lastResult.warnings ? lastResult.warnings.length : 0;
+		if ( warningCount && ! warningsConfirmed ) {
+			if ( ! window.confirm( '\u8fd8\u6709 ' + warningCount + ' \u6761\u8b66\u544a\uff0c\u786e\u8ba4\u7ee7\u7eed\uff1f' ) ) {
+				return;
+			}
+			warningsConfirmed = true;
+			applyBtn.textContent = '\u786e\u8ba4\u5e94\u7528\uff08\u542b ' + warningCount + ' \u6761\u8b66\u544a\uff09';
+			say( '\u5df2\u786e\u8ba4\u8b66\u544a\uff0c\u8bf7\u518d\u70b9\u4e00\u6b21\u3002', 'info' );
+			return;
+		}
+
+		applyBtn.disabled = true;
+		say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
+		api( 'apply', {
+			post_id: cfg.postId,
+			raw: rawInput.value,
+			confirm_warnings: warningsConfirmed
+		} ).then( function ( result ) {
+			if ( result.status === 200 && result.body.ok ) {
+				window.location.reload();
+				return;
+			}
+			applyBtn.disabled = false;
+			say( errorMessage( result ), 'error' );
+		} ).catch( function ( error ) {
+			applyBtn.disabled = false;
+			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
+		} );
+	} );
+}() );

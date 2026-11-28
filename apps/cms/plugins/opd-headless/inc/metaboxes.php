@@ -16,6 +16,7 @@ function opd_headless_add_metaboxes() {
 		'product'    => array(
 			'facts' => __( 'A. 产品事实卡（生成器输入）', 'opd-headless' ),
 			'copy'  => __( 'B. 文案字段（生成结果，可手工改）', 'opd-headless' ),
+			'ai'    => __( 'AI 文案（生成 / 转化）', 'opd-headless' ),
 			'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
 		),
 		'case_study' => array(
@@ -68,6 +69,11 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	);
 
 	wp_nonce_field( 'opd_headless_save', 'opd_headless_nonce' );
+
+	if ( 'ai' === $group ) {
+		opd_headless_render_ai_metabox();
+		return;
+	}
 
 	if ( 'media' === $group ) {
 		echo '<div class="opd-featured-preview">';
@@ -155,6 +161,35 @@ function opd_headless_render_field( $key, $def, $value ) {
 		}
 	}
 
+	echo '</div>';
+}
+
+/** AI prompt / parse / apply panel. All interaction lives in assets/admin.js. */
+function opd_headless_render_ai_metabox() {
+	echo '<div class="opd-ai" id="opd-ai">';
+
+	echo '<div class="opd-ai-block">';
+	echo '<p class="opd-ai-note">' . esc_html__( '① 事实卡保存后点这。生成提示词后复制，去网页版 AI 粘贴，AI 会返回一个 JSON。', 'opd-headless' ) . '</p>';
+	echo '<p class="opd-ai-actions">';
+	echo '<button type="button" class="button opd-ai-prompt">' . esc_html__( '生成提示词', 'opd-headless' ) . '</button> ';
+	echo '<button type="button" class="button opd-ai-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
+	echo '</p>';
+	echo '<textarea class="large-text opd-ai-prompt-output" rows="12" readonly aria-label="' . esc_attr__( '生成的提示词', 'opd-headless' ) . '"></textarea>';
+	echo '</div>';
+
+	echo '<div class="opd-ai-block">';
+	echo '<label class="opd-label" for="opd-ai-raw">' . esc_html__( '② 粘贴 AI 返回的 JSON', 'opd-headless' ) . '</label>';
+	echo '<textarea id="opd-ai-raw" class="large-text opd-ai-raw" rows="8"></textarea>';
+	echo '<p class="opd-ai-actions"><button type="button" class="button opd-ai-parse">' . esc_html__( '解析', 'opd-headless' ) . '</button></p>';
+	echo '<div class="opd-ai-preview" hidden>';
+	echo '<table class="opd-ai-table"><thead><tr><th>' . esc_html__( '字段', 'opd-headless' ) . '</th><th>' . esc_html__( '新值', 'opd-headless' ) . '</th><th>' . esc_html__( '字数 / 条数', 'opd-headless' ) . '</th></tr></thead><tbody></tbody></table>';
+	echo '<div class="opd-ai-warnings" hidden></div>';
+	echo '<div class="opd-ai-errors" hidden></div>';
+	echo '<p class="opd-ai-actions"><button type="button" class="button button-primary opd-ai-apply">' . esc_html__( '应用到字段', 'opd-headless' ) . '</button></p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<div class="opd-ai-status" aria-live="polite"></div>';
 	echo '</div>';
 }
 
@@ -294,5 +329,16 @@ function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 		array( 'media-editor' ),
 		OPD_HEADLESS_VERSION,
 		true
+	);
+
+	wp_localize_script(
+		'opd-headless-admin',
+		'opdCopyCfg',
+		array(
+			'restUrl' => rest_url(),
+			'nonce'   => wp_create_nonce( 'wp_rest' ),
+			'postId'  => (int) get_the_ID(),
+			'fields'  => opd_pc_preview_fields(),
+		)
 	);
 }

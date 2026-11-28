@@ -1,0 +1,722 @@
+<?php
+/**
+ * Product copy pipeline: prompt generation, strict JSON parsing and apply.
+ *
+ * The prompt template (templates/product-prompt.md) owns the writing rules.
+ * This file only fills its placeholders and implements the JSON contract and
+ * the hard-coded validation rules. All helpers are plain functions so they
+ * can also be exercised with `wp eval-file` during local testing.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/* -------------------------------------------------------------------------
+ * Prompt generation
+ * ---------------------------------------------------------------------- */
+
+/** Fact-card meta keys with their Chinese labels, reused from the registry. */
+function opd_pc_fact_fields() {
+	$fields = opd_headless_get_fields();
+	$out    = array();
+	foreach ( $fields as $key => $def ) {
+		if ( 'facts' === $def['group'] ) {
+			$out[ $key ] = $def['label'];
+		}
+	}
+	return $out;
+}
+
+function opd_pc_char_len( $text ) {
+	$text = (string) $text;
+	return function_exists( 'mb_strlen' ) ? mb_strlen( $text, 'UTF-8' ) : strlen( $text );
+}
+
+function opd_pc_word_array( $text ) {
+	$text = trim( (string) $text );
+	return '' === $text ? array() : preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+}
+
+/** -[facts]: one labelled line per non-empty saved fact-card field. */
+function opd_pc_render_facts( $post_id ) {
+	$lines = array();
+	foreach ( opd_pc_fact_fields() as $key => $label ) {
+		$value = trim( (string) get_post_meta( $post_id, $key, true ) );
+		if ( '' !== $value ) {
+			$lines[] = '- ' . $label . ': ' . $value;
+		}
+	}
+	return $lines ? implode( "\n", $lines ) : '(事实卡为空：请先保存事实卡)';
+}
+
+/** -[images]: exact filenames plus their current alt text. */
+function opd_pc_render_images( $post_id ) {
+	$ids = get_post_meta( $post_id, 'opd_gallery', true );
+	$ids = is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ) ) ) : array();
+
+	$featured = (int) get_post_meta( $post_id, '_thumbnail_id', true );
+	if ( $featured ) {
+		array_unshift( $ids, $featured );
+	}
+	$ids = array_values( array_unique( $ids ) );
+
+	if ( ! $ids ) {
+		return '(尚无图片：请先上传特色图或图库图片)';
+	}
+
+	$lines = array();
+	foreach ( $ids as $id ) {
+		$file     = get_attached_file( $id );
+		$filename = $file ? wp_basename( $file ) : '(附件 ' . $id . ' 无文件路径)';
+		$alt      = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		$prefix   = ( $id === $featured ) ? '(特色图) ' : '';
+		$lines[]  = '- ' . $prefix . $filename . ' | alt: ' . ( '' !== $alt ? $alt : '(空)' );
+	}
+	return implode( "\n", $lines );
+}
+
+/** -[categories]: every industry term as `name — slug`. */
+function opd_pc_render_categories() {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'industry',
+			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		$terms = array();
+	}
+
+	$lines = array();
+	foreach ( $terms as $term ) {
+		$name = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+		$lines[] = '- ' . $name . ' — ' . $term->slug;
+	}
+	return $lines ? implode( "\n", $lines ) : '(industry 分类为空)';
+}
+
+/** The JSON contract and one complete example, injected as -[schema]. */
+function opd_pc_schema_text() {
+	return <<<'OPD_SCHEMA'
+JSON 字段契约（字段名固定，不可增删改名）：
+
+{
+  "post_title": "English product name, 8–14 words",
+  "slug": "lowercase-hyphen-slug",
+  "h1": "",
+  "meta_title": "",
+  "meta_description": "",
+  "description": "",
+  "highlights": ["", "", "", ""],
+  "features": [{"title": "", "description": ""}, {"title": "", "description": ""}, {"title": "", "description": ""}, {"title": "", "description": ""}],
+  "specs": [{"label": "", "value": ""}],
+  "spec_note": "",
+  "faqs": [{"question": "", "answer": ""}],
+  "category": "category-slug",
+  "image_alts": [{"filename": "exact-file-name.webp", "alt": ""}],
+  "internal_links": [{"anchor": "", "url": "/path/"}]
+}
+
+完整示例对象（只演示格式，内容必须按本案事实卡重写）：
+
+{
+  "post_title": "Custom Five Tier Clear Acrylic Lighter Display Cabinet For Smoke Shop Counters",
+  "slug": "custom-acrylic-lighter-display-cabinet",
+  "h1": "Custom Acrylic Lighter Display Cabinet For Smoke Shops And Convenience Stores",
+  "meta_title": "Custom Acrylic Lighter Cabinet | Factory Direct",
+  "meta_description": "Custom acrylic lighter display cabinets for smoke shops and convenience stores. We build your size, your print and your lock. MOQ 100 sets per design.",
+  "description": "This is a lockable acrylic lighter display cabinet for smoke shops, vape stores and convenience stores. Five clear trays hold lighters in rows behind a keyed door. We set the tray pitch to your pack size and print your artwork on the side panels. We confirm the solution in 24 hours and send a sample in 48 hours. Bulk orders take 12 to 15 days after sample approval.",
+  "highlights": ["Lockable Clear Door", "Five Tray Levels", "Custom Size And Print", "MOQ 100 Sets"],
+  "features": [
+    {"title": "Lighter Display Cabinet Trays", "description": "Each clear tray holds one row of lighters. We set the space between trays from your pack size."},
+    {"title": "Lockable Clear Door", "description": "The front panel opens like a door. A keyed lock keeps the range visible and secure."},
+    {"title": "Print On Side Panels", "description": "We send die-line templates for each printed panel. Your art team places the brand graphics."},
+    {"title": "Built To Your Counter", "description": "Height, tray count and print follow your counter space and product range."}
+  ],
+  "specs": [
+    {"label": "Material", "value": "Cast acrylic and PVC foam board"},
+    {"label": "Print", "value": "Die-line per printed panel, Pantone match"},
+    {"label": "MOQ", "value": "100 sets per design"},
+    {"label": "Lead time", "value": "24H solution, 48H sample, 12–15 days bulk"}
+  ],
+  "spec_note": "Tolerance ±1 mm. Print colors match Pantone.",
+  "faqs": [
+    {"question": "What can this lighter display cabinet hold?", "answer": "It holds lighters, vapes and small gift items. We set the tray pitch to your pack."},
+    {"question": "Can we print our own artwork?", "answer": "Yes. We send die-line templates for each printed panel so your team can place brand graphics."},
+    {"question": "What is the minimum order?", "answer": "MOQ is 100 sets per design."},
+    {"question": "How fast is sampling?", "answer": "We confirm the solution in 24 hours and deliver a sample in 48 hours."},
+    {"question": "Who does the graphic design?", "answer": "Your art team can place artwork on our die-lines. If you have no design capacity, we can do it."}
+  ],
+  "category": "vape-cbd-displays",
+  "image_alts": [{"filename": "product-front.webp", "alt": "Lockable clear acrylic lighter display cabinet with five tray levels"}],
+  "internal_links": [{"anchor": "Custom acrylic displays", "url": "/custom-acrylic-displays/"}]
+}
+OPD_SCHEMA;
+}
+
+/**
+ * Generate the complete prompt from the SAVED fact card.
+ *
+ * @return string|WP_Error
+ */
+function opd_pc_generate_prompt( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( 'product' !== get_post_type( $post_id ) ) {
+		return new WP_Error( 'opd_pc_invalid_post', __( '产品不存在。', 'opd-headless' ), array( 'status' => 404 ) );
+	}
+
+	$template = file_get_contents( OPD_HEADLESS_DIR . 'templates/product-prompt.md' );
+	if ( false === $template ) {
+		return new WP_Error( 'opd_pc_no_template', __( '提示词模板缺失。', 'opd-headless' ), array( 'status' => 500 ) );
+	}
+
+	return strtr(
+		$template,
+		array(
+			'{{facts}}'      => opd_pc_render_facts( $post_id ),
+			'{{images}}'     => opd_pc_render_images( $post_id ),
+			'{{categories}}' => opd_pc_render_categories(),
+			'{{site_facts}}' => OPD_PC_SITE_FACTS,
+			'{{schema}}'     => opd_pc_schema_text(),
+		)
+	);
+}
+
+/* -------------------------------------------------------------------------
+ * Parsing and validation
+ * ---------------------------------------------------------------------- */
+
+/** Empty structure matching the JSON contract. */
+function opd_pc_empty_fields() {
+	return array(
+		'post_title'       => '',
+		'slug'             => '',
+		'h1'               => '',
+		'meta_title'       => '',
+		'meta_description' => '',
+		'description'      => '',
+		'highlights'       => array(),
+		'features'         => array(),
+		'specs'            => array(),
+		'spec_note'        => '',
+		'faqs'             => array(),
+		'category'         => '',
+		'image_alts'       => array(),
+		'internal_links'   => array(),
+	);
+}
+
+function opd_pc_clean_string( $value ) {
+	return is_scalar( $value ) ? trim( (string) $value ) : '';
+}
+
+/** Normalize one list of objects to fixed subkeys, dropping extra keys. */
+function opd_pc_clean_objects( $value, $subkeys ) {
+	$out = array();
+	if ( ! is_array( $value ) ) {
+		return $out;
+	}
+	foreach ( $value as $row ) {
+		$clean = array();
+		foreach ( $subkeys as $subkey ) {
+			$clean[ $subkey ] = is_array( $row ) ? opd_pc_clean_string( isset( $row[ $subkey ] ) ? $row[ $subkey ] : '' ) : '';
+		}
+		$out[] = $clean;
+	}
+	return array_values( $out );
+}
+
+/** Normalize decoded JSON into the exact contract shape. */
+function opd_pc_normalize_fields( $decoded ) {
+	$fields            = opd_pc_empty_fields();
+	$string_keys       = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'spec_note', 'category' );
+	$highlight_list    = isset( $decoded['highlights'] ) && is_array( $decoded['highlights'] ) ? $decoded['highlights'] : array();
+
+	foreach ( $string_keys as $key ) {
+		$fields[ $key ] = opd_pc_clean_string( isset( $decoded[ $key ] ) ? $decoded[ $key ] : '' );
+	}
+
+	$fields['highlights']     = array_values( array_map( 'opd_pc_clean_string', $highlight_list ) );
+	$fields['features']       = opd_pc_clean_objects( isset( $decoded['features'] ) ? $decoded['features'] : array(), array( 'title', 'description' ) );
+	$fields['specs']          = opd_pc_clean_objects( isset( $decoded['specs'] ) ? $decoded['specs'] : array(), array( 'label', 'value' ) );
+	$fields['faqs']           = opd_pc_clean_objects( isset( $decoded['faqs'] ) ? $decoded['faqs'] : array(), array( 'question', 'answer' ) );
+	$fields['image_alts']     = opd_pc_clean_objects( isset( $decoded['image_alts'] ) ? $decoded['image_alts'] : array(), array( 'filename', 'alt' ) );
+	$fields['internal_links'] = opd_pc_clean_objects( isset( $decoded['internal_links'] ) ? $decoded['internal_links'] : array(), array( 'anchor', 'url' ) );
+
+	return $fields;
+}
+
+/** All scalar values from the normalized fields, as one searchable string. */
+function opd_pc_collect_text( $fields ) {
+	$parts = array();
+	$walk  = function ( $value ) use ( &$walk, &$parts ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $item ) {
+				$walk( $item );
+			}
+		} elseif ( is_scalar( $value ) ) {
+			$parts[] = (string) $value;
+		}
+	};
+	$walk( $fields );
+	return implode( "\n", $parts );
+}
+
+/**
+ * Extract number tokens. "Ignoring pure serials" means a bare number used as
+ * a list marker (`1.` / `2)`) is not treated as a claim.
+ *
+ * @return array<string,string> normalized token => original token
+ */
+function opd_pc_extract_numbers( $text ) {
+	$pattern = '/\d[\d,.]*\s?(?:mm|cm|m²|kg|sets?|days?|hours?|h|%|years?|people|staff|US\$)?/iu';
+	$unit_re = '/(mm|cm|m²|m2|kg|sets?|days?|hours?|hour|h|%|years?|year|people|staff|US\$)$/iu';
+
+	preg_match_all( $pattern, (string) $text, $matches, PREG_OFFSET_CAPTURE );
+
+	$out = array();
+	foreach ( $matches[0] as $match ) {
+		$token  = $match[0];
+		$offset = $match[1];
+		$unit   = preg_match( $unit_re, $token, $unit_match ) ? $unit_match[1] : '';
+
+		if ( '' === $unit && preg_match( '/^\s*[.)\]]/', substr( (string) $text, $offset + strlen( $token ), 3 ) ) ) {
+			continue; // pure list marker
+		}
+
+		$normalized = opd_pc_normalize_number_token( $token );
+		if ( '' !== $normalized && ! isset( $out[ $normalized ] ) ) {
+			$out[ $normalized ] = trim( $token );
+		}
+	}
+	return $out;
+}
+
+/** Lowercase + alias units so `24H`, `24 hours` and `24h` compare equal. */
+function opd_pc_normalize_number_token( $token ) {
+	$token = trim( (string) $token );
+	$unit  = '';
+	$number = $token;
+
+	if ( preg_match( '/(mm|cm|m²|m2|kg|sets?|days?|hours?|hour|h|%|years?|year|people|staff|US\$)$/iu', $token, $m ) ) {
+		$unit   = $m[1];
+		$number = substr( $token, 0, strlen( $token ) - strlen( $m[0] ) );
+	}
+
+	$number = preg_replace( '/[\s,]/', '', $number );
+	$unit   = strtolower( $unit );
+	$aliases = array(
+		'h'     => 'hours',
+		'hour'  => 'hours',
+		'hours' => 'hours',
+		'm2'    => 'm²',
+		'm²'    => 'm²',
+		'day'   => 'days',
+		'days'  => 'days',
+		'set'   => 'sets',
+		'sets'  => 'sets',
+		'year'  => 'years',
+		'years' => 'years',
+	);
+	if ( isset( $aliases[ $unit ] ) ) {
+		$unit = $aliases[ $unit ];
+	}
+	return $number . $unit;
+}
+
+/** Numbers allowed by the fact card plus the fixed site facts. */
+function opd_pc_source_numbers( $post_id ) {
+	$text = '';
+	foreach ( opd_pc_fact_fields() as $key => $label ) {
+		$text .= "\n" . (string) get_post_meta( $post_id, $key, true );
+	}
+	$text .= "\n" . OPD_PC_SITE_FACTS;
+	return opd_pc_extract_numbers( $text );
+}
+
+/**
+ * Parse + validate without writing anything.
+ *
+ * @return array{ok:bool,fields:array,warnings:array,errors:array}
+ */
+function opd_pc_parse( $post_id, $raw ) {
+	$post_id  = (int) $post_id;
+	$fields   = opd_pc_empty_fields();
+	$errors   = array();
+	$warnings = array();
+	$text     = is_string( $raw ) ? $raw : '';
+
+	// Strip ```json fences, then take the first { through the last }.
+	$text = preg_replace( '/^\s*```(?:json)?\s*/i', '', $text );
+	$text = preg_replace( '/\s*```\s*$/', '', $text );
+	$first = strpos( $text, '{' );
+	$last  = strrpos( $text, '}' );
+
+	if ( false === $first || false === $last || $last < $first ) {
+		return array(
+			'ok'       => false,
+			'fields'   => $fields,
+			'warnings' => $warnings,
+			'errors'   => array( '未找到 JSON 对象：请粘贴一个完整的 {...} JSON。' ),
+		);
+	}
+
+	$json = substr( $text, $first, $last - $first + 1 );
+
+	// Decode twice: the object form proves it is {...} rather than [...],
+	// including the empty-object case (which then yields missing-field errors).
+	$object  = json_decode( $json );
+	$decoded = json_decode( $json, true );
+	if ( JSON_ERROR_NONE !== json_last_error() || ! $object instanceof stdClass || ! is_array( $decoded ) ) {
+		return array(
+			'ok'       => false,
+			'fields'   => $fields,
+			'warnings' => $warnings,
+			'errors'   => array( 'JSON 解析失败：' . json_last_error_msg() . '。请确认返回的是单个 JSON 对象。' ),
+		);
+	}
+
+	$fields = opd_pc_normalize_fields( $decoded );
+
+	// Required fields.
+	$required = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'category' );
+	foreach ( $required as $key ) {
+		if ( '' === $fields[ $key ] ) {
+			$errors[] = '缺少必填字段：' . $key;
+		}
+	}
+
+	// Lengths.
+	$h1_len = opd_pc_char_len( $fields['h1'] );
+	if ( '' !== $fields['h1'] && ( $h1_len < 60 || $h1_len > 90 ) ) {
+		$errors[] = 'h1 长度 ' . $h1_len . ' 字符，应为 60–90 字符';
+	}
+	$meta_title_len = opd_pc_char_len( $fields['meta_title'] );
+	if ( $meta_title_len > 60 ) {
+		$errors[] = 'meta_title 长度 ' . $meta_title_len . ' 字符，不应超过 60 字符';
+	}
+	$meta_desc_len = opd_pc_char_len( $fields['meta_description'] );
+	if ( '' !== $fields['meta_description'] && ( $meta_desc_len < 140 || $meta_desc_len > 155 ) ) {
+		$errors[] = 'meta_description 长度 ' . $meta_desc_len . ' 字符，应为 140–155 字符';
+	}
+	$desc_words = count( opd_pc_word_array( $fields['description'] ) );
+	if ( '' !== $fields['description'] && ( $desc_words < 45 || $desc_words > 80 ) ) {
+		$errors[] = 'description 长度 ' . $desc_words . ' 词，应为 45–80 词';
+	}
+
+	// Counts.
+	$highlights = count( $fields['highlights'] );
+	if ( 4 !== $highlights ) {
+		$errors[] = 'highlights 数量 ' . $highlights . '，必须正好 4 条';
+	}
+	foreach ( $fields['highlights'] as $index => $highlight ) {
+		$words = count( opd_pc_word_array( $highlight ) );
+		if ( $words < 2 || $words > 4 ) {
+			$errors[] = 'highlights[' . $index . '] 长度 ' . $words . ' 词，应为 2–4 词';
+		}
+	}
+	$features = count( $fields['features'] );
+	if ( 4 !== $features ) {
+		$errors[] = 'features 数量 ' . $features . '，必须正好 4 条';
+	}
+	$specs = count( $fields['specs'] );
+	if ( $specs < 3 || $specs > 10 ) {
+		$errors[] = 'specs 数量 ' . $specs . '，应为 3–10 条';
+	}
+	$faqs = count( $fields['faqs'] );
+	if ( $faqs < 5 || $faqs > 6 ) {
+		$errors[] = 'faqs 数量 ' . $faqs . '，应为 5–6 条';
+	}
+
+	// Category whitelist.
+	if ( '' !== $fields['category'] ) {
+		$term = get_term_by( 'slug', $fields['category'], 'industry' );
+		if ( ! $term || is_wp_error( $term ) ) {
+			$errors[] = '分类 slug 不存在于 industry：' . $fields['category'];
+		}
+	}
+
+	// Slug format.
+	if ( '' !== $fields['slug'] && ( ! preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) || opd_pc_char_len( $fields['slug'] ) > 60 ) ) {
+		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 60 字符：' . $fields['slug'];
+	}
+
+	// Banned words / characters, checked across every output string.
+	$all_text = opd_pc_collect_text( $fields );
+	$banned   = array(
+		'/\b2\s*[- ]\s*days?\b/i' => '禁用词：2-day / 2 days（统一写 48 hours）',
+		'/\bin stock\b/i'         => '禁用词：in stock',
+		'/\bready stock\b/i'      => '禁用词：ready stock',
+		'/[\x{0400}-\x{04FF}]/u'  => '禁用字符：疑似 ОЕМ 类的非拉丁字母',
+		'/\*\*/'                  => '禁用标记：** 高亮标记不能出现在产品页文案里',
+	);
+	foreach ( $banned as $pattern => $message ) {
+		if ( preg_match( $pattern, $all_text ) ) {
+			$errors[] = $message;
+		}
+	}
+
+	// Fact lock: every number in the output must be traceable to the fact card
+	// or the fixed site facts.
+	$source_numbers = opd_pc_source_numbers( $post_id );
+	foreach ( opd_pc_extract_numbers( $all_text ) as $normalized => $original ) {
+		if ( ! isset( $source_numbers[ $normalized ] ) ) {
+			$warnings[] = '数字 ' . $original . ' 无出处';
+		}
+	}
+
+	// Keyword must appear in the first 25 words of description.
+	$keywords = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $post_id, 'opd_keywords', true ) ) ) );
+	if ( $keywords && '' !== $fields['description'] ) {
+		$first_25 = implode( ' ', array_slice( opd_pc_word_array( $fields['description'] ), 0, 25 ) );
+		$has_keyword = false;
+		foreach ( $keywords as $keyword ) {
+			if ( '' !== $keyword && false !== stripos( $first_25, $keyword ) ) {
+				$has_keyword = true;
+				break;
+			}
+		}
+		if ( ! $has_keyword ) {
+			$warnings[] = 'description 首 25 词未出现产品关键词（' . implode( ' / ', $keywords ) . '）';
+		}
+	}
+
+	return array(
+		'ok'       => empty( $errors ),
+		'fields'   => $fields,
+		'warnings' => array_values( $warnings ),
+		'errors'   => array_values( $errors ),
+	);
+}
+
+/* -------------------------------------------------------------------------
+ * Apply
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Parse, gate on warnings, then write to the product. Never changes status,
+ * media library items or unrelated meta.
+ *
+ * @return array Result including `status` (200 / 400 / 409 / 500).
+ */
+function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
+	$post_id = (int) $post_id;
+	$result  = opd_pc_parse( $post_id, $raw );
+	$result['status'] = 200;
+
+	if ( ! empty( $result['errors'] ) ) {
+		$result['ok']     = false;
+		$result['status'] = 400;
+		$result['error']  = '校验未通过，未写入任何字段。';
+		return $result;
+	}
+
+	if ( ! empty( $result['warnings'] ) && true !== $confirm_warnings ) {
+		$result['ok']     = false;
+		$result['status'] = 409;
+		$result['error']  = '还有 ' . count( $result['warnings'] ) . ' 条警告，确认继续';
+		return $result;
+	}
+
+	$fields = $result['fields'];
+
+	$postarr = array(
+		'ID'         => $post_id,
+		'post_title' => $fields['post_title'],
+	);
+	if ( '' !== $fields['slug'] ) {
+		$postarr['post_name'] = $fields['slug'];
+	}
+	$updated = wp_update_post( $postarr, true );
+	if ( is_wp_error( $updated ) ) {
+		$result['ok']     = false;
+		$result['status'] = 500;
+		$result['error']  = $updated->get_error_message();
+		return $result;
+	}
+
+	$text_meta = array(
+		'h1'               => 'opd_h1',
+		'meta_title'       => 'opd_meta_title',
+		'meta_description' => 'opd_meta_description',
+		'description'      => 'opd_description',
+		'spec_note'        => 'opd_spec_note',
+	);
+	foreach ( $text_meta as $key => $meta_key ) {
+		update_post_meta( $post_id, $meta_key, $fields[ $key ] );
+	}
+
+	$array_meta = array(
+		'highlights' => 'opd_highlights',
+		'features'   => 'opd_features',
+		'specs'      => 'opd_specs',
+		'faqs'       => 'opd_faqs',
+	);
+	foreach ( $array_meta as $key => $meta_key ) {
+		update_post_meta( $post_id, $meta_key, $fields[ $key ] );
+	}
+
+	// Replace (not append) the single industry term.
+	$term = get_term_by( 'slug', $fields['category'], 'industry' );
+	if ( $term && ! is_wp_error( $term ) ) {
+		wp_set_object_terms( $post_id, array( (int) $term->term_id ), 'industry', false );
+	}
+
+	// Match gallery attachments by exact filename and update their alt meta.
+	$gallery = get_post_meta( $post_id, 'opd_gallery', true );
+	$gallery = is_array( $gallery ) ? array_values( array_filter( array_map( 'intval', $gallery ) ) ) : array();
+	$by_name = array();
+	foreach ( $gallery as $attachment_id ) {
+		$file = get_attached_file( $attachment_id );
+		if ( $file ) {
+			$by_name[ wp_basename( $file ) ] = (int) $attachment_id;
+		}
+	}
+	foreach ( $fields['image_alts'] as $entry ) {
+		if ( isset( $by_name[ $entry['filename'] ] ) ) {
+			update_post_meta( $by_name[ $entry['filename'] ], '_wp_attachment_image_alt', $entry['alt'] );
+		}
+	}
+
+	$result['ok']     = true;
+	$result['applied'] = array(
+		'post_title'       => $fields['post_title'],
+		'slug'             => $fields['slug'],
+		'h1'               => $fields['h1'],
+		'meta_title'       => $fields['meta_title'],
+		'meta_description' => $fields['meta_description'],
+		'description'      => $fields['description'],
+		'highlights'       => $fields['highlights'],
+		'features'         => $fields['features'],
+		'specs'            => $fields['specs'],
+		'spec_note'        => $fields['spec_note'],
+		'faqs'             => $fields['faqs'],
+		'category'         => $fields['category'],
+		'image_alts'       => $fields['image_alts'],
+	);
+	return $result;
+}
+
+/* -------------------------------------------------------------------------
+ * UI preview metadata
+ * ---------------------------------------------------------------------- */
+
+/** Checkable / displayable fields for the parse preview table. */
+function opd_pc_preview_fields() {
+	return array(
+		array( 'key' => 'post_title', 'label' => '文章标题', 'mode' => 'words', 'min' => 8, 'max' => 14 ),
+		array( 'key' => 'slug', 'label' => 'URL 别名', 'mode' => 'chars', 'min' => 1, 'max' => 60 ),
+		array( 'key' => 'h1', 'label' => 'H1 标题', 'mode' => 'chars', 'min' => 60, 'max' => 90 ),
+		array( 'key' => 'meta_title', 'label' => 'Meta title', 'mode' => 'chars', 'min' => 0, 'max' => 60 ),
+		array( 'key' => 'meta_description', 'label' => 'Meta description', 'mode' => 'chars', 'min' => 140, 'max' => 155 ),
+		array( 'key' => 'description', 'label' => '页面描述', 'mode' => 'words', 'min' => 45, 'max' => 80 ),
+		array( 'key' => 'highlights', 'label' => '亮点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
+		array( 'key' => 'features', 'label' => '特点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
+		array( 'key' => 'specs', 'label' => '规格', 'mode' => 'items', 'min' => 3, 'max' => 10 ),
+		array( 'key' => 'spec_note', 'label' => '规格备注', 'mode' => 'chars', 'min' => 0, 'max' => 0 ),
+		array( 'key' => 'faqs', 'label' => 'FAQ', 'mode' => 'items', 'min' => 5, 'max' => 6 ),
+		array( 'key' => 'category', 'label' => '分类', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
+		array( 'key' => 'image_alts', 'label' => '图片 Alt', 'mode' => 'items', 'min' => 0, 'max' => 0 ),
+		array( 'key' => 'internal_links', 'label' => '内链建议（不写入）', 'mode' => 'items', 'min' => 0, 'max' => 0 ),
+	);
+}
+
+/* -------------------------------------------------------------------------
+ * REST routes
+ * ---------------------------------------------------------------------- */
+
+add_action( 'rest_api_init', 'opd_pc_register_routes' );
+
+function opd_pc_permission( $request ) {
+	$post_id = (int) $request->get_param( 'post_id' );
+	if ( ! $post_id || 'product' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return new WP_Error( 'opd_pc_forbidden', __( '无权编辑该产品。', 'opd-headless' ), array( 'status' => 403 ) );
+	}
+	return true;
+}
+
+function opd_pc_register_routes() {
+	$post_id_arg = array(
+		'post_id' => array(
+			'required'          => true,
+			'sanitize_callback' => 'absint',
+			'validate_callback' => function ( $value ) {
+				return (int) $value > 0;
+			},
+		),
+	);
+	$raw_arg = array(
+		'raw' => array(
+			'required' => true,
+		),
+	);
+
+	register_rest_route(
+		'opd/v1',
+		'/product-copy/prompt',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_prompt',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => $post_id_arg,
+		)
+	);
+
+	register_rest_route(
+		'opd/v1',
+		'/product-copy/parse',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_parse',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => array_merge( $post_id_arg, $raw_arg ),
+		)
+	);
+
+	register_rest_route(
+		'opd/v1',
+		'/product-copy/apply',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_apply',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => array_merge(
+				$post_id_arg,
+				$raw_arg,
+				array(
+					'confirm_warnings' => array(
+						'required'          => false,
+						'sanitize_callback' => 'rest_sanitize_boolean',
+					),
+				)
+			),
+		)
+	);
+}
+
+function opd_pc_route_prompt( $request ) {
+	$prompt = opd_pc_generate_prompt( (int) $request->get_param( 'post_id' ) );
+	if ( is_wp_error( $prompt ) ) {
+		return $prompt;
+	}
+	return rest_ensure_response( array( 'prompt' => $prompt ) );
+}
+
+function opd_pc_route_parse( $request ) {
+	// Do not sanitize_text_field() the raw JSON: it would damage quoting.
+	$result = opd_pc_parse( (int) $request->get_param( 'post_id' ), (string) wp_unslash( $request->get_param( 'raw' ) ) );
+	return rest_ensure_response( $result );
+}
+
+function opd_pc_route_apply( $request ) {
+	$confirm = $request->get_param( 'confirm_warnings' );
+	$confirm = true === $confirm || 'true' === $confirm || 1 === $confirm || '1' === $confirm;
+	$result  = opd_pc_apply( (int) $request->get_param( 'post_id' ), (string) wp_unslash( $request->get_param( 'raw' ) ), $confirm );
+
+	$status = $result['status'];
+	unset( $result['status'] );
+	return new WP_REST_Response( $result, $status );
+}
