@@ -12,9 +12,9 @@ interface InquiryFormProps {
   /** Called after a valid submit; the dialog uses it to show its confirmation. */
   onSubmitted?: () => void;
   /**
-   * "contact" is the full-page RFQ form: RFQ placeholders and no
-   * "write directly" line under the button. "dialog" (default) is the pop-up
-   * and keeps the compact examples plus that line.
+   * "contact" is the full-page RFQ form and switches to RFQ placeholders;
+   * "dialog" (default) keeps the compact examples. Both render the same
+   * small print and the "write directly" line under the submit button.
    */
   variant?: "dialog" | "contact";
 }
@@ -211,38 +211,51 @@ export default function InquiryForm({
         />
       </div>
 
-      <p className="text-left text-sm leading-relaxed text-gray-500">
-        {inquiryForm.detailPrivacy.beforeLink}
-        <a className="nav-link" href={inquiryForm.detailPrivacy.href}>
-          {inquiryForm.detailPrivacy.linkLabel}
-        </a>
-        {inquiryForm.detailPrivacy.afterLink}
+      <p className="flex items-start gap-1.5 text-left text-[12.5px] leading-[1.7] text-[#667085]">
+        <svg
+          className="mt-[2px] h-3 w-3 shrink-0"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="#245DAB"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="M3 8.5l3.2 3.2L13 5" />
+        </svg>
+        <span>
+          {inquiryForm.detailPrivacy.beforeLink}
+          <a
+            className="font-medium text-primary-600"
+            href={inquiryForm.detailPrivacy.href}
+          >
+            {inquiryForm.detailPrivacy.linkLabel}
+          </a>
+          {inquiryForm.detailPrivacy.afterLink}
+        </span>
       </p>
 
-      <button type="submit" className="btn-primary h-[52px] w-full">
+      <button type="submit" className="btn-primary mb-2.5 h-[52px] w-full">
         {inquiryForm.submit}
       </button>
 
-      {variant !== "contact" && (
-        <p className="text-[11px] leading-snug text-gray-500">
-          {inquiryForm.directLabel}{" "}
-          <a
-            className="font-medium underline hover:text-primary-600"
-            href={`mailto:${site.contact.email}`}
-          >
-            {site.contact.email}
-          </a>
-          {" · "}
-          <a
-            className="font-medium underline hover:text-primary-600"
-            href={site.contact.whatsappHref}
-            target="_blank"
-            rel="noopener"
-          >
-            WhatsApp
-          </a>
-        </p>
-      )}
+      <p className="text-left text-[12.5px] leading-[1.7] text-[#667085]">
+        {inquiryForm.directLabel}{" "}
+        <a
+          className="font-medium text-[#245DAB]"
+          href={`mailto:${site.contact.email}`}
+        >
+          {site.contact.email}
+        </a>
+        {" · "}
+        <a
+          className="font-medium text-[#245DAB]"
+          href={site.contact.whatsappHref}
+          target="_blank"
+          rel="noopener"
+        >
+          WhatsApp
+        </a>
+      </p>
     </form>
   );
 }
