@@ -807,9 +807,42 @@ function opd_pc_keyword_check( $post_id, $fields ) {
 }
 
 /**
+ * Hard errors must be fixed; soft errors can be force-applied after
+ * confirmation. `errors` always keeps the merged list for older callers.
+ */
+function opd_pc_is_hard_error( $message ) {
+	$hard_prefixes = array(
+		'未找到 JSON 对象',
+		'JSON 解析失败',
+		'原始 JSON 缺少顶层字段',
+		'缺少必填字段',
+		'顶层字段',
+		'数组字段为空',
+		'分类 slug 不存在',
+		'category 只能',
+		'product_category 只能',
+		'category 必须是',
+		'product_category 必须是',
+		'slug 只允许',
+	);
+	foreach ( $hard_prefixes as $prefix ) {
+		if ( 0 === strpos( $message, $prefix ) ) {
+			return true;
+		}
+	}
+	$hard_banned = array( 'in stock', 'ready stock', 'private label', 'free sample', 'free design', '2-day / 2 days' );
+	foreach ( $hard_banned as $needle ) {
+		if ( false !== strpos( $message, $needle ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Parse + validate without writing anything.
  *
- * @return array{ok:bool,fields:array,warnings:array,errors:array}
+ * @return array{ok:bool,fields:array,warnings:array,errors:array,hard_errors:array,soft_errors:array}
  */
 function opd_pc_parse( $post_id, $raw ) {
 	$post_id  = (int) $post_id;
@@ -825,11 +858,14 @@ function opd_pc_parse( $post_id, $raw ) {
 	$last  = strrpos( $text, '}' );
 
 	if ( false === $first || false === $last || $last < $first ) {
+		$message = '未找到 JSON 对象：请粘贴一个完整的 {...} JSON。';
 		return array(
-			'ok'       => false,
-			'fields'   => $fields,
-			'warnings' => $warnings,
-			'errors'   => array( '未找到 JSON 对象：请粘贴一个完整的 {...} JSON。' ),
+			'ok'          => false,
+			'fields'      => $fields,
+			'warnings'    => $warnings,
+			'errors'      => array( $message ),
+			'hard_errors' => array( $message ),
+			'soft_errors' => array(),
 		);
 	}
 
@@ -840,11 +876,14 @@ function opd_pc_parse( $post_id, $raw ) {
 	$object  = json_decode( $json );
 	$decoded = json_decode( $json, true );
 	if ( JSON_ERROR_NONE !== json_last_error() || ! $object instanceof stdClass || ! is_array( $decoded ) ) {
+		$message = 'JSON 解析失败：' . json_last_error_msg() . '。请确认返回的是单个 JSON 对象。';
 		return array(
-			'ok'       => false,
-			'fields'   => $fields,
-			'warnings' => $warnings,
-			'errors'   => array( 'JSON 解析失败：' . json_last_error_msg() . '。请确认返回的是单个 JSON 对象。' ),
+			'ok'          => false,
+			'fields'      => $fields,
+			'warnings'    => $warnings,
+			'errors'      => array( $message ),
+			'hard_errors' => array( $message ),
+			'soft_errors' => array(),
 		);
 	}
 
@@ -854,6 +893,19 @@ function opd_pc_parse( $post_id, $raw ) {
 	$missing_top = array_values( array_diff( opd_pc_contract_keys(), array_keys( $decoded ) ) );
 	if ( $missing_top ) {
 		$errors[] = '原始 JSON 缺少顶层字段：' . implode( ', ', $missing_top );
+	}
+
+	// Array fields must really be arrays, and the four content lists must not
+	// be empty. These are hard errors: force cannot invent missing content.
+	foreach ( array( 'highlights', 'features', 'specs', 'faqs', 'image_alts', 'internal_links' ) as $key ) {
+		if ( array_key_exists( $key, $decoded ) && ! is_array( $decoded[ $key ] ) ) {
+			$errors[] = '顶层字段 ' . $key . ' 必须是数组';
+		}
+	}
+	foreach ( array( 'specs', 'features', 'faqs', 'highlights' ) as $key ) {
+		if ( array_key_exists( $key, $decoded ) && is_array( $decoded[ $key ] ) && empty( $decoded[ $key ] ) ) {
+			$errors[] = '数组字段为空：' . $key . ' 不能为空数组';
+		}
 	}
 
 	// Required fields. There are two taxonomies: industry and product_category.
@@ -927,6 +979,13 @@ function opd_pc_parse( $post_id, $raw ) {
 		'product_category' => 'product_category',
 	);
 	foreach ( $taxonomies as $field_key => $taxonomy ) {
+		if ( array_key_exists( $field_key, $decoded ) && is_array( $decoded[ $field_key ] ) ) {
+			if ( count( $decoded[ $field_key ] ) > 1 ) {
+				$errors[] = $field_key . ' 只能有 1 个 slug，实际 ' . count( $decoded[ $field_key ] ) . ' 个';
+			} else {
+				$errors[] = $field_key . ' 必须是单个 slug 字符串';
+			}
+		}
 		if ( '' === $fields[ $field_key ] ) {
 			continue;
 		}
@@ -956,6 +1015,7 @@ function opd_pc_parse( $post_id, $raw ) {
 		'/\b2\s*[- ]\s*days?\b/i' => '禁用词：2-day / 2 days（统一写 48 hours）',
 		'/\bin stock\b/i'         => '禁用词：in stock',
 		'/\bready stock\b/i'      => '禁用词：ready stock',
+		'/\bprivate\s+label\b/i'  => '禁用词：private label',
 		'/\bfree\s+samples?\b/i'  => '禁用词：free sample / free samples',
 		'/\bfree\s+design\b/i'    => '禁用词：free design',
 		'/[\x{0400}-\x{04FF}]/u'  => '禁用字符：疑似 ОЕМ 类的非拉丁字母',
@@ -994,12 +1054,25 @@ function opd_pc_parse( $post_id, $raw ) {
 		$warnings[] = $body_warning;
 	}
 
+	$errors       = array_values( array_unique( $errors ) );
+	$hard_errors  = array();
+	$soft_errors  = array();
+	foreach ( $errors as $message ) {
+		if ( opd_pc_is_hard_error( $message ) ) {
+			$hard_errors[] = $message;
+		} else {
+			$soft_errors[] = $message;
+		}
+	}
+
 	return array(
-		'ok'         => empty( $errors ),
-		'fields'     => $fields,
-		'slug_final' => $fields['slug_final'],
-		'warnings'   => array_values( array_unique( $warnings ) ),
-		'errors'     => array_values( array_unique( $errors ) ),
+		'ok'          => empty( $errors ),
+		'fields'      => $fields,
+		'slug_final'  => $fields['slug_final'],
+		'warnings'    => array_values( array_unique( $warnings ) ),
+		'errors'      => $errors,
+		'hard_errors' => $hard_errors,
+		'soft_errors' => $soft_errors,
 	);
 }
 
@@ -1013,15 +1086,27 @@ function opd_pc_parse( $post_id, $raw ) {
  *
  * @return array Result including `status` (200 / 400 / 409 / 500).
  */
-function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
+function opd_pc_apply( $post_id, $raw, $confirm_warnings = false, $force = false ) {
 	$post_id = (int) $post_id;
 	$result  = opd_pc_parse( $post_id, $raw );
 	$result['status'] = 200;
 
-	if ( ! empty( $result['errors'] ) ) {
+	$hard_errors = isset( $result['hard_errors'] ) ? $result['hard_errors'] : $result['errors'];
+	$soft_errors = isset( $result['soft_errors'] ) ? $result['soft_errors'] : array();
+
+	// Hard errors can never be bypassed.
+	if ( ! empty( $hard_errors ) ) {
 		$result['ok']     = false;
 		$result['status'] = 400;
-		$result['error']  = '校验未通过，未写入任何字段。';
+		$result['error']  = '存在 ' . count( $hard_errors ) . ' 条硬错误，必须修改后重试。';
+		return $result;
+	}
+
+	// Soft errors require an explicit force confirmation.
+	if ( ! empty( $soft_errors ) && true !== $force ) {
+		$result['ok']     = false;
+		$result['status'] = 400;
+		$result['error']  = '存在 ' . count( $soft_errors ) . ' 条软错误，确认忽略后可强制应用。';
 		return $result;
 	}
 
@@ -1263,6 +1348,10 @@ function opd_pc_register_routes() {
 						'required'          => false,
 						'sanitize_callback' => 'rest_sanitize_boolean',
 					),
+					'force'            => array(
+						'required'          => false,
+						'sanitize_callback' => 'rest_sanitize_boolean',
+					),
 				)
 			),
 		)
@@ -1305,7 +1394,9 @@ function opd_pc_route_parse( $request ) {
 function opd_pc_route_apply( $request ) {
 	$confirm = $request->get_param( 'confirm_warnings' );
 	$confirm = true === $confirm || 'true' === $confirm || 1 === $confirm || '1' === $confirm;
-	$result  = opd_pc_apply( (int) $request->get_param( 'post_id' ), (string) wp_unslash( $request->get_param( 'raw' ) ), $confirm );
+	$force   = $request->get_param( 'force' );
+	$force   = true === $force || 'true' === $force || 1 === $force || '1' === $force;
+	$result  = opd_pc_apply( (int) $request->get_param( 'post_id' ), (string) wp_unslash( $request->get_param( 'raw' ) ), $confirm, $force );
 
 	$status = $result['status'];
 	unset( $result['status'] );

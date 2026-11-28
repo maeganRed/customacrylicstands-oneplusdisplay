@@ -209,8 +209,9 @@ function opd_headless_render_ai_metabox() {
 	echo '<p class="opd-ai-actions"><button type="button" class="button opd-ai-parse">' . esc_html__( '解析', 'opd-headless' ) . '</button></p>';
 	echo '<div class="opd-ai-preview" hidden>';
 	echo '<table class="opd-ai-table"><thead><tr><th>' . esc_html__( '字段', 'opd-headless' ) . '</th><th>' . esc_html__( '新值', 'opd-headless' ) . '</th><th>' . esc_html__( '字数 / 条数', 'opd-headless' ) . '</th></tr></thead><tbody></tbody></table>';
-	echo '<div class="opd-ai-warnings" hidden></div>';
 	echo '<div class="opd-ai-errors" hidden></div>';
+	echo '<div class="opd-ai-soft-errors" hidden></div>';
+	echo '<div class="opd-ai-warnings" hidden></div>';
 	echo '<p class="opd-ai-actions"><button type="button" class="button button-primary opd-ai-apply">' . esc_html__( '应用到字段', 'opd-headless' ) . '</button></p>';
 	echo '</div>';
 	echo '</div>';

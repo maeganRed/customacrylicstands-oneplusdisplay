@@ -242,7 +242,8 @@
 }
 
 .opd-ai-warnings,
-.opd-ai-errors {
+.opd-ai-errors,
+.opd-ai-soft-errors {
 	margin: 10px 0;
 	padding: 8px 12px;
 	border-left: 4px solid;
@@ -260,8 +261,15 @@
 	color: #8a1f1f;
 }
 
+.opd-ai-soft-errors {
+	background: #fff3e0;
+	border-color: #e07b00;
+	color: #8a4b00;
+}
+
 .opd-ai-warnings ul,
-.opd-ai-errors ul {
+.opd-ai-errors ul,
+.opd-ai-soft-errors ul {
 	margin: 6px 0 0 18px;
 	list-style: disc;
 }

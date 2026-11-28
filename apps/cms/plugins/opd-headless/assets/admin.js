@@ -297,6 +297,7 @@
 	var tableBody  = preview.querySelector( 'tbody' );
 	var warnBox    = preview.querySelector( '.opd-ai-warnings' );
 	var errorBox   = preview.querySelector( '.opd-ai-errors' );
+	var softBox    = preview.querySelector( '.opd-ai-soft-errors' );
 	var applyBtn   = preview.querySelector( '.opd-ai-apply' );
 	var statusEl   = root.querySelector( '.opd-ai-status' );
 	var lastResult = null;
@@ -434,9 +435,16 @@
 			tableBody.appendChild( tr );
 		} );
 
+		// Older endpoints without hard_errors treat every error as hard.
+		var hardErrors = body.hard_errors || body.errors || [];
+		var softErrors = body.soft_errors || [];
+		renderList( errorBox, '\u786c\u9519\u8bef', hardErrors, 'opd-ai-errors' );
+		renderList( softBox, '\u8f6f\u9519\u8bef', softErrors, 'opd-ai-soft-errors' );
 		renderList( warnBox, '\u8b66\u544a', body.warnings, 'opd-ai-warnings' );
-		renderList( errorBox, '\u9519\u8bef', body.errors, 'opd-ai-errors' );
-		applyBtn.disabled = !!( body.errors && body.errors.length );
+		applyBtn.disabled = hardErrors.length > 0;
+		applyBtn.textContent = ! hardErrors.length && softErrors.length
+			? '\u4ecd\u8981\u5e94\u7528\uff08\u5ffd\u7565 ' + softErrors.length + ' \u6761\uff09'
+			: '\u5e94\u7528\u5230\u5b57\u6bb5';
 		preview.hidden = false;
 	}
 
@@ -559,8 +567,7 @@
 		say( '\u6b63\u5728\u89e3\u6790\u2026', 'info' );
 		api( 'parse', { post_id: postId, raw: rawInput.value } ).then( function ( result ) {
 		lastResult = result.body;
-		applyBtn.textContent = '\u5e94\u7528\u5230\u5b57\u6bb5';
-			renderPreview( result.body );
+		renderPreview( result.body );
 			if ( result.status >= 200 && result.status < 300 ) {
 				say( '\u89e3\u6790\u5b8c\u6210\u3002', result.body.warnings && result.body.warnings.length ? 'info' : 'ok' );
 			} else {
@@ -575,24 +582,42 @@
 		if ( ! lastResult ) {
 			return;
 		}
-		if ( lastResult.errors && lastResult.errors.length ) {
-			say( '\u89e3\u6790\u7ed3\u679c\u6709\u9519\u8bef\uff0c\u4e0d\u80fd\u5e94\u7528\u3002', 'error' );
+		var hardErrors = lastResult.hard_errors || lastResult.errors || [];
+		if ( hardErrors.length ) {
+			say( '\u89e3\u6790\u7ed3\u679c\u6709\u786c\u9519\u8bef\uff0c\u4e0d\u80fd\u5e94\u7528\u3002', 'error' );
 			return;
 		}
 
-		var warningCount = lastResult.warnings ? lastResult.warnings.length : 0;
+		var softErrors      = lastResult.soft_errors || [];
+		var warningCount    = lastResult.warnings ? lastResult.warnings.length : 0;
 		var confirmWarnings = false;
+		var force           = false;
+		var lines           = [];
+		if ( softErrors.length ) {
+			lines = lines.concat( softErrors.slice( 0, 3 ).map( function ( error, index ) {
+				return ( index + 1 ) + '. ' + error;
+			} ) );
+			if ( softErrors.length > 3 ) {
+				lines.push( '\u8fd8\u6709 ' + ( softErrors.length - 3 ) + ' \u6761\u8f6f\u9519\u8bef' );
+			}
+		}
 		if ( warningCount ) {
-			var lines = lastResult.warnings.slice( 0, 3 ).map( function ( warning, index ) {
+			lines = lines.concat( lastResult.warnings.slice( 0, 3 ).map( function ( warning, index ) {
 				return ( index + 1 ) + '. ' + warning;
-			} );
+			} ) );
 			if ( warningCount > 3 ) {
 				lines.push( '\u8fd8\u6709 ' + ( warningCount - 3 ) + ' \u6761\u8b66\u544a' );
 			}
-			if ( ! window.confirm( '\u8fd8\u6709 ' + warningCount + ' \u6761\u8b66\u544a\uff0c\u786e\u8ba4\u7ee7\u7eed\uff1f\n\n' + lines.join( '\n' ) ) ) {
+		}
+		if ( lines.length ) {
+			var title = softErrors.length
+				? '\u8fd8\u6709 ' + softErrors.length + ' \u6761\u8f6f\u9519\u8bef\uff0c\u786e\u8ba4\u5f3a\u5236\u5e94\u7528\uff1f'
+				: '\u8fd8\u6709 ' + warningCount + ' \u6761\u8b66\u544a\uff0c\u786e\u8ba4\u7ee7\u7eed\uff1f';
+			if ( ! window.confirm( title + '\n\n' + lines.join( '\n' ) ) ) {
 				return;
 			}
-			confirmWarnings = true; // one click: confirm and apply immediately
+			confirmWarnings = warningCount > 0;
+			force           = softErrors.length > 0; // one click: confirm and apply immediately
 		}
 
 		var originalText = applyBtn.textContent;
@@ -602,8 +627,9 @@
 		}
 		function showFailure( body, message ) {
 			setBusy( false );
-			var errors = body && body.errors && body.errors.length ? body.errors : [ message ];
-			renderList( errorBox, '\u9519\u8bef', errors, 'opd-ai-errors' );
+			var hard = body && body.hard_errors ? body.hard_errors : ( body && body.errors && body.errors.length ? body.errors : [ message ] );
+			renderList( errorBox, '\u786c\u9519\u8bef', hard, 'opd-ai-errors' );
+			renderList( softBox, '\u8f6f\u9519\u8bef', body ? body.soft_errors : [], 'opd-ai-soft-errors' );
 			renderList( warnBox, '\u8b66\u544a', body ? body.warnings : [], 'opd-ai-warnings' );
 			preview.hidden = false;
 			say( message, 'error' );
@@ -611,13 +637,14 @@
 				statusEl.scrollIntoView( { behavior: 'smooth', block: 'center' } );
 			}
 		}
-		function send( confirm, retried ) {
+		function send( confirm, forceApply, retried ) {
 			setBusy( true );
 			say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
 			api( 'apply', {
 				post_id: getPostId(),
 				raw: rawInput.value,
-				confirm_warnings: confirm
+				confirm_warnings: confirm,
+				force: forceApply
 			} ).then( function ( result ) {
 				if ( result.status === 200 && result.body.ok ) {
 					// On post-new.php a reload would open a brand-new empty
@@ -631,7 +658,7 @@
 				}
 				// Server still asked for confirmation: retry once automatically.
 				if ( result.status === 409 && ! retried ) {
-					send( true, true );
+					send( true, forceApply, true );
 					return;
 				}
 				showFailure( result.body, errorMessage( result ) );
@@ -640,6 +667,6 @@
 			} );
 		}
 
-		send( confirmWarnings, false );
+		send( confirmWarnings, force, false );
 	} );
 }() );
