@@ -875,7 +875,6 @@ function opd_pc_is_hard_error( $message ) {
 		'product_category 只能',
 		'category 必须是',
 		'product_category 必须是',
-		'slug 只允许',
 	);
 	foreach ( $hard_prefixes as $prefix ) {
 		if ( 0 === strpos( $message, $prefix ) ) {
@@ -1054,17 +1053,22 @@ function opd_pc_parse( $post_id, $raw ) {
 		}
 	}
 
-	// The `slug` field stays required and format-checked (reference only); the
-	// URL is always derived from post_title, then uniquified.
-	$slug_valid = '' !== $fields['slug'] && preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) && opd_pc_char_len( $fields['slug'] ) <= 70;
-	if ( ! $slug_valid && '' !== $fields['slug'] ) {
-		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 70 字符：' . $fields['slug'];
-	}
-
+	// The `slug` field is advisory: it must be a non-empty string, but its
+	// format or length never blocks the apply. The URL always comes from
+	// post_title, then uniquified.
 	$title_slug = opd_pc_slug_from_title( $fields['post_title'] );
 	list( $final_slug, $slug_conflict ) = opd_pc_slug_final_for( $title_slug, $post_id );
 	$fields['slug_final'] = $final_slug;
-	if ( $slug_valid && $fields['slug'] !== $title_slug ) {
+
+	$slug_bad_chars = (bool) preg_match( '/[^a-z0-9-]/', $fields['slug'] );
+	$slug_too_long  = opd_pc_char_len( $fields['slug'] ) > 90;
+	if ( $slug_bad_chars ) {
+		$warnings[] = 'slug 字段含非法字符，已忽略并按标题生成：' . $final_slug;
+	}
+	if ( $slug_too_long ) {
+		$warnings[] = 'slug 字段超过 90 字符，已忽略并按标题生成：' . $final_slug;
+	}
+	if ( ! $slug_bad_chars && ! $slug_too_long && $fields['slug'] !== $title_slug ) {
 		$warnings[] = 'slug 字段与标题不一致，已按标题生成：' . $final_slug;
 	}
 	if ( $slug_conflict ) {
