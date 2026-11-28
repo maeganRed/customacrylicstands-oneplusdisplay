@@ -742,7 +742,7 @@ function opd_pc_body_similarity_warning( $post_id, $category, $product_category,
 
 /** Strict keyword placement check: every keyword must hit all four places. */
 function opd_pc_keyword_check( $post_id, $fields ) {
-	$keywords = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $post_id, 'opd_keywords', true ) ) ) );
+	$keywords = array_values( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $post_id, 'opd_keywords', true ) ) ) ) );
 	if ( ! $keywords ) {
 		return array(
 			'errors'   => array(),
@@ -750,39 +750,60 @@ function opd_pc_keyword_check( $post_id, $fields ) {
 		);
 	}
 
+	$errors         = array();
+	$warnings       = array();
+	$primary        = $keywords[0]; // first keyword from the fact card
 	$first_sentence = opd_pc_first_sentence( $fields['description'] );
 	$feature_titles = wp_list_pluck( $fields['features'], 'title' );
 	$faq_answers    = wp_list_pluck( $fields['faqs'], 'answer' );
-	$errors         = array();
 
-	foreach ( $keywords as $keyword ) {
-		if ( false === stripos( $fields['h1'], $keyword ) ) {
-			$errors[] = '关键词「' . $keyword . '」未出现在 h1';
+	// Primary keyword must hit all four placements.
+	if ( false === stripos( $fields['h1'], $primary ) ) {
+		$errors[] = '主关键词「' . $primary . '」未出现在 h1';
+	}
+	if ( false === stripos( $first_sentence, $primary ) ) {
+		$errors[] = '主关键词「' . $primary . '」未出现在 description 第一句';
+	}
+	$feature_hits = 0;
+	foreach ( $feature_titles as $title ) {
+		if ( false !== stripos( (string) $title, $primary ) ) {
+			$feature_hits += 1;
 		}
-		if ( false === stripos( $first_sentence, $keyword ) ) {
-			$errors[] = '关键词「' . $keyword . '」未出现在 description 第一句';
+	}
+	if ( $feature_hits < 1 ) {
+		$errors[] = '主关键词「' . $primary . '」未出现在任何 features[].title';
+	}
+	$faq_hits = 0;
+	foreach ( $faq_answers as $answer ) {
+		if ( false !== stripos( (string) $answer, $primary ) ) {
+			$faq_hits += 1;
 		}
-		$feature_hits = 0;
-		foreach ( $feature_titles as $title ) {
-			if ( false !== stripos( (string) $title, $keyword ) ) {
-				$feature_hits += 1;
-			}
-		}
-		if ( $feature_hits < 1 ) {
-			$errors[] = '关键词「' . $keyword . '」未出现在任何 features[].title';
-		}
-		$faq_hits = 0;
-		foreach ( $faq_answers as $answer ) {
-			if ( false !== stripos( (string) $answer, $keyword ) ) {
-				$faq_hits += 1;
-			}
-		}
-		if ( $faq_hits < 2 ) {
-			$errors[] = '关键词「' . $keyword . '」未出现在至少 2 条 faqs[].answer（当前 ' . $faq_hits . ' 条）';
+	}
+	if ( $faq_hits < 2 ) {
+		$errors[] = '主关键词「' . $primary . '」未出现在至少 2 条 faqs[].answer（当前 ' . $faq_hits . ' 条）';
+	}
+
+	// Secondary keywords only need one mention somewhere in the page copy.
+	$page_text = array(
+		$fields['h1'],
+		$fields['description'],
+	);
+	foreach ( $fields['features'] as $feature ) {
+		$page_text[] = $feature['title'];
+		$page_text[] = $feature['description'];
+	}
+	foreach ( $fields['faqs'] as $faq ) {
+		$page_text[] = $faq['question'];
+		$page_text[] = $faq['answer'];
+	}
+	$page_text = implode( "\n", $page_text );
+	foreach ( array_slice( $keywords, 1 ) as $secondary ) {
+		if ( false === stripos( $page_text, $secondary ) ) {
+			$warnings[] = '次要关键词「' . $secondary . '」未出现在页面中';
 		}
 	}
 
-	return array( 'errors' => $errors, 'warnings' => array() );
+	return array( 'errors' => $errors, 'warnings' => $warnings );
 }
 
 /**
@@ -916,9 +937,9 @@ function opd_pc_parse( $post_id, $raw ) {
 	}
 
 	// Slug format, then automatic uniquification.
-	$slug_valid = '' !== $fields['slug'] && preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) && opd_pc_char_len( $fields['slug'] ) <= 60;
+	$slug_valid = '' !== $fields['slug'] && preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) && opd_pc_char_len( $fields['slug'] ) <= 70;
 	if ( ! $slug_valid && '' !== $fields['slug'] ) {
-		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 60 字符：' . $fields['slug'];
+		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 70 字符：' . $fields['slug'];
 	}
 	$fields['slug_final'] = $fields['slug'];
 	if ( $slug_valid ) {
@@ -1122,7 +1143,7 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 function opd_pc_preview_fields() {
 	return array(
 		array( 'key' => 'post_title', 'label' => '文章标题', 'mode' => 'words', 'min' => 8, 'max' => 14 ),
-		array( 'key' => 'slug', 'label' => '原始 slug', 'mode' => 'chars', 'min' => 1, 'max' => 60 ),
+		array( 'key' => 'slug', 'label' => '原始 slug', 'mode' => 'chars', 'min' => 1, 'max' => 70 ),
 		array( 'key' => 'slug_final', 'label' => '最终 slug', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'h1', 'label' => 'H1 标题', 'mode' => 'chars', 'min' => 60, 'max' => 90 ),
 		array( 'key' => 'meta_title', 'label' => 'Meta title', 'mode' => 'chars', 'min' => 0, 'max' => 60 ),
