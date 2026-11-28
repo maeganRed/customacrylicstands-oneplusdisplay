@@ -604,6 +604,30 @@ function opd_pc_random_base36( $length ) {
 	return $out;
 }
 
+/**
+ * Build the canonical URL slug from post_title.
+ *
+ * sanitize_title() lowercases and hyphenates the title; then we keep whole
+ * words only, stopping before the result would grow past 90 characters. The
+ * AI's `slug` field is advisory and never feeds this function.
+ */
+function opd_pc_slug_from_title( $title ) {
+	$slug  = sanitize_title( (string) $title );
+	$words = explode( '-', $slug );
+	$out   = '';
+	foreach ( $words as $word ) {
+		if ( '' === $word ) {
+			continue;
+		}
+		$candidate = '' === $out ? $word : $out . '-' . $word;
+		if ( opd_pc_char_len( $candidate ) > 90 ) {
+			break;
+		}
+		$out = $candidate;
+	}
+	return $out;
+}
+
 /** Sanitize a slug and make it unique among real product drafts. */
 function opd_pc_slug_final_for( $slug, $post_id ) {
 	$slug = sanitize_title( $slug );
@@ -1023,18 +1047,21 @@ function opd_pc_parse( $post_id, $raw ) {
 		}
 	}
 
-	// Slug format, then automatic uniquification.
+	// The `slug` field stays required and format-checked (reference only); the
+	// URL is always derived from post_title, then uniquified.
 	$slug_valid = '' !== $fields['slug'] && preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) && opd_pc_char_len( $fields['slug'] ) <= 70;
 	if ( ! $slug_valid && '' !== $fields['slug'] ) {
 		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 70 字符：' . $fields['slug'];
 	}
-	$fields['slug_final'] = $fields['slug'];
-	if ( $slug_valid ) {
-		list( $final_slug, $slug_conflict ) = opd_pc_slug_final_for( $fields['slug'], $post_id );
-		$fields['slug_final'] = $final_slug;
-		if ( $slug_conflict ) {
-			$warnings[] = 'slug 已被占用，将自动保存为 ' . $final_slug;
-		}
+
+	$title_slug = opd_pc_slug_from_title( $fields['post_title'] );
+	list( $final_slug, $slug_conflict ) = opd_pc_slug_final_for( $title_slug, $post_id );
+	$fields['slug_final'] = $final_slug;
+	if ( $slug_valid && $fields['slug'] !== $title_slug ) {
+		$warnings[] = 'slug 字段与标题不一致，已按标题生成：' . $final_slug;
+	}
+	if ( $slug_conflict ) {
+		$warnings[] = 'slug 已被占用，将自动保存为 ' . $final_slug;
 	}
 
 	// Banned words / characters, checked across every output string.

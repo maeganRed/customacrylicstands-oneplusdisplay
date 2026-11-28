@@ -29,7 +29,7 @@ Pick exactly ONE `category` (industry) and ONE `product_category` (display struc
 1. Narrative arc & section differentiation:
    - Guide the page from product identity -> structural execution -> sampling, production, and shipping.
    - Make `post_title`, `h1`, and the first sentence of `description` distinct in wording and angle so they do not repeat the same phrase back-to-back.
-   - Build a specific `slug` (3–7 lowercase hyphenated words) combining core product type with a distinguishing structure, feature, or target item to avoid URL collisions across similar products.
+   - `slug` must be the full slug form of `post_title`: lowercase, hyphen-separated, every word of the title kept in order, no words dropped or shortened.
    - Give each feature card a distinct structural or merchandising angle rather than repeating the same sentence opener.
 2. Sentence & style constraints:
    - Use American English (`color`, `center`, `meter`, `aluminum`).
