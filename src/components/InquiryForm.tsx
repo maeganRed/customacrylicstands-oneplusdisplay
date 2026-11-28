@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { FormEvent } from "react";
-import { contactFormHints, inquiryForm, quoteDialog } from "../data/inquiry";
+import { formHints, inquiryForm, quoteDialog } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
 
@@ -11,28 +11,22 @@ interface InquiryFormProps {
   productLabel?: string;
   /** Called after a valid submit; the dialog uses it to show its confirmation. */
   onSubmitted?: () => void;
-  /**
-   * "contact" is the full-page RFQ form and switches to RFQ placeholders;
-   * "dialog" (default) keeps the compact examples. Both render the same
-   * small print and the "write directly" line under the submit button.
-   */
-  variant?: "dialog" | "contact";
 }
 
 /**
  * The shared quote form. Static site, no backend: on submit it hands the
  * visitor's email app a ready-made draft with every field written out, then
- * lets the host decide what to show next. The product-page inline form is a
- * separate, deliberately untouched implementation.
+ * lets the host decide what to show next. Placeholders come from the single
+ * `formHints` set so this form, the /contact/ instance and the product-page
+ * inline form cannot drift. The product-page inline form is a separate,
+ * deliberately untouched implementation.
  */
 export default function InquiryForm({
   idPrefix,
   productLabel = "",
   onSubmitted,
-  variant = "dialog",
 }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
-  const hints = variant === "contact" ? contactFormHints : inquiryForm;
 
   /* Flag + dial-code selector on the phone field. initTelInput overwrites the
      value with the full international number at submit, so the FormData below
@@ -109,7 +103,7 @@ export default function InquiryForm({
             name="name"
             type="text"
             autoComplete="name"
-            placeholder={hints.nameHint}
+            placeholder={formHints.nameHint}
             required
           />
         </div>
@@ -123,7 +117,7 @@ export default function InquiryForm({
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder={hints.companyHint}
+            placeholder={formHints.companyHint}
           />
         </div>
         <div>
@@ -136,7 +130,7 @@ export default function InquiryForm({
             name="email"
             type="email"
             autoComplete="email"
-            placeholder={hints.emailHint}
+            placeholder={formHints.emailHint}
             required
           />
         </div>
@@ -150,7 +144,7 @@ export default function InquiryForm({
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder={inquiryForm.phoneHint}
+            placeholder={formHints.phoneHint}
           />
         </div>
         <div>
@@ -162,20 +156,19 @@ export default function InquiryForm({
             id={fieldId("quantity")}
             name="quantity"
             type="text"
-            placeholder={inquiryForm.quantityHint}
+            placeholder={formHints.quantityHint}
           />
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("country")}>
-            Destination country / port{" "}
-            <span className="text-[#D0342C]">*</span>
+            Destination <span className="text-[#D0342C]">*</span>
           </label>
           <input
             className="form-input"
             id={fieldId("country")}
             name="country"
             type="text"
-            placeholder={hints.countryHint}
+            placeholder={formHints.countryHint}
             required
           />
         </div>
@@ -190,7 +183,7 @@ export default function InquiryForm({
           id={fieldId("requirements")}
           name="requirements"
           rows={4}
-          placeholder={hints.requirementsHint}
+          placeholder={formHints.requirementsHint}
           required
         ></textarea>
       </div>

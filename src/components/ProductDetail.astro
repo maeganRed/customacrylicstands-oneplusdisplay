@@ -17,7 +17,7 @@ import {
   productSpecNote,
   productTrust,
 } from "../data/productPage";
-import { inquiryForm } from "../data/inquiry";
+import { formHints, inquiryForm } from "../data/inquiry";
 import { orderStages } from "../data/orderProcess";
 import { categoryHref } from "../data/routes";
 import { site } from "../data/site";
@@ -216,7 +216,7 @@ const structuredData = [
                 name="name"
                 type="text"
                 autocomplete="name"
-                placeholder={inquiryForm.nameHint}
+                placeholder={formHints.nameHint}
                 required
               />
             </div>
@@ -228,7 +228,7 @@ const structuredData = [
                 name="company"
                 type="text"
                 autocomplete="organization"
-                placeholder={inquiryForm.companyHint}
+                placeholder={formHints.companyHint}
               />
             </div>
             <div>
@@ -241,7 +241,7 @@ const structuredData = [
                 name="email"
                 type="email"
                 autocomplete="email"
-                placeholder={inquiryForm.emailHint}
+                placeholder={formHints.emailHint}
                 required
               />
             </div>
@@ -253,7 +253,7 @@ const structuredData = [
                 name="phone"
                 type="tel"
                 autocomplete="tel"
-                placeholder={inquiryForm.phoneHint}
+                placeholder={formHints.phoneHint}
               />
             </div>
           </div>
@@ -267,7 +267,7 @@ const structuredData = [
               id="quote-requirements"
               name="requirements"
               rows="3"
-              placeholder={inquiryForm.requirementsHint}
+              placeholder={formHints.requirementsHint}
               required></textarea>
           </div>
 
