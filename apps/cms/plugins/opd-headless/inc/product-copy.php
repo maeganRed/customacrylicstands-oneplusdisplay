@@ -635,6 +635,28 @@ function opd_pc_slug_final_for( $slug, $post_id ) {
 	return array( $candidate, true );
 }
 
+/**
+ * Whether a product post may take part in site-wide duplicate comparisons.
+ *
+ * WordPress creates an auto-draft on every `post-new.php` visit. Those drafts
+ * often carry an empty title or the `Auto Draft` / `自动草稿` placeholder, and
+ * must never be compared against real product copy.
+ */
+function opd_pc_is_comparison_candidate( $post_id ) {
+	$post = get_post( (int) $post_id );
+	if ( ! $post || 'auto-draft' === $post->post_status ) {
+		return false;
+	}
+
+	$title = trim( (string) $post->post_title );
+	if ( '' === $title ) {
+		return false;
+	}
+
+	$folded_title = function_exists( 'mb_strtolower' ) ? mb_strtolower( $title, 'UTF-8' ) : strtolower( $title );
+	return 'auto draft' !== $folded_title && '自动草稿' !== $folded_title;
+}
+
 /** Warn when title / H1 are too close to another product. */
 function opd_pc_title_duplicate_warnings( $post_id, $post_title, $h1 ) {
 	$posts = get_posts(
@@ -649,6 +671,9 @@ function opd_pc_title_duplicate_warnings( $post_id, $post_title, $h1 ) {
 	);
 	$warnings = array();
 	foreach ( $posts as $other_id ) {
+		if ( ! opd_pc_is_comparison_candidate( $other_id ) ) {
+			continue;
+		}
 		$other_title = get_the_title( $other_id );
 		$similarity  = opd_pc_jaccard( opd_pc_words_normalized( $post_title ), opd_pc_words_normalized( $other_title ) );
 		if ( $similarity >= 70 ) {
@@ -722,6 +747,9 @@ function opd_pc_body_similarity_warning( $post_id, $category, $product_category,
 	$best      = 0;
 	$best_name = '';
 	foreach ( $posts as $other_id ) {
+		if ( ! opd_pc_is_comparison_candidate( $other_id ) ) {
+			continue;
+		}
 		$other_body = (string) get_post_meta( $other_id, 'opd_description', true );
 		foreach ( (array) get_post_meta( $other_id, 'opd_features', true ) as $feature ) {
 			if ( is_array( $feature ) && isset( $feature['description'] ) ) {
