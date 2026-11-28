@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { inquiryForm, quantitySelect, quoteDialog } from "../data/inquiry";
+import { inquiryForm, quoteDialog } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
 import FilePicker from "./FilePicker";
@@ -25,8 +25,6 @@ export default function InquiryForm({
   productLabel = "",
   onSubmitted,
 }: InquiryFormProps) {
-  const [qtyTier, setQtyTier] = useState("");
-  const [qtyError, setQtyError] = useState(false);
   /** Names only: the picked files stay in the browser, so the draft lists them */
   const [fileNames, setFileNames] = useState<string[]>([]);
   /** Incremented after a submit so FilePicker wipes its selection */
@@ -50,19 +48,6 @@ export default function InquiryForm({
     const form = new FormData(event.currentTarget);
     const value = (field: string): string => String(form.get(field) ?? "").trim();
 
-    /* Quantity: either a tier label from the dropdown, or the custom number,
-       which has to clear the 100-set MOQ before the draft is opened */
-    const tier = value("quantity");
-    let quantity = tier;
-    if (tier === quantitySelect.customLabel) {
-      const custom = Number.parseInt(value("quantity-custom"), 10);
-      if (!Number.isFinite(custom) || custom < quantitySelect.customMin) {
-        setQtyError(true);
-        return;
-      }
-      quantity = `${custom} sets`;
-    }
-
     /** Drawing names are listed in the email; the files themselves are attached later */
     const files = fileNames.join(", ");
 
@@ -71,7 +56,6 @@ export default function InquiryForm({
       value("company") && `Company: ${value("company")}`,
       `Email: ${value("email")}`,
       value("phone") && `Phone & WhatsApp: ${value("phone")}`,
-      quantity && `QTY (sets): ${quantity}`,
       `Destination country / port: ${value("country")}`,
       ...(productLabel ? [`Product: ${productLabel}`] : []),
       files && `Drawings / references to follow: ${files}`,
@@ -123,7 +107,10 @@ export default function InquiryForm({
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("company")}>
-            Company
+            Company{" "}
+            <span className="text-[13px] font-normal text-gray-400">
+              (optional)
+            </span>
           </label>
           <input
             className="form-input"
@@ -150,7 +137,10 @@ export default function InquiryForm({
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("phone")}>
-            Phone &amp; WhatsApp
+            Phone &amp; WhatsApp{" "}
+            <span className="text-[13px] font-normal text-gray-400">
+              (optional)
+            </span>
           </label>
           <input
             className="form-input"
@@ -160,46 +150,6 @@ export default function InquiryForm({
             autoComplete="tel"
             placeholder={inquiryForm.phoneHint}
           />
-        </div>
-        <div>
-          <label className="form-label" htmlFor={fieldId("quantity")}>
-            Estimated quantity
-          </label>
-          <select
-            className="form-select"
-            id={fieldId("quantity")}
-            name="quantity"
-            value={qtyTier}
-            onChange={(event) => {
-              setQtyTier(event.target.value);
-              setQtyError(false);
-            }}
-          >
-            <option value="">{quantitySelect.placeholder}</option>
-            {quantitySelect.options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-            <option value={quantitySelect.customLabel}>
-              {quantitySelect.customLabel}
-            </option>
-          </select>
-          {qtyTier === quantitySelect.customLabel && (
-            <input
-              className="form-input mt-2"
-              id={fieldId("quantity-custom")}
-              name="quantity-custom"
-              type="number"
-              min={quantitySelect.customMin}
-              placeholder={quantitySelect.customPlaceholder}
-            />
-          )}
-          {qtyTier === quantitySelect.customLabel && qtyError && (
-            <p className="mt-1.5 text-xs text-red-600">
-              {quantitySelect.customError}
-            </p>
-          )}
         </div>
         <div>
           <label className="form-label" htmlFor={fieldId("country")}>
@@ -231,18 +181,13 @@ export default function InquiryForm({
         ></textarea>
       </div>
 
-      <div>
-        <p className="form-label">
-          {inquiryForm.uploadLabel}{" "}
-          <span className="font-normal text-gray-400">
-            ({inquiryForm.uploadNote})
-          </span>
-        </p>
-        <FilePicker onChange={setFileNames} resetToken={pickerReset} />
-        <p className="mt-1.5 text-[13px] leading-relaxed text-gray-500">
-          {inquiryForm.uploadHint}
-        </p>
-      </div>
+      <FilePicker
+        label={inquiryForm.uploadLabel}
+        note={inquiryForm.uploadNote}
+        hint={inquiryForm.uploadHint}
+        onChange={setFileNames}
+        resetToken={pickerReset}
+      />
 
       <p className="text-left text-sm leading-relaxed text-gray-500">
         {inquiryForm.detailPrivacy.beforeLink}

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Paperclip } from "lucide-react";
 import type Uppy from "@uppy/core";
 /* Asset URLs, not CSS imports: a plain CSS import would be hoisted into the
    site-wide stylesheet that Astro links on every page (the quote dialog lives
@@ -8,6 +9,12 @@ import dashboardCssUrl from "@uppy/dashboard/css/style.css?url";
 import webcamCssUrl from "@uppy/webcam/css/style.css?url";
 
 interface FilePickerProps {
+  /** Row label, e.g. "Upload drawings / reference images" */
+  label: string;
+  /** Muted suffix in the row, e.g. "Optional, up to 20 MB" */
+  note: string;
+  /** Explanation shown under the open dashboard */
+  hint: string;
   /** Called with the current file names whenever the selection changes */
   onChange: (names: string[]) => void;
   /** Bump this to clear the dashboard, e.g. after a successful submit */
@@ -46,16 +53,29 @@ function loadStylesheet(href: string): Promise<void> {
 }
 
 /**
- * File picker for the inquiry form: Uppy's inline dashboard with two sources,
- * the visitor's device and the camera. There is no uploader behind it — the
- * picked files never leave the browser; the form only takes their names for
- * the email draft.
+ * Collapsed file picker for the inquiry form: one row until the visitor asks
+ * for it, then Uppy's inline dashboard with two sources, the device and the
+ * camera. There is no uploader behind it — the picked files never leave the
+ * browser; the form only takes their names for the email draft.
  *
+ * The dashboard mounts on the first open and is hidden, not destroyed, when
+ * collapsed, so a visitor can add files, close the row and still submit them.
  * Uppy reads `document` as soon as it loads, so the plugins and their styles
  * are fetched dynamically, client-side only (same approach as ProductGallery
  * with GLightbox).
  */
-export default function FilePicker({ onChange, resetToken = 0 }: FilePickerProps) {
+export default function FilePicker({
+  label,
+  note,
+  hint,
+  onChange,
+  resetToken = 0,
+}: FilePickerProps) {
+  const [expanded, setExpanded] = useState(false);
+  /** Set on first open; the dashboard stays alive so its files survive a collapse */
+  const [opened, setOpened] = useState(false);
+  const [names, setNames] = useState<string[]>([]);
+  const panelId = useId();
   const targetRef = useRef<HTMLDivElement>(null);
   const uppyRef = useRef<Uppy | null>(null);
   /** Latest callback, so the one-time Uppy setup never re-runs on re-render */
@@ -63,6 +83,7 @@ export default function FilePicker({ onChange, resetToken = 0 }: FilePickerProps
   onChangeRef.current = onChange;
 
   useEffect(() => {
+    if (!opened) return;
     const target = targetRef.current;
     if (!target) return;
     let cancelled = false;
@@ -107,7 +128,9 @@ export default function FilePicker({ onChange, resetToken = 0 }: FilePickerProps
       uppy.use(Webcam, { target: Dashboard, modes: ["picture"] });
 
       const emit = () => {
-        onChangeRef.current(uppy.getFiles().map((file) => file.name));
+        const next = uppy.getFiles().map((file) => file.name);
+        setNames(next);
+        onChangeRef.current(next);
       };
       uppy.on("file-added", emit);
       uppy.on("file-removed", emit);
@@ -121,19 +144,60 @@ export default function FilePicker({ onChange, resetToken = 0 }: FilePickerProps
       uppyRef.current?.destroy();
       uppyRef.current = null;
     };
-  }, []);
+  }, [opened]);
 
   useEffect(() => {
     if (resetToken === 0) return;
     uppyRef.current?.clear();
+    /* clear() empties the dashboard without emitting file-removed, so drop the
+       row's "N files" label here too */
+    setNames([]);
+    onChangeRef.current([]);
   }, [resetToken]);
 
+  const toggle = () => {
+    setOpened(true);
+    setExpanded((open) => !open);
+  };
+
+  const count = names.length;
+  const countLabel = `${count} ${count === 1 ? "file" : "files"}`;
+
   return (
-    <div
-      ref={targetRef}
-      className="file-picker"
-      role="group"
-      aria-label="Upload drawings or reference images"
-    />
+    <div>
+      <button
+        type="button"
+        className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-xs border border-gray-300 bg-white px-3 py-1 text-left transition-colors hover:border-gray-400 focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-100 sm:px-3.5"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        onClick={toggle}
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          <Paperclip
+            className="h-4 w-4 shrink-0 text-gray-400"
+            aria-hidden="true"
+          />
+          <span className="text-[12px] leading-snug text-gray-700 sm:text-[13px]">
+            {label}{" "}
+            <span className="text-gray-400">({note})</span>
+          </span>
+        </span>
+        <span className="shrink-0 text-[12px] font-semibold text-primary-600 sm:text-[13px]">
+          {count > 0 ? countLabel : "Add files"}
+        </span>
+      </button>
+
+      <div id={panelId} hidden={!expanded} className="mt-2">
+        <div
+          ref={targetRef}
+          className="file-picker"
+          role="group"
+          aria-label="Upload drawings or reference images"
+        />
+        <p className="mt-1.5 text-[13px] leading-relaxed text-gray-500">
+          {hint}
+        </p>
+      </div>
+    </div>
   );
 }

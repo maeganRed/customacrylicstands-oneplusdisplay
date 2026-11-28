@@ -31,9 +31,8 @@ export interface ContactChannel {
 /**
  * The inquiry form's field copy: labels, the MOQ confirmation and the submit
  * button. The panel heading uses `quoteDialog` (same as the inquiry dialog);
- * hints that already exist elsewhere (upload label and note,
- * `quantitySelect.options`) are imported by the form rather than repeated
- * here.
+ * hints that already exist elsewhere (upload label and note) are imported by
+ * the form rather than repeated here.
  */
 export const contactForm = {
   nameLabel: "Name",

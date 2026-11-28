@@ -16,10 +16,8 @@ export const inquiryForm = {
   companyHint: "Bluepeak Foods",
   emailHint: "you@company.com",
   phoneHint: "415 555 0132",
-  qtyHint: "100 sets",
   countryHint: "Los Angeles, US",
-  requirementsHint:
-    "5 oz glass bottles, three tiers, 24 per shelf. 150 sets, printed header, DDP to Los Angeles.",
+  requirementsHint: "e.g. 150 sets, printed header, DDP to Los Angeles",
   uploadLabel: "Upload drawings / reference images",
   uploadNote: "Optional, up to 20 MB",
   uploadHint:
@@ -37,25 +35,6 @@ export const inquiryForm = {
     afterLink: ".",
   },
   directLabel: "Prefer to write directly?",
-};
-
-/**
- * Quantity picker of the pop-up dialog: a dropdown mirroring the home-page
- * quantity tiers, plus a custom option that has to clear the MOQ of 100 sets.
- */
-export const quantitySelect = {
-  placeholder: "Select a quantity tier",
-  options: [
-    "100–299 sets",
-    "300–999 sets",
-    "1,000–9,999 sets",
-    "10,000+ sets",
-  ],
-  customLabel: "Custom quantity",
-  customPlaceholder: "250 sets",
-  customMin: 100,
-  customError:
-    "Custom quantity starts at 100 sets — the MOQ per design.",
 };
 
 /**
