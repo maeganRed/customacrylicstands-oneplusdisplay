@@ -769,7 +769,8 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 		}
 	}
 
-	$result['ok']     = true;
+	$result['ok']      = true;
+	$result['post_id'] = (int) $post_id; // tell the UI which post actually received the fields
 	$result['applied'] = array(
 		'post_title'       => $fields['post_title'],
 		'slug'             => $fields['slug'],

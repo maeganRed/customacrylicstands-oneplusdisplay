@@ -458,6 +458,11 @@
 		}
 	} );
 
+	function isNewPostScreen() {
+		return window.location.pathname.indexOf( 'post-new.php' ) >= 0
+			|| !! ( document.body && /(?:^|\s)post-new-php(?:\s|$)/.test( document.body.className ) );
+	}
+
 	function getPostId() {
 		if ( cfg.postId ) {
 			return cfg.postId;
@@ -615,7 +620,13 @@
 				confirm_warnings: confirm
 			} ).then( function ( result ) {
 				if ( result.status === 200 && result.body.ok ) {
-					window.location.reload();
+					// On post-new.php a reload would open a brand-new empty
+					// form. Go to the auto-draft we actually wrote instead.
+					if ( result.body.post_id && isNewPostScreen() ) {
+						window.location.href = 'post.php?post=' + encodeURIComponent( result.body.post_id ) + '&action=edit';
+					} else {
+						window.location.reload();
+					}
 					return;
 				}
 				// Server still asked for confirmation: retry once automatically.
