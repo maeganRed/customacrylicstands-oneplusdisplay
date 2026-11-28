@@ -283,10 +283,14 @@
 		return;
 	}
 
-	var promptBtn  = root.querySelector( '.opd-ai-prompt' );
-	var copyBtn    = root.querySelector( '.opd-ai-copy' );
-	var promptOut  = root.querySelector( '.opd-ai-prompt-output' );
-	var rawInput   = root.querySelector( '.opd-ai-raw' );
+	var factsPromptBtn = root.querySelector( '.opd-ai-facts-prompt' );
+	var factsCopyBtn   = root.querySelector( '.opd-ai-facts-copy' );
+	var factsPromptOut = root.querySelector( '.opd-ai-facts-prompt-output' );
+	var convertBtn     = root.querySelector( '.opd-ai-convert' );
+	var copyBtn        = root.querySelector( '.opd-ai-copy' );
+	var promptOut      = root.querySelector( '.opd-ai-prompt-output' );
+	var factsInput     = document.getElementById( 'opd-field-opd_facts_block' );
+	var rawInput       = root.querySelector( '.opd-ai-raw' );
 	var parseBtn   = root.querySelector( '.opd-ai-parse' );
 	var preview    = root.querySelector( '.opd-ai-preview' );
 	var tableBody  = preview.querySelector( 'tbody' );
@@ -454,31 +458,20 @@
 		}
 	} );
 
-	promptBtn.addEventListener( 'click', function () {
+	function requireSaved() {
 		// post-new.php already has an auto-draft ID, so check the screen too.
 		if ( cfg.isNew || ! cfg.postId ) {
-			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff08\u4e8b\u5b9e\u5361\uff09\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
-			return;
+			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
+			return false;
 		}
-		say( '\u6b63\u5728\u751f\u6210\u63d0\u793a\u8bcd\u2026', 'info' );
-		api( 'prompt', { post_id: cfg.postId } ).then( function ( result ) {
-			if ( result.status >= 200 && result.status < 300 && result.body.prompt ) {
-				promptOut.value = result.body.prompt;
-				copyBtn.disabled = false;
-				say( '\u63d0\u793a\u8bcd\u5df2\u751f\u6210\uff0c\u53ef\u590d\u5236\u3002', 'ok' );
-			} else {
-				say( errorMessage( result ), 'error' );
-			}
-		} ).catch( function ( error ) {
-			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
-		} );
-	} );
+		return true;
+	}
 
-	copyBtn.addEventListener( 'click', function () {
+	function copyTextarea( textarea ) {
 		function fallback() {
 			try {
-				promptOut.focus();
-				promptOut.select();
+				textarea.focus();
+				textarea.select();
 				return document.execCommand( 'copy' );
 			} catch ( error ) {
 				return false;
@@ -488,7 +481,7 @@
 			say( copied ? '\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\u3002' : '\u590d\u5236\u5931\u8d25\uff0c\u8bf7\u624b\u52a8\u9009\u4e2d\u6587\u672c\u3002', copied ? 'ok' : 'error' );
 		}
 		if ( navigator.clipboard && navigator.clipboard.writeText ) {
-			navigator.clipboard.writeText( promptOut.value ).then( function () {
+			navigator.clipboard.writeText( textarea.value ).then( function () {
 				report( true );
 			}, function () {
 				report( fallback() );
@@ -496,6 +489,56 @@
 		} else {
 			report( fallback() );
 		}
+	}
+
+	factsPromptBtn.addEventListener( 'click', function () {
+		if ( ! requireSaved() ) {
+			return;
+		}
+		say( '\u6b63\u5728\u751f\u6210\u4e8b\u5b9e\u5361\u63d0\u793a\u8bcd\u2026', 'info' );
+		api( 'facts-prompt', { post_id: cfg.postId } ).then( function ( result ) {
+			if ( result.status >= 200 && result.status < 300 && result.body.prompt ) {
+				factsPromptOut.value = result.body.prompt;
+				factsCopyBtn.disabled = false;
+				say( '\u4e8b\u5b9e\u5361\u63d0\u793a\u8bcd\u5df2\u751f\u6210\u3002', 'ok' );
+			} else {
+				say( errorMessage( result ), 'error' );
+			}
+		} ).catch( function ( error ) {
+			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
+		} );
+	} );
+
+	factsCopyBtn.addEventListener( 'click', function () {
+		copyTextarea( factsPromptOut );
+	} );
+
+	convertBtn.addEventListener( 'click', function () {
+		if ( ! requireSaved() ) {
+			return;
+		}
+		if ( ! factsInput || ! factsInput.value.trim() ) {
+			say( '\u8bf7\u5148\u628a\u4e8b\u5b9e\u5361\u7c98\u8d34\u5230\u4e0a\u9762\u7684\u8f93\u5165\u6846\u3002', 'error' );
+			return;
+		}
+		say( '\u6b63\u5728\u89e3\u6790\u5e76\u4fdd\u5b58\u4e8b\u5b9e\u5361\u2026', 'info' );
+		api( 'facts', { post_id: cfg.postId, block: factsInput.value } ).then( function ( result ) {
+			if ( result.status === 200 && result.body.ok && result.body.prompt ) {
+				promptOut.value = result.body.prompt;
+				copyBtn.disabled = false;
+				var ignored = result.body.ignored_lines ? result.body.ignored_lines.length : 0;
+				say( '\u4e8b\u5b9e\u5361\u5df2\u4fdd\u5b58\uff0c\u63d0\u793a\u8bcd\u5df2\u751f\u6210' + ( ignored ? '\uff08\u5ffd\u7565\u4e86 ' + ignored + ' \u884c\uff09' : '' ) + '\u3002', 'ok' );
+				return;
+			}
+			var lines = result.body.errors && result.body.errors.length ? result.body.errors : [ errorMessage( result ) ];
+			say( lines.join( '\n' ), 'error' );
+		} ).catch( function ( error ) {
+			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
+		} );
+	} );
+
+	copyBtn.addEventListener( 'click', function () {
+		copyTextarea( promptOut );
 	} );
 
 	parseBtn.addEventListener( 'click', function () {

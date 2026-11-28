@@ -18,6 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 function opd_headless_get_fields() {
 	return array(
 		/* ------------------------- A. 产品事实卡 ------------------------- */
+		'opd_facts_block'     => array(
+			'label'     => '事实卡（8 行，标签: 值）',
+			'group'     => 'facts',
+			'type'      => 'string',
+			'control'   => 'textarea',
+			'multiline' => true,
+			'hint'      => '固定格式，由「转化为详情页提示词」自动解析保存',
+		),
 		'opd_cn_name'         => array(
 			'label'   => '中文名',
 			'group'   => 'facts',

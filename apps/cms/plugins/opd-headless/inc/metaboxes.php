@@ -70,6 +70,11 @@ function opd_headless_render_metabox( $post, $metabox ) {
 
 	wp_nonce_field( 'opd_headless_save', 'opd_headless_nonce' );
 
+	if ( 'facts' === $group ) {
+		opd_headless_render_facts_metabox( $post );
+		return;
+	}
+
 	if ( 'ai' === $group ) {
 		opd_headless_render_ai_metabox();
 		return;
@@ -164,21 +169,40 @@ function opd_headless_render_field( $key, $def, $value ) {
 	echo '</div>';
 }
 
+/** One monospace fact-card textarea; legacy products fall back to their 8 fields. */
+function opd_headless_render_facts_metabox( $post ) {
+	$block = opd_pc_facts_block_for( $post->ID );
+	echo '<div class="opd-field">';
+	echo '<label class="opd-label" for="opd-field-opd_facts_block">' . esc_html__( '事实卡（8 行，标签: 值）', 'opd-headless' ) . '</label>';
+	echo '<span class="opd-hint">' . esc_html__( '固定格式，顺序固定；「转化为详情页提示词」会自动解析并逐字段保存。', 'opd-headless' ) . '</span>';
+	echo '<textarea id="opd-field-opd_facts_block" name="opd_fields[opd_facts_block]" rows="10" class="large-text opd-facts-block">' . esc_textarea( $block ) . '</textarea>';
+	echo '</div>';
+}
+
 /** AI prompt / parse / apply panel. All interaction lives in assets/admin.js. */
 function opd_headless_render_ai_metabox() {
 	echo '<div class="opd-ai" id="opd-ai">';
 
 	echo '<div class="opd-ai-block">';
-	echo '<p class="opd-ai-note">' . esc_html__( '① 事实卡保存后点这。生成提示词后复制，去网页版 AI 粘贴，AI 会返回一个 JSON。', 'opd-headless' ) . '</p>';
+	echo '<p class="opd-ai-note">' . esc_html__( '① 生成事实卡提示词：复制后和产品照片、一句话描述一起发给网页版 AI。', 'opd-headless' ) . '</p>';
 	echo '<p class="opd-ai-actions">';
-	echo '<button type="button" class="button opd-ai-prompt">' . esc_html__( '生成提示词', 'opd-headless' ) . '</button> ';
-	echo '<button type="button" class="button opd-ai-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
+	echo '<button type="button" class="button opd-ai-facts-prompt">' . esc_html__( '生成事实卡提示词', 'opd-headless' ) . '</button> ';
+	echo '<button type="button" class="button opd-ai-facts-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
 	echo '</p>';
-	echo '<textarea class="large-text opd-ai-prompt-output" rows="12" readonly aria-label="' . esc_attr__( '生成的提示词', 'opd-headless' ) . '"></textarea>';
+	echo '<textarea class="large-text opd-ai-facts-prompt-output" rows="10" readonly aria-label="' . esc_attr__( '事实卡提示词', 'opd-headless' ) . '"></textarea>';
 	echo '</div>';
 
 	echo '<div class="opd-ai-block">';
-	echo '<label class="opd-label" for="opd-ai-raw">' . esc_html__( '② 粘贴 AI 返回的 JSON', 'opd-headless' ) . '</label>';
+	echo '<p class="opd-ai-note">' . esc_html__( '② 事实卡 → 详情页提示词：先自动保存事实卡，再生成完整提示词。', 'opd-headless' ) . '</p>';
+	echo '<p class="opd-ai-actions">';
+	echo '<button type="button" class="button opd-ai-convert">' . esc_html__( '转化为详情页提示词', 'opd-headless' ) . '</button> ';
+	echo '<button type="button" class="button opd-ai-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
+	echo '</p>';
+	echo '<textarea class="large-text opd-ai-prompt-output" rows="12" readonly aria-label="' . esc_attr__( '详情页提示词', 'opd-headless' ) . '"></textarea>';
+	echo '</div>';
+
+	echo '<div class="opd-ai-block">';
+	echo '<label class="opd-label" for="opd-ai-raw">' . esc_html__( '③ 粘贴 AI 返回的 JSON', 'opd-headless' ) . '</label>';
 	echo '<textarea id="opd-ai-raw" class="large-text opd-ai-raw" rows="8"></textarea>';
 	echo '<p class="opd-ai-actions"><button type="button" class="button opd-ai-parse">' . esc_html__( '解析', 'opd-headless' ) . '</button></p>';
 	echo '<div class="opd-ai-preview" hidden>';
@@ -302,6 +326,18 @@ function opd_headless_save_fields( $post_id ) {
 		}
 
 		update_post_meta( $post_id, $key, opd_headless_sanitize_field( $key, $value ) );
+	}
+
+	// Keep the 8 fact fields in sync when the single textarea was edited and
+	// the post was saved with Update. The dedicated /facts endpoint does the
+	// same parse + save when the user clicks "转化为详情页提示词".
+	if ( 'product' === get_post_type( $post_id ) && array_key_exists( 'opd_facts_block', $submitted ) ) {
+		$parsed = opd_pc_parse_facts_block( $submitted['opd_facts_block'] );
+		if ( $parsed['ok'] ) {
+			foreach ( $parsed['fields'] as $key => $value ) {
+				update_post_meta( $post_id, $key, $value );
+			}
+		}
 	}
 }
 

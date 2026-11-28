@@ -16,16 +16,50 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Prompt generation
  * ---------------------------------------------------------------------- */
 
-/** Fact-card meta keys with their Chinese labels, reused from the registry. */
+/**
+ * The fixed 8-line fact card: meta key => canonical Chinese label.
+ * This is the single source of truth for parsing, rendering and saving.
+ */
 function opd_pc_fact_fields() {
-	$fields = opd_headless_get_fields();
-	$out    = array();
-	foreach ( $fields as $key => $def ) {
-		if ( 'facts' === $def['group'] ) {
-			$out[ $key ] = $def['label'];
-		}
+	return array(
+		'opd_cn_name'        => '中文名',
+		'opd_keywords'       => '英文关键词',
+		'opd_buyer'          => '卖给谁',
+		'opd_look'           => '长什么样',
+		'opd_put_inside'     => '放什么',
+		'opd_special'        => '特别的地方',
+		'opd_differentiator' => '和同类最不一样的一点',
+		'opd_objection'      => '客户最常问的一句原话',
+	);
+}
+
+/** Labels that must be present and non-empty when parsing a fact card. */
+function opd_pc_required_fact_labels() {
+	return array( '中文名', '英文关键词', '卖给谁', '长什么样', '放什么' );
+}
+
+/** Build the canonical 8-line block from a key => value array. */
+function opd_pc_build_facts_block( $values ) {
+	$lines = array();
+	foreach ( opd_pc_fact_fields() as $key => $label ) {
+		$value         = is_array( $values ) && isset( $values[ $key ] ) ? trim( (string) $values[ $key ] ) : '';
+		$lines[]       = $label . ': ' . $value;
 	}
-	return $out;
+	return implode( "\n", $lines );
+}
+
+/** Saved block wins; old products fall back to their 8 stored fields. */
+function opd_pc_facts_block_for( $post_id ) {
+	$block = trim( (string) get_post_meta( $post_id, 'opd_facts_block', true ) );
+	if ( '' !== $block ) {
+		return $block;
+	}
+
+	$values = array();
+	foreach ( opd_pc_fact_fields() as $key => $label ) {
+		$values[ $key ] = get_post_meta( $post_id, $key, true );
+	}
+	return opd_pc_build_facts_block( $values );
 }
 
 function opd_pc_char_len( $text ) {
@@ -38,16 +72,9 @@ function opd_pc_word_array( $text ) {
 	return '' === $text ? array() : preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
 }
 
-/** -[facts]: one labelled line per non-empty saved fact-card field. */
+/** -[facts]: the fact-card block verbatim (saved block, or legacy fallback). */
 function opd_pc_render_facts( $post_id ) {
-	$lines = array();
-	foreach ( opd_pc_fact_fields() as $key => $label ) {
-		$value = trim( (string) get_post_meta( $post_id, $key, true ) );
-		if ( '' !== $value ) {
-			$lines[] = '- ' . $label . ': ' . $value;
-		}
-	}
-	return $lines ? implode( "\n", $lines ) : '(事实卡为空：请先保存事实卡)';
+	return opd_pc_facts_block_for( $post_id );
 }
 
 /** -[images]: exact filenames plus their current alt text. */
@@ -189,6 +216,121 @@ function opd_pc_generate_prompt( $post_id ) {
 			'{{schema}}'     => opd_pc_schema_text(),
 		)
 	);
+}
+
+/* -------------------------------------------------------------------------
+ * Fact card: static prompt, tolerant parsing and save
+ * ---------------------------------------------------------------------- */
+
+/** The static prompt that tells the web AI how to write a fact card. */
+function opd_pc_facts_prompt_text() {
+	$text = file_get_contents( OPD_HEADLESS_DIR . 'templates/product-facts-prompt.md' );
+	if ( false === $text ) {
+		return new WP_Error( 'opd_pc_no_facts_template', __( '事实卡提示词模板缺失。', 'opd-headless' ), array( 'status' => 500 ) );
+	}
+	return $text;
+}
+
+/**
+ * Parse the 8-line fact card. Tolerates ``` fences, `- ` / `* ` / `**`
+ * prefixes, full-width colons and blank lines. Unknown lines are collected
+ * for the UI instead of failing the request.
+ *
+ * @return array{ok:bool,fields:array,ignored_lines:array,errors:array}
+ */
+function opd_pc_parse_facts_block( $block ) {
+	$text = is_string( $block ) ? $block : '';
+	$text = preg_replace( '/^\s*```(?:text|txt|md)?\s*/i', '', $text );
+	$text = preg_replace( '/\s*```\s*$/', '', $text );
+
+	$values  = array_fill_keys( array_keys( opd_pc_fact_fields() ), '' );
+	$ignored = array();
+
+	$lines = preg_split( '/\r\n|\r|\n/u', $text );
+	foreach ( $lines as $line ) {
+		$line = trim( $line );
+		if ( '' === $line ) {
+			continue;
+		}
+		$clean = trim( preg_replace( '/^\s*(?:[-*]\s+|\*{2}\s*)/u', '', $line ) );
+		$clean = str_replace( '：', ':', $clean );
+
+		if ( false === strpos( $clean, ':' ) ) {
+			$ignored[] = $line;
+			continue;
+		}
+		list( $label, $value ) = explode( ':', $clean, 2 );
+		$label = trim( $label );
+		$value = trim( $value );
+
+		$found = false;
+		foreach ( opd_pc_fact_fields() as $key => $canonical ) {
+			if ( $canonical === $label ) {
+				$values[ $key ] = $value;
+				$found          = true;
+				break;
+			}
+		}
+		if ( ! $found ) {
+			$ignored[] = $line;
+		}
+	}
+
+	$errors = array();
+	foreach ( opd_pc_required_fact_labels() as $required ) {
+		foreach ( opd_pc_fact_fields() as $key => $canonical ) {
+			if ( $canonical === $required && '' === $values[ $key ] ) {
+				$errors[] = '缺少必填标签或值为空：' . $required;
+				break;
+			}
+		}
+	}
+
+	return array(
+		'ok'            => empty( $errors ),
+		'fields'        => $values,
+		'ignored_lines' => $ignored,
+		'errors'        => $errors,
+	);
+}
+
+/**
+ * Parse, validate, save both representations of the fact card, then generate
+ * the full detail-page prompt from the just-saved block.
+ *
+ * @return array Result with `status` (200 / 400 / 409).
+ */
+function opd_pc_save_facts( $post_id, $block ) {
+	$post_id = (int) $post_id;
+	$parsed  = opd_pc_parse_facts_block( $block );
+	$result  = array(
+		'ok'            => false,
+		'fields'        => $parsed['fields'],
+		'ignored_lines' => $parsed['ignored_lines'],
+		'errors'        => $parsed['errors'],
+		'status'        => 400,
+	);
+
+	if ( ! empty( $parsed['errors'] ) ) {
+		return $result; // nothing written
+	}
+
+	update_post_meta( $post_id, 'opd_facts_block', trim( (string) $block ) );
+	foreach ( $parsed['fields'] as $key => $value ) {
+		update_post_meta( $post_id, $key, $value );
+	}
+
+	$prompt = opd_pc_generate_prompt( $post_id );
+	if ( is_wp_error( $prompt ) ) {
+		$result['errors'] = array( $prompt->get_error_message() );
+		return $result;
+	}
+
+	$result['ok']     = true;
+	$result['facts']  = $parsed['fields'];
+	$result['prompt'] = $prompt;
+	$result['status'] = 200;
+	return $result;
 }
 
 /* -------------------------------------------------------------------------
@@ -359,10 +501,7 @@ function opd_pc_normalize_number_token( $token ) {
 
 /** Numbers allowed by the fact card plus the fixed site facts. */
 function opd_pc_source_numbers( $post_id ) {
-	$text = '';
-	foreach ( opd_pc_fact_fields() as $key => $label ) {
-		$text .= "\n" . (string) get_post_meta( $post_id, $key, true );
-	}
+	$text = "\n" . opd_pc_facts_block_for( $post_id );
 	$text .= "\n" . OPD_PC_SITE_FACTS;
 	return opd_pc_extract_numbers( $text );
 }
@@ -683,6 +822,33 @@ function opd_pc_register_routes() {
 			'required' => true,
 		),
 	);
+	$block_arg = array(
+		'block' => array(
+			'required' => true,
+		),
+	);
+
+	register_rest_route(
+		'opd/v1',
+		'/product-copy/facts-prompt',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_facts_prompt',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => $post_id_arg,
+		)
+	);
+
+	register_rest_route(
+		'opd/v1',
+		'/product-copy/facts',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'opd_pc_route_facts',
+			'permission_callback' => 'opd_pc_permission',
+			'args'                => array_merge( $post_id_arg, $block_arg ),
+		)
+	);
 
 	register_rest_route(
 		'opd/v1',
@@ -725,6 +891,24 @@ function opd_pc_register_routes() {
 			),
 		)
 	);
+}
+
+function opd_pc_route_facts_prompt( $request ) {
+	$prompt = opd_pc_facts_prompt_text();
+	if ( is_wp_error( $prompt ) ) {
+		return $prompt;
+	}
+	return rest_ensure_response( array( 'prompt' => $prompt ) );
+}
+
+function opd_pc_route_facts( $request ) {
+	$result = opd_pc_save_facts(
+		(int) $request->get_param( 'post_id' ),
+		(string) wp_unslash( $request->get_param( 'block' ) )
+	);
+	$status = $result['status'];
+	unset( $result['status'] );
+	return new WP_REST_Response( $result, $status );
 }
 
 function opd_pc_route_prompt( $request ) {

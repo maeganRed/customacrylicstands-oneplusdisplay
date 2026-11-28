@@ -175,11 +175,17 @@
 	margin: 8px 0;
 }
 
+.opd-facts-block,
+.opd-ai-facts-prompt-output,
 .opd-ai-prompt-output,
 .opd-ai-raw {
 	width: 100%;
 	font-family: Consolas, Monaco, monospace;
 	font-size: 12px;
+}
+
+.opd-facts-block {
+	line-height: 1.6;
 }
 
 .opd-ai-preview {
@@ -258,6 +264,7 @@
 .opd-ai-status {
 	min-height: 18px;
 	font-size: 12px;
+	white-space: pre-line;
 }
 
 .opd-ai-msg-ok {
