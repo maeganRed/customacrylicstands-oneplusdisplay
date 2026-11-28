@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { inquiryForm, quantitySelect, quoteDialog } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
+import FilePicker from "./FilePicker";
 
 interface InquiryFormProps {
   /** Prefix for every DOM id, so two instances never collide on one page. */
@@ -26,6 +27,10 @@ export default function InquiryForm({
 }: InquiryFormProps) {
   const [qtyTier, setQtyTier] = useState("");
   const [qtyError, setQtyError] = useState(false);
+  /** Names only: the picked files stay in the browser, so the draft lists them */
+  const [fileNames, setFileNames] = useState<string[]>([]);
+  /** Incremented after a submit so FilePicker wipes its selection */
+  const [pickerReset, setPickerReset] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
 
   /* Flag + dial-code selector on the phone field. initTelInput overwrites the
@@ -59,13 +64,7 @@ export default function InquiryForm({
     }
 
     /** Drawing names are listed in the email; the files themselves are attached later */
-    const filesInput = event.currentTarget.elements.namedItem("files");
-    const files =
-      filesInput instanceof HTMLInputElement && filesInput.files
-        ? Array.from(filesInput.files)
-            .map((file) => file.name)
-            .join(", ")
-        : "";
+    const files = fileNames.join(", ");
 
     const body = [
       `Name: ${value("name")}`,
@@ -88,6 +87,8 @@ export default function InquiryForm({
       subject,
     )}&body=${encodeURIComponent(body)}`;
 
+    setFileNames([]);
+    setPickerReset((token) => token + 1);
     onSubmitted?.();
   };
 
@@ -231,19 +232,16 @@ export default function InquiryForm({
       </div>
 
       <div>
-        <label className="form-label" htmlFor={fieldId("files")}>
+        <p className="form-label">
           {inquiryForm.uploadLabel}{" "}
           <span className="font-normal text-gray-400">
             ({inquiryForm.uploadNote})
           </span>
-        </label>
-        <input
-          className="form-input file:mr-3 file:rounded-xs file:border-0 file:bg-gray-100 file:px-3 file:py-1.5 file:text-sm file:font-medium"
-          id={fieldId("files")}
-          name="files"
-          type="file"
-          accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.psd,.dwg,.dxf,.step,.stp"
-        />
+        </p>
+        <FilePicker onChange={setFileNames} resetToken={pickerReset} />
+        <p className="mt-1.5 text-[13px] leading-relaxed text-gray-500">
+          {inquiryForm.uploadHint}
+        </p>
       </div>
 
       <p className="text-left text-sm leading-relaxed text-gray-500">
