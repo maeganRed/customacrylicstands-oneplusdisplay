@@ -53,6 +53,7 @@ Pick exactly ONE `category` (industry) and ONE `product_category` (display struc
    - Making `h1`, `post_title`, and `description` sentence 1 near-duplicates.
    - Using an overly generic `slug` when visible structure or target items can differentiate it.
 7. Highlights stay short: each `highlights` entry is 2–4 words (never more than 6), a short label rather than a sentence.
+8. Feature titles stay tight: each `features[].title` is 2–4 words (never more than 4), a short label that names the structural trait — not a sentence.
 
 # Specs Table Rule (Strictly 10 Rows, Exact Order)
 Output `specs` with exactly these 10 labels in this exact order. Copy shared site values directly from `{{site_facts}}` without rewording shared numbers/terms; populate product-specific rows from `{{facts}}`:
@@ -73,7 +74,7 @@ Output `specs` with exactly these 10 labels in this exact order. Copy shared sit
 - `meta_description` 120–165 characters (about 150 is ideal).
 - `description` 40–120 words.
 - `highlights` exactly 4 entries, each 2–4 words and short.
-- `features` exactly 4 groups, `faqs` 5–6 items.
+- `features` exactly 4 groups, each `title` 2–4 words (never more than 4) and each `description` 1–2 sentences.
 Follow `{{schema}}` for the rest.
 
 # Output Format

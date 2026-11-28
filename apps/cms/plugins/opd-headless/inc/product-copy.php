@@ -1008,6 +1008,13 @@ function opd_pc_parse( $post_id, $raw ) {
 	if ( 4 !== $features ) {
 		$errors[] = 'features 数量 ' . $features . '，必须正好 4 条';
 	}
+	foreach ( $fields['features'] as $index => $feature ) {
+		$title = $feature['title'];
+		$words = count( opd_pc_word_array( $title ) );
+		if ( $words > 4 ) {
+			$errors[] = 'features[' . $index . '].title 长度 ' . $words . ' 词，最多 4 词：' . $title;
+		}
+	}
 	$specs = count( $fields['specs'] );
 	if ( 10 !== $specs ) {
 		$errors[] = 'specs 应为 10 条';
