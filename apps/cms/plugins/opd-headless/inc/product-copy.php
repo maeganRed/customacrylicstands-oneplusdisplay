@@ -587,12 +587,12 @@ function opd_pc_parse( $post_id, $raw ) {
 		$errors[] = 'meta_title 长度 ' . $meta_title_len . ' 字符，不应超过 60 字符';
 	}
 	$meta_desc_len = opd_pc_char_len( $fields['meta_description'] );
-	if ( '' !== $fields['meta_description'] && ( $meta_desc_len < 140 || $meta_desc_len > 155 ) ) {
-		$errors[] = 'meta_description 长度 ' . $meta_desc_len . ' 字符，应为 140–155 字符';
+	if ( '' !== $fields['meta_description'] && ( $meta_desc_len < 120 || $meta_desc_len > 165 ) ) {
+		$errors[] = 'meta_description 长度 ' . $meta_desc_len . ' 字符，应为 120–165 字符';
 	}
 	$desc_words = count( opd_pc_word_array( $fields['description'] ) );
-	if ( '' !== $fields['description'] && ( $desc_words < 45 || $desc_words > 80 ) ) {
-		$errors[] = 'description 长度 ' . $desc_words . ' 词，应为 45–80 词';
+	if ( '' !== $fields['description'] && ( $desc_words < 40 || $desc_words > 120 ) ) {
+		$errors[] = 'description 长度 ' . $desc_words . ' 词，应为 40–120 词';
 	}
 
 	// Counts.
@@ -602,8 +602,8 @@ function opd_pc_parse( $post_id, $raw ) {
 	}
 	foreach ( $fields['highlights'] as $index => $highlight ) {
 		$words = count( opd_pc_word_array( $highlight ) );
-		if ( $words < 2 || $words > 4 ) {
-			$errors[] = 'highlights[' . $index . '] 长度 ' . $words . ' 词，应为 2–4 词';
+		if ( $words < 1 || $words > 6 ) {
+			$errors[] = 'highlights[' . $index . '] 长度 ' . $words . ' 词，应为 1–6 词';
 		}
 	}
 	$features = count( $fields['features'] );
@@ -799,8 +799,8 @@ function opd_pc_preview_fields() {
 		array( 'key' => 'slug', 'label' => 'URL 别名', 'mode' => 'chars', 'min' => 1, 'max' => 60 ),
 		array( 'key' => 'h1', 'label' => 'H1 标题', 'mode' => 'chars', 'min' => 60, 'max' => 90 ),
 		array( 'key' => 'meta_title', 'label' => 'Meta title', 'mode' => 'chars', 'min' => 0, 'max' => 60 ),
-		array( 'key' => 'meta_description', 'label' => 'Meta description', 'mode' => 'chars', 'min' => 140, 'max' => 155 ),
-		array( 'key' => 'description', 'label' => '页面描述', 'mode' => 'words', 'min' => 45, 'max' => 80 ),
+		array( 'key' => 'meta_description', 'label' => 'Meta description', 'mode' => 'chars', 'min' => 120, 'max' => 165 ),
+		array( 'key' => 'description', 'label' => '页面描述', 'mode' => 'words', 'min' => 40, 'max' => 120 ),
 		array( 'key' => 'highlights', 'label' => '亮点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
 		array( 'key' => 'features', 'label' => '特点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
 		array( 'key' => 'specs', 'label' => '规格', 'mode' => 'items', 'min' => 3, 'max' => 10 ),

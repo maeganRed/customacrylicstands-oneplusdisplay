@@ -38,6 +38,8 @@ Write one `image_alts` entry for each filename below, using the exact filename. 
 3. 美式拼写：color / center / meter / aluminum。
 4. 产品关键词（事实卡里的 `opd_keywords`）必须出现在四个地方：H1、description 的第一句、至少一个 feature 标题、两条 FAQ 的答案里。关键词按原文写，不要改写同义词。
 5. 产品词 : 服务词 ≈ 6:4。大部分文字描述产品本身，其余描述我们怎么制造、打样和交付。不要通篇讲工厂。
+5.1 长度目标（务必落在范围内）：meta_description 120–165 字符（约 150 字符最佳）、description 40–120 词、highlights 每条 1–6 词。其它字段按 {{schema}} 示例的长度写。
+   Length targets: meta_description 120–165 characters (about 150 is ideal), description 40–120 words, each highlight 1–6 words.
 6. 不写数量废话，例如「6 种证书」「六步流程」「多种选择」。证书只按固定事实里已核实的清单表述。
 7. 不写现货、库存或贴牌口吻。我们是 100% 全量定制：不卖空白展架，不在现成展架上贴 logo。禁用 in stock / ready stock / private label 一类说法。
 8. 印刷口径：按展架结构给每个印刷面出刀模模板，客户的美术团队在模板上放品牌图案。客户没有设计能力时，可由我们代做平面设计。印色对 Pantone。
