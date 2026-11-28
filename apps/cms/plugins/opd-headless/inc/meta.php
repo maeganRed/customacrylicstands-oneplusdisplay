@@ -136,7 +136,7 @@ function opd_headless_get_fields() {
 			'max'         => 4,
 		),
 		'opd_specs'           => array(
-			'label'       => '规格 specs（最多 10 组）',
+			'label'       => '规格 specs（10 行）',
 			'group'       => 'copy',
 			'type'        => 'array',
 			'control'     => 'repeatable',
@@ -145,6 +145,7 @@ function opd_headless_get_fields() {
 				'label' => array( 'label' => 'Label', 'control' => 'text' ),
 				'value' => array( 'label' => 'Value', 'control' => 'text' ),
 			),
+			'min'         => 10,
 			'max'         => 10,
 		),
 		'opd_spec_note'       => array(

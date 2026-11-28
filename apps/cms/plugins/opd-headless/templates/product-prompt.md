@@ -43,6 +43,19 @@ industry = 这个展架卖给哪个行业。product_category = 这个展架属�
 5. 产品词 : 服务词 ≈ 6:4。大部分文字描述产品本身，其余描述我们怎么制造、打样和交付。不要通篇讲工厂。
 5.1 长度目标（务必落在范围内）：meta_description 120–165 字符（约 150 字符最佳）、description 40–120 词、highlights 每条 1–6 词。其它字段按 {{schema}} 示例的长度写。
    Length targets: meta_description 120–165 characters (about 150 is ideal), description 40–120 words, each highlight 1–6 words.
+5.2 specs 必须正好 10 行，按下面顺序与口径填。全站共用值照抄站点固定事实，只有这个产品特有的行才改值：
+   1 Material
+   2 Thickness
+   3 Finish
+   4 Print
+   5 Hardware
+   6 MOQ
+   7 Sample
+   8 Bulk lead time
+   9 Packaging
+   10 Shipping terms
+
+   共用值（MOQ 100 sets、48H sample、12–15 days、FOB/CIF/DDP、flat-pack 90%+ 柜容）不要改写，直接按站点固定事实写；产品特有值（材质、厚度、工艺、印刷、五金、包装细节）才从事实卡取。Neither skip nor reorder a row. specs must contain exactly these 10 rows in this order.
 6. 不写数量废话，例如「6 种证书」「六步流程」「多种选择」。证书只按固定事实里已核实的清单表述。
 7. 不写现货、库存或贴牌口吻。我们是 100% 全量定制：不卖空白展架，不在现成展架上贴 logo。禁用 in stock / ready stock / private label 一类说法。
 8. 印刷口径：按展架结构给每个印刷面出刀模模板，客户的美术团队在模板上放品牌图案。客户没有设计能力时，可由我们代做平面设计。印色对 Pantone。

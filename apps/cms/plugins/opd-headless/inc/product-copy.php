@@ -179,9 +179,15 @@ JSON 字段契约（字段名固定，不可增删改名）：
   ],
   "specs": [
     {"label": "Material", "value": "Cast acrylic and PVC foam board"},
+    {"label": "Thickness", "value": "5 mm sides, 4 mm shelves"},
+    {"label": "Finish", "value": "Diamond-polished edges, black or clear panels"},
     {"label": "Print", "value": "Die-line per printed panel, Pantone match"},
+    {"label": "Hardware", "value": "Keyed cam lock, hinge and non-marking feet"},
     {"label": "MOQ", "value": "100 sets per design"},
-    {"label": "Lead time", "value": "24H solution, 48H sample, 12–15 days bulk"}
+    {"label": "Sample", "value": "24H solution, 48H sample; fee ~US$100, refunded at 100 sets"},
+    {"label": "Bulk lead time", "value": "12–15 days after sample approval"},
+    {"label": "Packaging", "value": "Flat-pack for 90%+ container load; pre-assembled options"},
+    {"label": "Shipping terms", "value": "FOB, CIF or DDP"}
   ],
   "spec_note": "Tolerance ±1 mm. Print colors match Pantone.",
   "faqs": [
@@ -631,8 +637,8 @@ function opd_pc_parse( $post_id, $raw ) {
 		$errors[] = 'features 数量 ' . $features . '，必须正好 4 条';
 	}
 	$specs = count( $fields['specs'] );
-	if ( $specs < 3 || $specs > 10 ) {
-		$errors[] = 'specs 数量 ' . $specs . '，应为 3–10 条';
+	if ( 10 !== $specs ) {
+		$errors[] = 'specs 应为 10 条';
 	}
 	$faqs = count( $fields['faqs'] );
 	if ( $faqs < 5 || $faqs > 6 ) {
@@ -852,7 +858,7 @@ function opd_pc_preview_fields() {
 		array( 'key' => 'description', 'label' => '页面描述', 'mode' => 'words', 'min' => 40, 'max' => 120 ),
 		array( 'key' => 'highlights', 'label' => '亮点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
 		array( 'key' => 'features', 'label' => '特点', 'mode' => 'items', 'min' => 4, 'max' => 4 ),
-		array( 'key' => 'specs', 'label' => '规格', 'mode' => 'items', 'min' => 3, 'max' => 10 ),
+		array( 'key' => 'specs', 'label' => '规格', 'mode' => 'items', 'min' => 10, 'max' => 10 ),
 		array( 'key' => 'spec_note', 'label' => '规格备注', 'mode' => 'chars', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'faqs', 'label' => 'FAQ', 'mode' => 'items', 'min' => 5, 'max' => 6 ),
 		array( 'key' => 'category', 'label' => '行业分类 industry', 'mode' => 'text', 'min' => 0, 'max' => 0 ),

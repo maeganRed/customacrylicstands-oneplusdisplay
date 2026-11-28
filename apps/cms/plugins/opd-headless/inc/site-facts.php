@@ -23,6 +23,8 @@ define(
 			'Factory: 23,000 m² in Dongguan, ~150 staff, since 2013',
 			'Certifications: only BSCI, ISO 9001, FSC, SEDEX, Disney, Universal (no other marks)',
 			'Print: die-line template per printed panel; client artwork or our design service; Pantone match',
+			'Packing: flat-pack for 90%+ container load; pre-assembled or pre-filled options',
+			'Shipping: FOB, CIF or DDP',
 			'Custom only: 100% custom, no stock items, no logo-on-blank framing',
 		)
 	)
