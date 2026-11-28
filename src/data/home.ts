@@ -70,10 +70,9 @@ export const homeFacts = {
  */
 export const homeCertifications = {
   eyebrow: "CERTIFICATIONS & COMPLIANCE",
-  title:
-    "**Retail-Ready Compliance.** Pass Store Audits and Customs Without Delay.",
+  title: "Retail-Ready **Certifications & Compliance**",
   subtitle:
-    "Selling into major retail chains requires strict paperwork. Our displays meet international safety, material, and ethical factory standards—and we send audit-ready certificates right with your quote so your launch stays on track.",
+    "Pass store audits and customs without delay. Our displays meet international safety, material, and ethical factory standards, with audit-ready certificates sent right with your quote.",
 };
 
 /**
@@ -141,10 +140,9 @@ export const homeBrandLogos: BrandLogo[] = [
 export const homeSections = {
   /** 02 — design, prototyping, production and shipping as four capability cards */
   customization: {
-    title:
-      "**Concept Design, Prototyping, Production & Shipping** — All Under One Roof",
+    title: "**Design, Sampling & Production** Under One Roof",
     subtitle:
-      "No middlemen and no outsourced workshops. Every stage of your display project—from initial concept to global delivery—is managed directly by our team.",
+      "Complete custom acrylic display solutions with no middlemen. Our Dongguan factory manages concept design, 2-day prototyping, bulk production, and export shipping in-house.",
     cta: {
       label: "Start Your Custom Display Project",
       href: "/contact/",
@@ -162,9 +160,9 @@ export const homeSections = {
   },
   /** 03b — the eight retail sectors we build for */
   industries: {
-    title: "**Retail Sectors We Serve**: Engineered for How Your Products Sell",
+    title: "**Retail Sectors** We Serve",
     subtitle:
-      "We build custom displays tailored to the shelf rules, weight loads, and shopper habits of eight core retail industries.",
+      "We build custom acrylic and PVC display solutions tailored to the shelf rules, weight loads, and shopper habits of eight core retail industries.",
   },
   /** 04 — the featured builds */
   products: {
@@ -193,9 +191,9 @@ export const homeSections = {
   },
   /** 07 — customer programmes */
   cases: {
-    title: "**Displays Engineered to Lift Sales**: Real B2B Case Studies",
+    title: "Real B2B **Case Studies**",
     subtitle:
-      "1,200 floor stands for a US electronics brand, 3,500 aisle units for a German drugstore chain, and 800 lockable cabinets for an Australian liquor group. Sales and visibility results are reported directly by our clients.",
+      "See how our custom acrylic and PVC display solutions perform in real retail rollouts—from US electronics brands and German drugstore chains to Australian liquor groups.",
     cta: { label: "Explore all case studies", href: "/case-studies/" },
   },
   /** 08 — customer feedback */
@@ -206,9 +204,9 @@ export const homeSections = {
   },
   /** 09 — industry insights */
   insights: {
-    title: "**Custom Display Buying Guides**: Materials, Freight & Store Durability",
+    title: "Custom Display **Buying Guides**",
     subtitle:
-      "Practical factory insights on material selection, order timelines, export packing, and building stands that survive weekly restocking.",
+      "Practical factory insights on material selection, export freight, order timelines, and building displays that survive weekly restocking.",
     cta: { label: "Display manufacturing guides", href: "/news/" },
   },
 };
@@ -358,10 +356,9 @@ export const videosPageCta = {
    18 — FAQ
    -------------------------------------------------------------------------- */
 
-export const homeFaqTitle =
-  "**Custom Display Stand Manufacturer** FAQ: MOQ, Samples, Pricing & Shipping";
+export const homeFaqTitle = "Common **Buyer Questions**";
 export const homeFaqSubtitle =
-  "Straight answers to the questions B2B buyers ask before placing a purchase order—from MOQ and shelf load to lead times and global delivery.";
+  "Straight answers from a direct custom acrylic display supplier on MOQ, 2-day samples, shelf load, pricing, and global shipping.";
 
 /**
  * Full home page FAQ, merged to fifteen items: overlapping design, material
@@ -479,10 +476,9 @@ export interface HomeDefinition {
 }
 
 export const homeDefinition: HomeDefinition = {
-  title:
-    "Factory-Direct **Custom Acrylic & PVC Foam Board Promotional Display Stands** for Retail Stores",
+  title: "Your Factory-Direct **Custom Acrylic Display Supplier**",
   paragraph:
-    "One Plus Display is a direct factory in Dongguan, China, manufacturing custom acrylic and PVC foam board promotional display stands for retail stores, global brands, and wholesalers. One team manages your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
+    "One Plus Display is a direct custom acrylic display supplier in Dongguan, China. We manufacture acrylic and PVC foam board promotional displays for retail stores, brands, and wholesalers. One team handles your 3D design, 2-day sampling, mass production, and FOB, CIF, or DDP delivery.",
   terms: "MOQ 100 sets per design · ±1 mm precision · Shipped FOB, CIF, or DDP",
   links: [
     { label: "Tour our factory", href: "/about-us/" },
@@ -510,7 +506,9 @@ export const homeTierThumbnails: GalleryImage[] = [...categories]
 
 export const homeOffer = {
   eyebrow: "ZERO-RISK ORDERING SINCE 2013",
-  title: "Your One-Stop Display Partner: From **Free 3D Design** to Warehouse Delivery",
+  title: "One-Stop **Custom Acrylic Display Solutions**",
+  subtitle:
+    "From free 24-hour 3D design and 2-day sampling to bulk production and global warehouse delivery.",
   items: [
     "Free 3D render within 24 hours, built to your exact product size and artwork",
     "Unlimited free drawing revisions until you sign off on every detail",

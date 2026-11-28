@@ -39,7 +39,7 @@ export interface ContactChecklist {
 export const contactPage = {
   hero: {
     title: "Request a Quote (RFQ)",
-    lead: "Tell us what you need — upload drawings if you have them, or just an idea. Our sales and engineering team will check feasibility and reply.",
+    lead: "Contact your direct custom acrylic display supplier for a free 24-hour 3D render, 2-day sample, and B2B wholesale quote starting at 100 sets.",
   },
 
   /** Note directly under the form card */

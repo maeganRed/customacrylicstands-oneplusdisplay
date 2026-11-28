@@ -31,7 +31,7 @@ export interface AboutProcessStep {
 export const aboutIntro = {
   eyebrow: "01 / Company profile",
   title: "13 Years of Custom Display Manufacturing",
-  lead: "One Plus Display is a custom display stand manufacturer in Dongguan, China. Since 2013 we have designed and built acrylic cases, PVC foam board floor units and printed board displays for retail brands, wholesalers and distributors.",
+  lead: "One Plus Display is a direct custom acrylic display supplier in Dongguan, China. Since 2013, we have built custom acrylic display solutions, PVC foam board floor units, and printed board displays for retail brands, wholesalers, and distributors.",
   paragraphs: [
     "The company started in 2013 with printed paperboard displays and grew into acrylic and PVC foam board as retail programmes asked for more. Those two materials carry most of the work today. Acrylic is laser-cut, heat-bent, diamond-polished and bonded in our own acrylic shop; PVC foam board is UV printed, laminated and cut on its own line. Board is still part of the offer whenever a market or a budget calls for it.",
     "Production runs from a 23,000 m² plant in Gaobu, Dongguan, with about 150 people, while sales and project management sit in Shenzhen. That split is deliberate: the contact you email is close to the buyer, and the engineer who answers the technical question stands on the floor that builds the stand. Design, 3D rendering, sampling, printing, cutting, polishing, assembly, inspection and export packing all happen on the same site.",

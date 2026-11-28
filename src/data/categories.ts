@@ -292,10 +292,10 @@ export const categories: Category[] = [
     seoTitle:
       "Custom Acrylic Display Stands Manufacturer | Laser-Cut & Polished | One Plus Display",
     seoDescription:
-      "Direct factory for custom acrylic display stands in Dongguan, China. Laser cutting, CNC, heat bending, diamond polishing, UV printing. MOQ 100 sets, 2-day sample.",
+      "Factory-direct custom acrylic display supplier in Dongguan, China. Turnkey custom acrylic display solutions with laser cutting, diamond polishing, UV printing, and MOQ 100 sets.",
     h1: "Custom Acrylic Display Stands",
     intro:
-      "One Plus Display manufactures custom acrylic display stands in-house at our 23,000 m² Dongguan factory using laser cutting, CNC machining, heat bending, diamond polishing, solvent bonding, and direct UV flatbed printing. Choose crystal-clear, frosted, black, white, or color-matched acrylic—engineered to ±1 mm tolerance from 100 sets per design.",
+      "As a direct custom acrylic display supplier in Dongguan, One Plus Display builds complete custom acrylic display solutions inside our 23,000 m² plant. We handle laser cutting, CNC routing, heat bending, diamond polishing, solvent bonding, and UV printing in-house to ±1 mm tolerance, starting at 100 sets per design.",
     specs: [
       "In-house acrylic shop: Every cut, bend, polish, and glue seam happens on our own floor for consistent optical clarity across bulk runs.",
       "Custom branding: Direct UV flatbed printing, silk-screen printing, or raised laser-cut acrylic logos aligned to your die-line template.",
