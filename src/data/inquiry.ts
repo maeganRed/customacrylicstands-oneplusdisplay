@@ -20,7 +20,7 @@ export const inquiryForm = {
   countryHint: "Los Angeles, US",
   requirementsHint: "e.g. 150 sets, printed header, DDP to Los Angeles",
   uploadLabel: "Upload drawings / reference images",
-  uploadNote: "Optional, up to 20 MB",
+  uploadNote: "≤ 20MB",
   submit: "Send Inquiry",
   /** Shown above the fields when a product card opened the dialog */
   productLabel: "Quoting:",
