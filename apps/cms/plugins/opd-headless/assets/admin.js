@@ -300,7 +300,6 @@
 	var applyBtn   = preview.querySelector( '.opd-ai-apply' );
 	var statusEl   = root.querySelector( '.opd-ai-status' );
 	var lastResult = null;
-	var warningsConfirmed = false;
 
 	function say( message, kind ) {
 		statusEl.textContent = message || '';
@@ -554,9 +553,8 @@
 		}
 		say( '\u6b63\u5728\u89e3\u6790\u2026', 'info' );
 		api( 'parse', { post_id: postId, raw: rawInput.value } ).then( function ( result ) {
-			lastResult = result.body;
-			warningsConfirmed = false;
-			applyBtn.textContent = '\u5e94\u7528\u5230\u5b57\u6bb5';
+		lastResult = result.body;
+		applyBtn.textContent = '\u5e94\u7528\u5230\u5b57\u6bb5';
 			renderPreview( result.body );
 			if ( result.status >= 200 && result.status < 300 ) {
 				say( '\u89e3\u6790\u5b8c\u6210\u3002', result.body.warnings && result.body.warnings.length ? 'info' : 'ok' );
@@ -572,33 +570,65 @@
 		if ( ! lastResult ) {
 			return;
 		}
-		var warningCount = lastResult.warnings ? lastResult.warnings.length : 0;
-		if ( warningCount && ! warningsConfirmed ) {
-			if ( ! window.confirm( '\u8fd8\u6709 ' + warningCount + ' \u6761\u8b66\u544a\uff0c\u786e\u8ba4\u7ee7\u7eed\uff1f' ) ) {
-				return;
-			}
-			warningsConfirmed = true;
-			applyBtn.textContent = '\u786e\u8ba4\u5e94\u7528\uff08\u542b ' + warningCount + ' \u6761\u8b66\u544a\uff09';
-			say( '\u5df2\u786e\u8ba4\u8b66\u544a\uff0c\u8bf7\u518d\u70b9\u4e00\u6b21\u3002', 'info' );
+		if ( lastResult.errors && lastResult.errors.length ) {
+			say( '\u89e3\u6790\u7ed3\u679c\u6709\u9519\u8bef\uff0c\u4e0d\u80fd\u5e94\u7528\u3002', 'error' );
 			return;
 		}
 
-		applyBtn.disabled = true;
-		say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
-		api( 'apply', {
-			post_id: getPostId(),
-			raw: rawInput.value,
-			confirm_warnings: warningsConfirmed
-		} ).then( function ( result ) {
-			if ( result.status === 200 && result.body.ok ) {
-				window.location.reload();
+		var warningCount = lastResult.warnings ? lastResult.warnings.length : 0;
+		var confirmWarnings = false;
+		if ( warningCount ) {
+			var lines = lastResult.warnings.slice( 0, 3 ).map( function ( warning, index ) {
+				return ( index + 1 ) + '. ' + warning;
+			} );
+			if ( warningCount > 3 ) {
+				lines.push( '\u8fd8\u6709 ' + ( warningCount - 3 ) + ' \u6761\u8b66\u544a' );
+			}
+			if ( ! window.confirm( '\u8fd8\u6709 ' + warningCount + ' \u6761\u8b66\u544a\uff0c\u786e\u8ba4\u7ee7\u7eed\uff1f\n\n' + lines.join( '\n' ) ) ) {
 				return;
 			}
-			applyBtn.disabled = false;
-			say( errorMessage( result ), 'error' );
-		} ).catch( function ( error ) {
-			applyBtn.disabled = false;
-			say( '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message, 'error' );
-		} );
+			confirmWarnings = true; // one click: confirm and apply immediately
+		}
+
+		var originalText = applyBtn.textContent;
+		function setBusy( busy ) {
+			applyBtn.disabled = busy;
+			applyBtn.textContent = busy ? '\u6b63\u5728\u5e94\u7528\u2026' : originalText;
+		}
+		function showFailure( body, message ) {
+			setBusy( false );
+			var errors = body && body.errors && body.errors.length ? body.errors : [ message ];
+			renderList( errorBox, '\u9519\u8bef', errors, 'opd-ai-errors' );
+			renderList( warnBox, '\u8b66\u544a', body ? body.warnings : [], 'opd-ai-warnings' );
+			preview.hidden = false;
+			say( message, 'error' );
+			if ( statusEl.scrollIntoView ) {
+				statusEl.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+			}
+		}
+		function send( confirm, retried ) {
+			setBusy( true );
+			say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
+			api( 'apply', {
+				post_id: getPostId(),
+				raw: rawInput.value,
+				confirm_warnings: confirm
+			} ).then( function ( result ) {
+				if ( result.status === 200 && result.body.ok ) {
+					window.location.reload();
+					return;
+				}
+				// Server still asked for confirmation: retry once automatically.
+				if ( result.status === 409 && ! retried ) {
+					send( true, true );
+					return;
+				}
+				showFailure( result.body, errorMessage( result ) );
+			} ).catch( function ( error ) {
+				showFailure( {}, '\u8bf7\u6c42\u5931\u8d25\uff1a' + error.message );
+			} );
+		}
+
+		send( confirmWarnings, false );
 	} );
 }() );
