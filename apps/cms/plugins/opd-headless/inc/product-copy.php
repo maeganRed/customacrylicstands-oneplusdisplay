@@ -377,10 +377,20 @@ function opd_pc_save_facts( $post_id, $block ) {
  * Parsing and validation
  * ---------------------------------------------------------------------- */
 
-/** Empty structure matching the JSON contract. */
+/** The 15 top-level keys an AI reply must contain verbatim. */
+function opd_pc_contract_keys() {
+	return array(
+		'post_title', 'slug', 'h1', 'meta_title', 'meta_description',
+		'description', 'highlights', 'features', 'specs', 'spec_note',
+		'faqs', 'category', 'product_category', 'image_alts', 'internal_links',
+	);
+}
+
+/** Empty structure matching the JSON contract, plus the derived slug_final. */
 function opd_pc_empty_fields() {
 	return array(
 		'post_title'       => '',
+		'slug_final'       => '',
 		'slug'             => '',
 		'h1'               => '',
 		'meta_title'       => '',
@@ -547,6 +557,234 @@ function opd_pc_source_numbers( $post_id ) {
 	return opd_pc_extract_numbers( $text );
 }
 
+/** Lowercase, strip punctuation, split into words. */
+function opd_pc_words_normalized( $text ) {
+	$text = strtolower( (string) $text );
+	$text = preg_replace( '/[^\p{L}\p{N}\s]+/u', ' ', $text );
+	return array_values( array_filter( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ) );
+}
+
+/** Word-set Jaccard similarity, returned as an integer percentage. */
+function opd_pc_jaccard( $left, $right ) {
+	$left  = array_unique( opd_pc_words_normalized( implode( ' ', (array) $left ) ) );
+	$right = array_unique( opd_pc_words_normalized( implode( ' ', (array) $right ) ) );
+	if ( ! $left && ! $right ) {
+		return 0;
+	}
+	$union = array_unique( array_merge( $left, $right ) );
+	return (int) round( 100 * count( array_intersect( $left, $right ) ) / count( $union ) );
+}
+
+/** Text before the first sentence-ending mark. */
+function opd_pc_first_sentence( $text ) {
+	$text = trim( (string) $text );
+	if ( preg_match( '/^(.*?)[.?!]/u', $text, $m ) ) {
+		return trim( $m[1] );
+	}
+	return $text;
+}
+
+/** Adjacent word pairs, lowercased and punctuation-free. */
+function opd_pc_bigrams( $text ) {
+	$words = opd_pc_words_normalized( $text );
+	$pairs = array();
+	$count = count( $words );
+	for ( $i = 0; $i < $count - 1; $i += 1 ) {
+		$pairs[] = $words[ $i ] . ' ' . $words[ $i + 1 ];
+	}
+	return $pairs;
+}
+
+function opd_pc_random_base36( $length ) {
+	$chars = '0123456789abcdefghijklmnopqrstuvwxyz';
+	$out   = '';
+	for ( $i = 0; $i < $length; $i += 1 ) {
+		$out .= $chars[ function_exists( 'random_int' ) ? random_int( 0, 35 ) : mt_rand( 0, 35 ) ];
+	}
+	return $out;
+}
+
+/** Sanitize a slug and make it unique among real product drafts. */
+function opd_pc_slug_final_for( $slug, $post_id ) {
+	$slug = sanitize_title( $slug );
+	if ( '' === $slug ) {
+		return array( '', false );
+	}
+
+	$taken = function ( $candidate ) use ( $post_id ) {
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'name'           => $candidate,
+				'post__not_in'   => array( (int) $post_id ),
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+		return ! empty( $query->posts );
+	};
+
+	if ( ! $taken( $slug ) ) {
+		return array( $slug, false );
+	}
+	do {
+		$candidate = $slug . '-' . opd_pc_random_base36( 4 );
+	} while ( $taken( $candidate ) );
+	return array( $candidate, true );
+}
+
+/** Warn when title / H1 are too close to another product. */
+function opd_pc_title_duplicate_warnings( $post_id, $post_title, $h1 ) {
+	$posts = get_posts(
+		array(
+			'post_type'        => 'product',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft' ),
+			'numberposts'      => 200,
+			'exclude'          => array( (int) $post_id ),
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		)
+	);
+	$warnings = array();
+	foreach ( $posts as $other_id ) {
+		$other_title = get_the_title( $other_id );
+		$similarity  = opd_pc_jaccard( opd_pc_words_normalized( $post_title ), opd_pc_words_normalized( $other_title ) );
+		if ( $similarity >= 70 ) {
+			$warnings[] = '标题与《' . $other_title . '》相似 ' . $similarity . '%';
+		}
+		if ( '' !== trim( (string) $h1 ) ) {
+			$other_h1   = (string) get_post_meta( $other_id, 'opd_h1', true );
+			$similarity = opd_pc_jaccard( opd_pc_words_normalized( $h1 ), opd_pc_words_normalized( $other_h1 ) );
+			if ( '' !== trim( $other_h1 ) && $similarity >= 70 ) {
+				$warnings[] = 'H1 与《' . $other_title . '》相似 ' . $similarity . '%';
+			}
+		}
+	}
+	return $warnings;
+}
+
+/** Warn when post_title / h1 / description first sentence read the same. */
+function opd_pc_intra_page_warnings( $post_title, $h1, $description ) {
+	$parts = array(
+		'文章标题'       => $post_title,
+		'H1'             => $h1,
+		'description 首句' => opd_pc_first_sentence( $description ),
+	);
+	$keys  = array_keys( $parts );
+	$warnings = array();
+	for ( $i = 0; $i < count( $keys ); $i += 1 ) {
+		for ( $j = $i + 1; $j < count( $keys ); $j += 1 ) {
+			$left  = trim( (string) $parts[ $keys[ $i ] ] );
+			$right = trim( (string) $parts[ $keys[ $j ] ] );
+			if ( '' === $left || '' === $right ) {
+				continue;
+			}
+			$similarity = opd_pc_jaccard( opd_pc_words_normalized( $left ), opd_pc_words_normalized( $right ) );
+			if ( $similarity >= 80 ) {
+				$warnings[] = '标题/首句重复度过高（' . $similarity . '%）：' . $keys[ $i ] . ' 与 ' . $keys[ $j ];
+			}
+		}
+	}
+	return $warnings;
+}
+
+/** Warn when the new body is too close to another product in either taxonomy. */
+function opd_pc_body_similarity_warning( $post_id, $category, $product_category, $body ) {
+	$terms = array();
+	foreach ( array( 'industry' => $category, 'product_category' => $product_category ) as $taxonomy => $slug ) {
+		if ( '' !== $slug ) {
+			$terms[] = array(
+				'taxonomy' => $taxonomy,
+				'field'    => 'slug',
+				'terms'    => $slug,
+			);
+		}
+	}
+	if ( ! $terms ) {
+		return null;
+	}
+	$terms['relation'] = 'OR';
+	$posts = get_posts(
+		array(
+			'post_type'        => 'product',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'numberposts'      => 100,
+			'exclude'          => array( (int) $post_id ),
+			'fields'           => 'ids',
+			'tax_query'        => $terms,
+			'suppress_filters' => false,
+		)
+	);
+
+	$current   = opd_pc_bigrams( $body );
+	$best      = 0;
+	$best_name = '';
+	foreach ( $posts as $other_id ) {
+		$other_body = (string) get_post_meta( $other_id, 'opd_description', true );
+		foreach ( (array) get_post_meta( $other_id, 'opd_features', true ) as $feature ) {
+			if ( is_array( $feature ) && isset( $feature['description'] ) ) {
+				$other_body .= ' ' . $feature['description'];
+			}
+		}
+		$similarity = opd_pc_jaccard( $current, opd_pc_bigrams( $other_body ) );
+		if ( $similarity > $best ) {
+			$best      = $similarity;
+			$best_name = get_the_title( $other_id );
+		}
+	}
+	if ( $best >= 65 ) {
+		return '与《' . $best_name . '》正文相似度 ' . $best . '%，注意去同质化';
+	}
+	return null;
+}
+
+/** Strict keyword placement check: every keyword must hit all four places. */
+function opd_pc_keyword_check( $post_id, $fields ) {
+	$keywords = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $post_id, 'opd_keywords', true ) ) ) );
+	if ( ! $keywords ) {
+		return array(
+			'errors'   => array(),
+			'warnings' => array( '事实卡没有关键词，无法校验' ),
+		);
+	}
+
+	$first_sentence = opd_pc_first_sentence( $fields['description'] );
+	$feature_titles = wp_list_pluck( $fields['features'], 'title' );
+	$faq_answers    = wp_list_pluck( $fields['faqs'], 'answer' );
+	$errors         = array();
+
+	foreach ( $keywords as $keyword ) {
+		if ( false === stripos( $fields['h1'], $keyword ) ) {
+			$errors[] = '关键词「' . $keyword . '」未出现在 h1';
+		}
+		if ( false === stripos( $first_sentence, $keyword ) ) {
+			$errors[] = '关键词「' . $keyword . '」未出现在 description 第一句';
+		}
+		$feature_hits = 0;
+		foreach ( $feature_titles as $title ) {
+			if ( false !== stripos( (string) $title, $keyword ) ) {
+				$feature_hits += 1;
+			}
+		}
+		if ( $feature_hits < 1 ) {
+			$errors[] = '关键词「' . $keyword . '」未出现在任何 features[].title';
+		}
+		$faq_hits = 0;
+		foreach ( $faq_answers as $answer ) {
+			if ( false !== stripos( (string) $answer, $keyword ) ) {
+				$faq_hits += 1;
+			}
+		}
+		if ( $faq_hits < 2 ) {
+			$errors[] = '关键词「' . $keyword . '」未出现在至少 2 条 faqs[].answer（当前 ' . $faq_hits . ' 条）';
+		}
+	}
+
+	return array( 'errors' => $errors, 'warnings' => array() );
+}
+
 /**
  * Parse + validate without writing anything.
  *
@@ -591,6 +829,12 @@ function opd_pc_parse( $post_id, $raw ) {
 
 	$fields = opd_pc_normalize_fields( $decoded );
 
+	// All 15 top-level keys must be present in the raw reply; no silent defaults.
+	$missing_top = array_values( array_diff( opd_pc_contract_keys(), array_keys( $decoded ) ) );
+	if ( $missing_top ) {
+		$errors[] = '原始 JSON 缺少顶层字段：' . implode( ', ', $missing_top );
+	}
+
 	// Required fields. There are two taxonomies: industry and product_category.
 	$required = array( 'post_title', 'slug', 'h1', 'meta_title', 'meta_description', 'description', 'category', 'product_category' );
 	$required_labels = array(
@@ -628,8 +872,11 @@ function opd_pc_parse( $post_id, $raw ) {
 	}
 	foreach ( $fields['highlights'] as $index => $highlight ) {
 		$words = count( opd_pc_word_array( $highlight ) );
-		if ( $words < 1 || $words > 6 ) {
-			$errors[] = 'highlights[' . $index . '] 长度 ' . $words . ' 词，应为 1–6 词';
+		$chars = opd_pc_char_len( $highlight );
+		if ( $words < 1 || $words > 6 || $chars > 40 ) {
+			$errors[] = 'highlights[' . $index . '] 过长：' . $words . ' 词 / ' . $chars . ' 字符，最多 6 词且 40 字符';
+		} elseif ( $words > 4 || $chars > 28 ) {
+			$warnings[] = 'highlights[' . $index . '] 偏长：' . $words . ' 词 / ' . $chars . ' 字符，建议 2–4 词且不超过 28 字符';
 		}
 	}
 	$features = count( $fields['features'] );
@@ -639,6 +886,14 @@ function opd_pc_parse( $post_id, $raw ) {
 	$specs = count( $fields['specs'] );
 	if ( 10 !== $specs ) {
 		$errors[] = 'specs 应为 10 条';
+	} else {
+		$expected_specs = array( 'Material', 'Thickness', 'Finish', 'Print', 'Hardware', 'MOQ', 'Sample', 'Bulk lead time', 'Packaging', 'Shipping terms' );
+		foreach ( $expected_specs as $index => $expected ) {
+			$actual = isset( $fields['specs'][ $index ]['label'] ) ? trim( (string) $fields['specs'][ $index ]['label'] ) : '';
+			if ( 0 !== strcasecmp( $actual, $expected ) ) {
+				$errors[] = 'specs 第 ' . ( $index + 1 ) . ' 行 label 应为 ' . $expected . '，实际为 ' . $actual;
+			}
+		}
 	}
 	$faqs = count( $fields['faqs'] );
 	if ( $faqs < 5 || $faqs > 6 ) {
@@ -660,9 +915,18 @@ function opd_pc_parse( $post_id, $raw ) {
 		}
 	}
 
-	// Slug format.
-	if ( '' !== $fields['slug'] && ( ! preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) || opd_pc_char_len( $fields['slug'] ) > 60 ) ) {
+	// Slug format, then automatic uniquification.
+	$slug_valid = '' !== $fields['slug'] && preg_match( '/^[a-z0-9-]+$/', $fields['slug'] ) && opd_pc_char_len( $fields['slug'] ) <= 60;
+	if ( ! $slug_valid && '' !== $fields['slug'] ) {
 		$errors[] = 'slug 只允许 [a-z0-9-] 且不超过 60 字符：' . $fields['slug'];
+	}
+	$fields['slug_final'] = $fields['slug'];
+	if ( $slug_valid ) {
+		list( $final_slug, $slug_conflict ) = opd_pc_slug_final_for( $fields['slug'], $post_id );
+		$fields['slug_final'] = $final_slug;
+		if ( $slug_conflict ) {
+			$warnings[] = 'slug 已被占用，将自动保存为 ' . $final_slug;
+		}
 	}
 
 	// Banned words / characters, checked across every output string.
@@ -671,6 +935,8 @@ function opd_pc_parse( $post_id, $raw ) {
 		'/\b2\s*[- ]\s*days?\b/i' => '禁用词：2-day / 2 days（统一写 48 hours）',
 		'/\bin stock\b/i'         => '禁用词：in stock',
 		'/\bready stock\b/i'      => '禁用词：ready stock',
+		'/\bfree\s+samples?\b/i'  => '禁用词：free sample / free samples',
+		'/\bfree\s+design\b/i'    => '禁用词：free design',
 		'/[\x{0400}-\x{04FF}]/u'  => '禁用字符：疑似 ОЕМ 类的非拉丁字母',
 		'/\*\*/'                  => '禁用标记：** 高亮标记不能出现在产品页文案里',
 	);
@@ -689,27 +955,30 @@ function opd_pc_parse( $post_id, $raw ) {
 		}
 	}
 
-	// Keyword must appear in the first 25 words of description.
-	$keywords = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $post_id, 'opd_keywords', true ) ) ) );
-	if ( $keywords && '' !== $fields['description'] ) {
-		$first_25 = implode( ' ', array_slice( opd_pc_word_array( $fields['description'] ), 0, 25 ) );
-		$has_keyword = false;
-		foreach ( $keywords as $keyword ) {
-			if ( '' !== $keyword && false !== stripos( $first_25, $keyword ) ) {
-				$has_keyword = true;
-				break;
-			}
-		}
-		if ( ! $has_keyword ) {
-			$warnings[] = 'description 首 25 词未出现产品关键词（' . implode( ' / ', $keywords ) . '）';
-		}
+	// Strict keyword placement: every fact-card keyword must hit all four spots.
+	$keyword_check = opd_pc_keyword_check( $post_id, $fields );
+	$errors        = array_merge( $errors, $keyword_check['errors'] );
+	$warnings      = array_merge( $warnings, $keyword_check['warnings'] );
+
+	// Anti-duplication warnings (non-blocking).
+	$warnings = array_merge( $warnings, opd_pc_title_duplicate_warnings( $post_id, $fields['post_title'], $fields['h1'] ) );
+	$warnings = array_merge( $warnings, opd_pc_intra_page_warnings( $fields['post_title'], $fields['h1'], $fields['description'] ) );
+
+	$body_for_match = $fields['description'];
+	foreach ( $fields['features'] as $feature ) {
+		$body_for_match .= ' ' . $feature['description'];
+	}
+	$body_warning = opd_pc_body_similarity_warning( $post_id, $fields['category'], $fields['product_category'], $body_for_match );
+	if ( null !== $body_warning ) {
+		$warnings[] = $body_warning;
 	}
 
 	return array(
-		'ok'       => empty( $errors ),
-		'fields'   => $fields,
-		'warnings' => array_values( $warnings ),
-		'errors'   => array_values( $errors ),
+		'ok'         => empty( $errors ),
+		'fields'     => $fields,
+		'slug_final' => $fields['slug_final'],
+		'warnings'   => array_values( array_unique( $warnings ) ),
+		'errors'     => array_values( array_unique( $errors ) ),
 	);
 }
 
@@ -748,8 +1017,9 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 		'ID'         => $post_id,
 		'post_title' => $fields['post_title'],
 	);
-	if ( '' !== $fields['slug'] ) {
-		$postarr['post_name'] = $fields['slug'];
+	$final_slug = sanitize_title( $fields['slug_final'] );
+	if ( '' !== $final_slug ) {
+		$postarr['post_name'] = $final_slug;
 	}
 	$updated = wp_update_post( $postarr, true );
 	if ( is_wp_error( $updated ) ) {
@@ -824,9 +1094,10 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 
 	$result['ok']      = true;
 	$result['post_id'] = (int) $post_id; // tell the UI which post actually received the fields
+	$result['slug']    = $final_slug;    // the slug actually written
 	$result['applied'] = array(
 		'post_title'       => $fields['post_title'],
-		'slug'             => $fields['slug'],
+		'slug'             => $final_slug,
 		'h1'               => $fields['h1'],
 		'meta_title'       => $fields['meta_title'],
 		'meta_description' => $fields['meta_description'],
@@ -851,7 +1122,8 @@ function opd_pc_apply( $post_id, $raw, $confirm_warnings = false ) {
 function opd_pc_preview_fields() {
 	return array(
 		array( 'key' => 'post_title', 'label' => '文章标题', 'mode' => 'words', 'min' => 8, 'max' => 14 ),
-		array( 'key' => 'slug', 'label' => 'URL 别名', 'mode' => 'chars', 'min' => 1, 'max' => 60 ),
+		array( 'key' => 'slug', 'label' => '原始 slug', 'mode' => 'chars', 'min' => 1, 'max' => 60 ),
+		array( 'key' => 'slug_final', 'label' => '最终 slug', 'mode' => 'text', 'min' => 0, 'max' => 0 ),
 		array( 'key' => 'h1', 'label' => 'H1 标题', 'mode' => 'chars', 'min' => 60, 'max' => 90 ),
 		array( 'key' => 'meta_title', 'label' => 'Meta title', 'mode' => 'chars', 'min' => 0, 'max' => 60 ),
 		array( 'key' => 'meta_description', 'label' => 'Meta description', 'mode' => 'chars', 'min' => 120, 'max' => 165 ),
