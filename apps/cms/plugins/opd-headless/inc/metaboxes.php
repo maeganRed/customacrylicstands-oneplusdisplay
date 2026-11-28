@@ -345,6 +345,12 @@ function opd_headless_save_fields( $post_id ) {
 
 add_action( 'admin_enqueue_scripts', 'opd_headless_enqueue_admin_assets' );
 
+/** Cache-busting version: plugin version + the asset's last edit time. */
+function opd_headless_asset_version( $relative_path ) {
+	$file = OPD_HEADLESS_DIR . $relative_path;
+	return file_exists( $file ) ? OPD_HEADLESS_VERSION . '.' . filemtime( $file ) : OPD_HEADLESS_VERSION;
+}
+
 function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen || 'post' !== $screen->base ) {
@@ -359,13 +365,13 @@ function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 		'opd-headless-admin',
 		OPD_HEADLESS_URL . 'assets/admin.css',
 		array(),
-		OPD_HEADLESS_VERSION
+		opd_headless_asset_version( 'assets/admin.css' )
 	);
 	wp_enqueue_script(
 		'opd-headless-admin',
 		OPD_HEADLESS_URL . 'assets/admin.js',
 		array( 'media-editor' ),
-		OPD_HEADLESS_VERSION,
+		opd_headless_asset_version( 'assets/admin.js' ),
 		true
 	);
 
