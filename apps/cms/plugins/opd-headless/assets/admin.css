@@ -101,19 +101,6 @@
 	max-width: 100%;
 }
 
-.opd-featured-preview {
-	margin-bottom: 14px;
-}
-
-.opd-featured-thumb {
-	width: 120px;
-	height: 120px;
-	object-fit: cover;
-	border: 1px solid #ccc;
-	display: block;
-	margin-top: 6px;
-}
-
 .opd-gallery-item {
 	position: relative;
 	width: 72px;

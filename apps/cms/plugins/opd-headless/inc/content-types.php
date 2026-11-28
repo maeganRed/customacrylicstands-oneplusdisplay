@@ -31,7 +31,9 @@ function opd_headless_register_content_types() {
 			'show_in_menu' => true,
 			'menu_position' => 20,
 			'menu_icon'    => 'dashicons-products',
-			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
+			// No editor: the rich-text box is unused for products and only
+			// wasted space. Existing post_content stays untouched in the DB.
+			'supports'     => array( 'title', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
 			'show_in_rest' => true,
 			'rest_base'    => 'product',
 			'rewrite'      => array( 'slug' => 'product', 'with_front' => false ),

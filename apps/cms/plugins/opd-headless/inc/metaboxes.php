@@ -17,12 +17,12 @@ function opd_headless_add_metaboxes() {
 			'facts' => __( 'A. 产品事实卡（生成器输入）', 'opd-headless' ),
 			'copy'  => __( 'B. 文案字段（生成结果，可手工改）', 'opd-headless' ),
 			'ai'    => __( 'AI 文案（生成 / 转化）', 'opd-headless' ),
-			'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
+			'media' => __( 'C. 图库', 'opd-headless' ),
 		),
 		'case_study' => array(
 			'card'  => __( 'A. 案例卡片信息', 'opd-headless' ),
 			'story' => __( 'B. 案例正文', 'opd-headless' ),
-			'media' => __( 'C. 媒体（特色图 + 图库）', 'opd-headless' ),
+			'media' => __( 'C. 图库', 'opd-headless' ),
 		),
 		'post'       => array(
 			'news' => __( 'News fields（作者 / 阅读时长 / 相关产品）', 'opd-headless' ),
@@ -78,18 +78,6 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	if ( 'ai' === $group ) {
 		opd_headless_render_ai_metabox();
 		return;
-	}
-
-	if ( 'media' === $group ) {
-		echo '<div class="opd-featured-preview">';
-		echo '<span class="opd-label">' . esc_html__( '特色图', 'opd-headless' ) . '</span>';
-		if ( has_post_thumbnail( $post ) ) {
-			echo get_the_post_thumbnail( $post, 'thumbnail', array( 'class' => 'opd-featured-thumb' ) );
-			echo '<p class="opd-hint">' . esc_html__( '在右侧“Featured image”面板更换。', 'opd-headless' ) . '</p>';
-		} else {
-			echo '<p class="opd-hint">' . esc_html__( '尚未设置：请在右侧“Featured image”面板设置。', 'opd-headless' ) . '</p>';
-		}
-		echo '</div>';
 	}
 
 	foreach ( $fields as $key => $def ) {
