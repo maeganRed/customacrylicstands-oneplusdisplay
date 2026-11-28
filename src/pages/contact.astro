@@ -38,13 +38,11 @@ const cardClass = "rounded-xs border border-[#E3E8F0] bg-white";
     />
 
     <!-- CN-site contact layout: form + note + map on the left, three cards on
-         the right. 1200px shell with 24px gutters → 1152px of content, split
-         1.05fr / .95fr (580 / 524) with a 48px gap on desktop. -->
+         the right. Standard 1280px shell with 24px gutters → 1232px of content,
+         left column fluid, right column fixed at 524px, 48px gap on desktop. -->
     <section class="bg-[#F7F8FB] py-[clamp(3.5rem,7vw,5.8rem)]">
-      <div class="container-page max-w-[1200px] px-6">
-        <div
-          class="grid grid-cols-1 gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:grid-cols-[580px_524px]"
-        >
+      <div class="container-page">
+        <div class="grid grid-cols-1 gap-9 lg:grid-cols-[minmax(0,1fr)_524px] lg:gap-12">
           <div class="min-w-0">
             <!-- One white card: dark quote panel flush to the top, form below -->
             <div class={`overflow-hidden ${cardClass} shadow-[0_10px_28px_rgba(16,24,40,0.09)]`}>
