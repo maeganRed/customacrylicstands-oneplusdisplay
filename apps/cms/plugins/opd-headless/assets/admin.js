@@ -286,6 +286,7 @@
 	var factsPromptBtn = root.querySelector( '.opd-ai-facts-prompt' );
 	var factsCopyBtn   = root.querySelector( '.opd-ai-facts-copy' );
 	var factsPromptOut = root.querySelector( '.opd-ai-facts-prompt-output' );
+	var briefInput     = document.getElementById( 'opd-ai-brief' );
 	var convertBtn     = root.querySelector( '.opd-ai-convert' );
 	var copyBtn        = root.querySelector( '.opd-ai-copy' );
 	var promptOut      = root.querySelector( '.opd-ai-prompt-output' );
@@ -458,13 +459,19 @@
 		}
 	} );
 
-	function requireSaved() {
-		// post-new.php already has an auto-draft ID, so check the screen too.
-		if ( cfg.isNew || ! cfg.postId ) {
-			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\uff0c\u518d\u751f\u6210\u63d0\u793a\u8bcd\u3002', 'error' );
-			return false;
+	function getPostId() {
+		if ( cfg.postId ) {
+			return cfg.postId;
 		}
-		return true;
+		// New posts have an auto-draft ID in the classic editor form even
+		// when get_the_ID() was 0 at enqueue time.
+		var field = document.getElementById( 'post_ID' );
+		var id = field ? parseInt( field.value, 10 ) : 0;
+		if ( id > 0 ) {
+			return id;
+		}
+		say( '\u8bf7\u5148\u4fdd\u5b58\u4e00\u6b21\u8349\u7a3f\u3002', 'error' );
+		return 0;
 	}
 
 	function copyTextarea( textarea ) {
@@ -492,11 +499,9 @@
 	}
 
 	factsPromptBtn.addEventListener( 'click', function () {
-		if ( ! requireSaved() ) {
-			return;
-		}
+		// Static template: works on a new, unsaved product too.
 		say( '\u6b63\u5728\u751f\u6210\u4e8b\u5b9e\u5361\u63d0\u793a\u8bcd\u2026', 'info' );
-		api( 'facts-prompt', { post_id: cfg.postId } ).then( function ( result ) {
+		api( 'facts-prompt', { brief: briefInput ? briefInput.value : '' } ).then( function ( result ) {
 			if ( result.status >= 200 && result.status < 300 && result.body.prompt ) {
 				factsPromptOut.value = result.body.prompt;
 				factsCopyBtn.disabled = false;
@@ -514,7 +519,8 @@
 	} );
 
 	convertBtn.addEventListener( 'click', function () {
-		if ( ! requireSaved() ) {
+		var postId = getPostId();
+		if ( ! postId ) {
 			return;
 		}
 		if ( ! factsInput || ! factsInput.value.trim() ) {
@@ -522,12 +528,12 @@
 			return;
 		}
 		say( '\u6b63\u5728\u89e3\u6790\u5e76\u4fdd\u5b58\u4e8b\u5b9e\u5361\u2026', 'info' );
-		api( 'facts', { post_id: cfg.postId, block: factsInput.value } ).then( function ( result ) {
+		api( 'facts', { post_id: postId, block: factsInput.value } ).then( function ( result ) {
 			if ( result.status === 200 && result.body.ok && result.body.prompt ) {
 				promptOut.value = result.body.prompt;
 				copyBtn.disabled = false;
 				var ignored = result.body.ignored_lines ? result.body.ignored_lines.length : 0;
-				say( '\u4e8b\u5b9e\u5361\u5df2\u4fdd\u5b58\uff0c\u63d0\u793a\u8bcd\u5df2\u751f\u6210' + ( ignored ? '\uff08\u5ffd\u7565\u4e86 ' + ignored + ' \u884c\uff09' : '' ) + '\u3002', 'ok' );
+				say( '\u4e8b\u5b9e\u5361\u5df2\u4fdd\u5b58\uff08\u8349\u7a3f\uff09\uff0c\u63d0\u793a\u8bcd\u5df2\u751f\u6210' + ( ignored ? '\uff08\u5ffd\u7565\u4e86 ' + ignored + ' \u884c\uff09' : '' ) + '\u3002', 'ok' );
 				return;
 			}
 			var lines = result.body.errors && result.body.errors.length ? result.body.errors : [ errorMessage( result ) ];
@@ -542,12 +548,12 @@
 	} );
 
 	parseBtn.addEventListener( 'click', function () {
-		if ( ! cfg.postId ) {
-			say( '\u8bf7\u5148\u4fdd\u5b58\u4ea7\u54c1\u3002', 'error' );
+		var postId = getPostId();
+		if ( ! postId ) {
 			return;
 		}
 		say( '\u6b63\u5728\u89e3\u6790\u2026', 'info' );
-		api( 'parse', { post_id: cfg.postId, raw: rawInput.value } ).then( function ( result ) {
+		api( 'parse', { post_id: postId, raw: rawInput.value } ).then( function ( result ) {
 			lastResult = result.body;
 			warningsConfirmed = false;
 			applyBtn.textContent = '\u5e94\u7528\u5230\u5b57\u6bb5';
@@ -580,7 +586,7 @@
 		applyBtn.disabled = true;
 		say( '\u6b63\u5728\u5199\u5165\u5b57\u6bb5\u2026', 'info' );
 		api( 'apply', {
-			post_id: cfg.postId,
+			post_id: getPostId(),
 			raw: rawInput.value,
 			confirm_warnings: warningsConfirmed
 		} ).then( function ( result ) {

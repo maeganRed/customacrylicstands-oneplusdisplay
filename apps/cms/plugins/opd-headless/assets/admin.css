@@ -188,6 +188,11 @@
 	line-height: 1.6;
 }
 
+.opd-ai-brief {
+	width: 100%;
+	margin-bottom: 4px;
+}
+
 .opd-ai-preview {
 	margin-top: 12px;
 }

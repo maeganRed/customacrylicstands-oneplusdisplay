@@ -194,13 +194,6 @@ function opd_pc_generate_prompt( $post_id ) {
 	if ( 'product' !== get_post_type( $post_id ) ) {
 		return new WP_Error( 'opd_pc_invalid_post', __( '产品不存在。', 'opd-headless' ), array( 'status' => 404 ) );
 	}
-	// post-new.php creates an auto-draft with a real ID. Refuse it so the
-	// button always returns an explicit "save first" message, never a prompt
-	// built from an empty fact card.
-	if ( 'auto-draft' === get_post_status( $post_id ) ) {
-		return new WP_Error( 'opd_pc_unsaved', __( '请先保存产品（事实卡）再生成提示词。', 'opd-headless' ), array( 'status' => 409 ) );
-	}
-
 	$template = file_get_contents( OPD_HEADLESS_DIR . 'templates/product-prompt.md' );
 	if ( false === $template ) {
 		return new WP_Error( 'opd_pc_no_template', __( '提示词模板缺失。', 'opd-headless' ), array( 'status' => 500 ) );
@@ -222,13 +215,25 @@ function opd_pc_generate_prompt( $post_id ) {
  * Fact card: static prompt, tolerant parsing and save
  * ---------------------------------------------------------------------- */
 
-/** The static prompt that tells the web AI how to write a fact card. */
-function opd_pc_facts_prompt_text() {
+/**
+ * The prompt that tells the web AI how to write a fact card. Static except
+ * for the optional brief the boss typed on the product screen.
+ *
+ * @param string $brief Optional product description from the editor.
+ * @return string|WP_Error
+ */
+function opd_pc_facts_prompt_text( $brief = '' ) {
 	$text = file_get_contents( OPD_HEADLESS_DIR . 'templates/product-facts-prompt.md' );
 	if ( false === $text ) {
 		return new WP_Error( 'opd_pc_no_facts_template', __( '事实卡提示词模板缺失。', 'opd-headless' ), array( 'status' => 500 ) );
 	}
-	return $text;
+
+	$brief      = trim( (string) $brief );
+	$brief_text = '' === $brief
+		? '客户没有补充描述，请主要依据产品照片判断，判断不出的留空。'
+		: "客户对这个产品的描述如下：\n\n" . $brief;
+
+	return strtr( $text, array( '{{brief}}' => $brief_text ) );
 }
 
 /**
@@ -848,8 +853,16 @@ function opd_pc_register_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'opd_pc_route_facts_prompt',
-			'permission_callback' => 'opd_pc_permission',
-			'args'                => $post_id_arg,
+			// Static template: no product ID and no edit_post check needed.
+			'permission_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
+			'args'                => array(
+				'brief' => array(
+					'required'          => false,
+					'sanitize_callback' => 'sanitize_textarea_field',
+				),
+			),
 		)
 	);
 
@@ -908,7 +921,8 @@ function opd_pc_register_routes() {
 }
 
 function opd_pc_route_facts_prompt( $request ) {
-	$prompt = opd_pc_facts_prompt_text();
+	$brief  = (string) wp_unslash( $request->get_param( 'brief' ) );
+	$prompt = opd_pc_facts_prompt_text( $brief );
 	if ( is_wp_error( $prompt ) ) {
 		return $prompt;
 	}

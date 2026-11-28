@@ -184,7 +184,9 @@ function opd_headless_render_ai_metabox() {
 	echo '<div class="opd-ai" id="opd-ai">';
 
 	echo '<div class="opd-ai-block">';
-	echo '<p class="opd-ai-note">' . esc_html__( '① 生成事实卡提示词：复制后和产品照片、一句话描述一起发给网页版 AI。', 'opd-headless' ) . '</p>';
+	echo '<p class="opd-ai-note">' . esc_html__( '① 填一句你对这个产品的理解（可选），点生成，复制后连同产品照片发给网页版 AI。', 'opd-headless' ) . '</p>';
+	echo '<label class="opd-label" for="opd-ai-brief">' . esc_html__( '我对这个产品的理解 / 描述（可选）', 'opd-headless' ) . '</label>';
+	echo '<textarea id="opd-ai-brief" class="large-text opd-ai-brief" rows="4" placeholder="' . esc_attr__( '例如：亚克力打火机展示柜，五层托盘，前门可上锁，主要卖烟店和便利店', 'opd-headless' ) . '"></textarea>';
 	echo '<p class="opd-ai-actions">';
 	echo '<button type="button" class="button opd-ai-facts-prompt">' . esc_html__( '生成事实卡提示词', 'opd-headless' ) . '</button> ';
 	echo '<button type="button" class="button opd-ai-facts-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
@@ -193,9 +195,9 @@ function opd_headless_render_ai_metabox() {
 	echo '</div>';
 
 	echo '<div class="opd-ai-block">';
-	echo '<p class="opd-ai-note">' . esc_html__( '② 事实卡 → 详情页提示词：先自动保存事实卡，再生成完整提示词。', 'opd-headless' ) . '</p>';
+	echo '<p class="opd-ai-note">' . esc_html__( '② 把 AI 返回的事实卡粘到上面的输入框，点这里：自动保存事实卡并生成完整详情页提示词。', 'opd-headless' ) . '</p>';
 	echo '<p class="opd-ai-actions">';
-	echo '<button type="button" class="button opd-ai-convert">' . esc_html__( '转化为详情页提示词', 'opd-headless' ) . '</button> ';
+	echo '<button type="button" class="button opd-ai-convert">' . esc_html__( '转化为详情页文案生成提示词', 'opd-headless' ) . '</button> ';
 	echo '<button type="button" class="button opd-ai-copy" disabled>' . esc_html__( '复制', 'opd-headless' ) . '</button>';
 	echo '</p>';
 	echo '<textarea class="large-text opd-ai-prompt-output" rows="12" readonly aria-label="' . esc_attr__( '详情页提示词', 'opd-headless' ) . '"></textarea>';
@@ -330,7 +332,7 @@ function opd_headless_save_fields( $post_id ) {
 
 	// Keep the 8 fact fields in sync when the single textarea was edited and
 	// the post was saved with Update. The dedicated /facts endpoint does the
-	// same parse + save when the user clicks "转化为详情页提示词".
+	// same parse + save when the user clicks "转化为详情页文案生成提示词".
 	if ( 'product' === get_post_type( $post_id ) && array_key_exists( 'opd_facts_block', $submitted ) ) {
 		$parsed = opd_pc_parse_facts_block( $submitted['opd_facts_block'] );
 		if ( $parsed['ok'] ) {
@@ -374,7 +376,6 @@ function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 			'restUrl' => rest_url(),
 			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'postId'  => (int) get_the_ID(),
-			'isNew'   => 'post-new.php' === $hook_suffix,
 			'fields'  => opd_pc_preview_fields(),
 		)
 	);
