@@ -28,14 +28,24 @@ const {
   publishedTime,
 } = Astro.props;
 
-/* SEO copy from the plan arrives as a complete <title> that already ends in
-   the site name. Strip it here so the suffix is never printed twice. */
+/* Keep the brand suffix only while the whole <title> still fits in 70 chars.
+   Long titles are emitted bare rather than truncated: losing the brand is
+   cheaper than losing the end of the headline. */
 const titleSuffix = ` | ${site.seo.titleSuffix}`;
-const pageTitle = title
-  ? title.endsWith(titleSuffix)
-    ? title
-    : `${title}${titleSuffix}`
-  : site.seo.defaultTitle;
+const MAX_TITLE_LENGTH = 70;
+
+let pageTitle: string;
+if (!title) {
+  pageTitle = site.seo.defaultTitle;
+} else {
+  /* SEO copy may arrive as a complete <title> ending in the site name.
+     Strip it first so the suffix is never printed twice. */
+  const bareTitle = title.endsWith(titleSuffix)
+    ? title.slice(0, -titleSuffix.length)
+    : title;
+  const withSuffix = `${bareTitle}${titleSuffix}`;
+  pageTitle = withSuffix.length <= MAX_TITLE_LENGTH ? withSuffix : bareTitle;
+}
 /** Ends with a slash whatever form was requested, so canonical matches the sitemap */
 const path = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname

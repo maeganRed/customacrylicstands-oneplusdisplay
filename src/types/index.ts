@@ -202,7 +202,10 @@ export interface CaseStudy {
   slug: string;
   country: string;
   company: string;
+  /** H1 / card headline, kept deliberately long */
   title: string;
+  /** Optional SEO title for <title>; falls back to `title` */
+  metaTitle?: string;
   description: string;
   industry: string;
   year: string;
@@ -222,7 +225,10 @@ export interface CaseStudy {
 
 export interface NewsPost {
   slug: string;
+  /** H1 / card headline, kept deliberately long */
   title: string;
+  /** Optional SEO title for <title>; falls back to `title` */
+  metaTitle?: string;
   excerpt: string;
   /** ISO date, formatted for display in the component */
   date: string;

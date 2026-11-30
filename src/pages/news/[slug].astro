@@ -24,7 +24,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title={post.title}
+  title={post.metaTitle || post.title}
   description={post.excerpt}
   image={post.image}
   ogType="article"

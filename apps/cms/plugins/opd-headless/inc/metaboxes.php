@@ -20,11 +20,13 @@ function opd_headless_add_metaboxes() {
 			'media' => __( 'C. 图库', 'opd-headless' ),
 		),
 		'case_study' => array(
+			'seo'   => __( 'SEO 标题（<title>）', 'opd-headless' ),
 			'card'  => __( 'A. 案例卡片信息', 'opd-headless' ),
 			'story' => __( 'B. 案例正文', 'opd-headless' ),
 			'media' => __( 'C. 图库', 'opd-headless' ),
 		),
 		'post'       => array(
+			'seo'  => __( 'SEO 标题（<title>）', 'opd-headless' ),
 			'news' => __( 'News fields（作者 / 阅读时长 / 相关产品）', 'opd-headless' ),
 		),
 	);

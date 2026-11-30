@@ -24,7 +24,7 @@ const breadcrumbs = [
 ];
 ---
 
-<BaseLayout title={item.title} description={item.description} image={item.image}>
+<BaseLayout title={item.metaTitle || item.title} description={item.description} image={item.image}>
   <Header client:load />
 
   <main class="flex-grow">

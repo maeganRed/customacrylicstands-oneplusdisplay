@@ -328,6 +328,7 @@ function mapCase(row: WpEntity, media: MediaMap): CaseStudy {
   return {
     slug: row.slug,
     title: rendered(row.title),
+    metaTitle: metaStr(meta, "opd_meta_title") || undefined,
     description: metaStr(meta, "opd_case_description") || rendered(row.excerpt),
     country: metaStr(meta, "opd_case_country") || local?.country || "",
     company: metaStr(meta, "opd_case_client") || local?.company || "",
@@ -384,6 +385,7 @@ function mapPost(
   return {
     slug: row.slug,
     title: rendered(row.title),
+    metaTitle: metaStr(meta, "opd_meta_title") || undefined,
     excerpt: rendered(row.excerpt),
     date: (row.date ?? "").slice(0, 10) || (local?.date ?? ""),
     updated: (row.modified ?? "").slice(0, 10) || local?.updated,

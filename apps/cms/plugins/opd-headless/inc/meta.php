@@ -186,6 +186,13 @@ function opd_headless_get_fields() {
  */
 function opd_headless_get_case_fields() {
 	return array(
+		'opd_meta_title'       => array(
+			'label'   => 'SEO 标题（<title>，留空则用正文标题）',
+			'group'   => 'seo',
+			'type'    => 'string',
+			'control' => 'text',
+			'hint'    => '建议 ≤ 60 字符（不含 | One Plus Display）',
+		),
 		'opd_case_country'     => array(
 			'label'   => '国家 / 市场',
 			'group'   => 'card',
@@ -292,6 +299,13 @@ function opd_headless_get_case_fields() {
 /** Extra fields for the built-in post (news article). */
 function opd_headless_get_post_fields() {
 	return array(
+		'opd_meta_title'           => array(
+			'label'   => 'SEO 标题（<title>，留空则用正文标题）',
+			'group'   => 'seo',
+			'type'    => 'string',
+			'control' => 'text',
+			'hint'    => '建议 ≤ 60 字符（不含 | One Plus Display）',
+		),
 		'opd_news_author'           => array(
 			'label'   => '作者显示名',
 			'group'   => 'news',
@@ -415,4 +429,26 @@ function opd_headless_register_meta() {
 		);
 	}
 	}
+}
+
+/**
+ * The SEO Framework 5.2.3 reads the singular post title from `_genesis_title`
+ * (Data\Plugin\Post::get_meta_item() in inc/classes/data/plugin/post.class.php).
+ * Mirror our own SEO title there so its length check inspects the value that
+ * actually drives the front-end <title> instead of the (long) post_title.
+ *
+ * Hooking the meta update covers every write path: classic metabox, the REST
+ * API and the AI "apply" endpoint all call update_post_meta() for this key.
+ * TSF saves its own metabox at save_post priority 1, before ours, so the
+ * mirrored value wins when an editor changes the field in one place.
+ */
+add_action( 'added_post_meta', 'opd_headless_sync_tsf_title', 10, 4 );
+add_action( 'updated_post_meta', 'opd_headless_sync_tsf_title', 10, 4 );
+
+function opd_headless_sync_tsf_title( $meta_id, $post_id, $meta_key, $meta_value ) {
+	if ( 'opd_meta_title' !== $meta_key ) {
+		return;
+	}
+
+	update_post_meta( $post_id, '_genesis_title', $meta_value );
 }
