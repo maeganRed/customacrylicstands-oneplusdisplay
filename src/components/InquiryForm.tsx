@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { formHints, inquiryForm, quoteDialog } from "../data/inquiry";
+import { formHints, inquiryForm } from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
 
@@ -9,24 +9,25 @@ interface InquiryFormProps {
   idPrefix: string;
   /** Product named by the card that opened the dialog, shown above the fields. */
   productLabel?: string;
-  /** Called after a valid submit; the dialog uses it to show its confirmation. */
-  onSubmitted?: () => void;
+  /** Label sent as `source` so the email says which form was used. */
+  source?: string;
 }
 
 /**
- * The shared quote form. Static site, no backend: on submit it hands the
- * visitor's email app a ready-made draft with every field written out, then
- * lets the host decide what to show next. Placeholders come from the single
- * `formHints` set so this form, the /contact/ instance and the product-page
- * inline form cannot drift. The product-page inline form is a separate,
- * deliberately untouched implementation.
+ * The shared quote form, used by the pop-up dialog and /contact/. It posts
+ * straight to /api/inquiry (the server sends the mail via SMTP) and redirects
+ * to /thank-you/ on success. Placeholders come from the single `formHints`
+ * set so both instances cannot drift. The product-page inline form is a
+ * separate implementation with the same submit contract.
  */
 export default function InquiryForm({
   idPrefix,
   productLabel = "",
-  onSubmitted,
+  source = "Website inquiry",
 }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   /* Flag + dial-code selector on the phone field. initTelInput overwrites the
      value with the full international number at submit, so the FormData below
@@ -39,43 +40,49 @@ export default function InquiryForm({
     return initTelInput(phoneInput);
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
 
-    const form = new FormData(event.currentTarget);
-    const value = (field: string): string => String(form.get(field) ?? "").trim();
+    const form = event.currentTarget;
+    setError("");
+    setSubmitting(true);
 
-    /** Drawing names are listed in the email; the files themselves are attached later */
-    const filesInput = event.currentTarget.elements.namedItem("files");
-    const files =
-      filesInput instanceof HTMLInputElement && filesInput.files
-        ? Array.from(filesInput.files)
-            .map((file) => file.name)
-            .join(", ")
-        : "";
+    /* FormData keeps the selected drawing as a real file, so the endpoint can
+       attach it. Nothing is reset here: a failed send keeps every typed value. */
+    const body = new FormData(form);
+    body.set("source", source);
+    body.set("message", String(body.get("requirements") ?? "").trim());
+    body.set("pageUrl", window.location.href);
+    if (productLabel) body.set("product", productLabel);
 
-    const body = [
-      `Name: ${value("name")}`,
-      value("company") && `Company: ${value("company")}`,
-      `Email: ${value("email")}`,
-      value("phone") && `Phone & WhatsApp: ${value("phone")}`,
-      value("quantity") && `QTY (sets): ${value("quantity")}`,
-      `Destination country / port: ${value("country")}`,
-      ...(productLabel ? [`Product: ${productLabel}`] : []),
-      files && `Drawings / references to follow: ${files}`,
-      "",
-      "Requirements:",
-      value("requirements"),
-    ]
-      .filter(Boolean)
-      .join("\r\n");
+    try {
+      const response = await fetch("/api/inquiry/", {
+        method: "POST",
+        body,
+      });
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          result?.error ||
+            `${inquiryForm.sendErrorBefore}${site.contact.email}.`,
+        );
+      }
 
-    const subject = quoteDialog.mailSubject;
-    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-
-    onSubmitted?.();
+      const query = new URLSearchParams({ from: source });
+      if (productLabel) query.set("product", productLabel);
+      window.location.href = `/thank-you/?${query.toString()}`;
+    } catch (cause) {
+      setError(
+        cause instanceof Error && cause.message
+          ? cause.message
+          : `${inquiryForm.sendErrorBefore}${site.contact.email}.`,
+      );
+      setSubmitting(false);
+    }
   };
 
   const fieldId = (field: string) => `${idPrefix}-${field}`;
@@ -86,6 +93,24 @@ export default function InquiryForm({
       className="space-y-3.5 opd-form-compact"
       onSubmit={handleSubmit}
     >
+      {/* Off-screen honeypot: humans never see it, bots fill it. */}
+      <div className="absolute left-[-9999px]" aria-hidden="true">
+        <label htmlFor={fieldId("website")}>Website</label>
+        <input
+          id={fieldId("website")}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      {error && (
+        <p role="alert" className="text-[13px] leading-snug text-[#D0342C]">
+          {error}
+        </p>
+      )}
+
       {productLabel && (
         <p className="border-l-2 border-primary-600 bg-primary-50 px-3 py-2 text-sm leading-snug text-gray-700">
           {inquiryForm.productLabel}{" "}
@@ -227,8 +252,12 @@ export default function InquiryForm({
         </span>
       </p>
 
-      <button type="submit" className="btn-primary mb-2.5 h-[52px] w-full">
-        {inquiryForm.submit}
+      <button
+        type="submit"
+        disabled={submitting}
+        className="btn-primary mb-2.5 h-[52px] w-full disabled:cursor-not-allowed disabled:opacity-70"
+      >
+        {submitting ? inquiryForm.sending : inquiryForm.submit}
       </button>
 
       <p className="text-left text-[12.5px] leading-[1.7] text-[#667085]">

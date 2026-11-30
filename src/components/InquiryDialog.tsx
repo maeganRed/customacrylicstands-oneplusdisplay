@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { quoteDialog } from "../data/inquiry";
-import { site } from "../data/site";
 import InquiryForm from "./InquiryForm";
 import QuotePanel from "./QuotePanel";
 
@@ -24,7 +23,6 @@ const FOCUSABLE =
 
 export default function InquiryDialog() {
   const [open, setOpen] = useState(false);
-  const [sent, setSent] = useState(false);
   /** Model named by the trigger, so the email says which display is meant */
   const [product, setProduct] = useState("");
 
@@ -34,7 +32,6 @@ export default function InquiryDialog() {
 
   const close = () => {
     setOpen(false);
-    setSent(false);
     setProduct("");
     const trigger = triggerRef.current;
     if (trigger instanceof HTMLElement) trigger.focus();
@@ -52,7 +49,6 @@ export default function InquiryDialog() {
       event.preventDefault();
       triggerRef.current = trigger;
       setProduct(trigger.getAttribute(PRODUCT_ATTR) ?? "");
-      setSent(false);
       setOpen(true);
     };
 
@@ -116,12 +112,6 @@ export default function InquiryDialog() {
     };
   }, [open]);
 
-  /* The form is replaced by the confirmation, so move focus to the panel
-     itself; otherwise it would fall back to the page behind the dialog */
-  useEffect(() => {
-    if (sent) panelRef.current?.focus();
-  }, [sent]);
-
   return (
     <>
       {open && (
@@ -155,44 +145,13 @@ export default function InquiryDialog() {
 
                 {/* Right side: the five fields, identical to the product page form */}
                 <div className="px-5 py-6 sm:px-8 sm:py-8">
-                  {sent ? (
-                    <div className="flex h-full flex-col justify-center text-center">
-                      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xs bg-primary-50">
-                        <Check className="h-6 w-6 text-primary-600" aria-hidden="true" />
-                      </span>
-                      <h3 className="mt-4 text-lg font-semibold text-gray-900">
-                        {quoteDialog.sentTitle}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                        {quoteDialog.sentBody}
-                      </p>
-
-                      <div className="mt-6 space-y-2">
-                        <a
-                          href={site.contact.whatsappHref}
-                          target="_blank"
-                          rel="noopener"
-                          className="btn-primary w-full"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          {quoteDialog.sentWhatsapp}
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => setSent(false)}
-                          className="btn-outline w-full"
-                        >
-                          {quoteDialog.sentAgain}
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <InquiryForm
-                      idPrefix="qd"
-                      productLabel={product}
-                      onSubmitted={() => setSent(true)}
-                    />
-                  )}
+                  <InquiryForm
+                    idPrefix="qd"
+                    productLabel={product}
+                    source={
+                      product ? `Product page: ${product}` : "Quote dialog"
+                    }
+                  />
                 </div>
               </div>
             </div>

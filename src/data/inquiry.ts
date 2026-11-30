@@ -26,6 +26,9 @@ export const inquiryForm = {
   uploadLabel: "Drawings or references",
   uploadNote: "≤ 20MB",
   submit: "Send Inquiry",
+  sending: "Sending…",
+  /** Prefix of the generic failure line; the direct address is appended at runtime. */
+  sendErrorBefore: "Sending failed. Please try again later or email us directly at ",
   /** Shown above the fields when a product card opened the dialog */
   productLabel: "Quoting:",
   /** Small print above the submit button on every inquiry form.
@@ -41,8 +44,8 @@ export const inquiryForm = {
 
 /**
  * Chrome copy of the pop-up dialog. The fields come from `formHints` and
- * `inquiryForm` above; this is the panel around them and the confirmation
- * that replaces the form once it is handed to the email app.
+ * `inquiryForm` above; this is the panel around them. A successful submit
+ * now redirects to /thank-you/ instead of replacing the form in place.
  */
 export const quoteDialog = {
   eyebrow: "Request a quote",
@@ -55,10 +58,4 @@ export const quoteDialog = {
     "Factory-direct price from 100 sets",
   ],
   closeLabel: "Close the quote form",
-  mailSubject: "Quote request from the website",
-  sentTitle: "Your Request Is Ready to Send",
-  sentBody:
-    "Your email app should have opened with the details filled in. If it did not, message us on WhatsApp or email the factory directly: the team answers within one business day.",
-  sentWhatsapp: "Message us on WhatsApp",
-  sentAgain: "Send another request",
 };
