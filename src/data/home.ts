@@ -339,6 +339,18 @@ export const videosPageLinks = [
   { label: "Follow Stage 5 manufacturing", href: "/order-process/manufacturing/" },
 ];
 
+/** Cards per page on /videos/ and /videos/page/<n>/. */
+export const VIDEO_PAGE_SIZE = 9;
+
+/** Last-resort content when WordPress is unreachable (mirrors the CMS seed). */
+export const fallbackVideos = [
+  {
+    youtubeId: homeVideo.youtubeId,
+    title: homeVideo.youtubeTitle,
+    date: "2025-09-12",
+  },
+];
+
 /** Closing call to action on the /videos/ page only */
 export const videosPageCta = {
   title: "Schedule a Live Video Factory Audit",

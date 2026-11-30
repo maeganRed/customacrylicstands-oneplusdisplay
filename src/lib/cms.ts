@@ -6,11 +6,13 @@ import type {
   NewsPost,
   Product,
   SpecRow,
+  Video,
 } from "../types";
 import { products as localProducts } from "../data/products";
 import { categories as localCategories } from "../data/categories";
 import { caseStudies as localCases } from "../data/cases";
 import { news as localNews } from "../data/news";
+import { fallbackVideos } from "../data/home";
 import { images } from "../data/images";
 
 /**
@@ -398,6 +400,14 @@ function mapPost(
   };
 }
 
+function mapVideo(row: WpEntity): Video {
+  return {
+    youtubeId: metaStr(row.meta, "opd_video_id"),
+    title: rendered(row.title),
+    date: metaStr(row.meta, "opd_video_date") || (row.date ?? "").slice(0, 10),
+  };
+}
+
 /* ------------------------------------------------------------------------- *
  * Public getters
  * ------------------------------------------------------------------------- */
@@ -487,6 +497,16 @@ export async function getPosts(): Promise<NewsPost[]> {
   }
   const media = await getMediaMap(rows.map((row) => row.featured_media ?? 0));
   return rows.map((row) => mapPost(row, names, media));
+}
+
+/** Published videos, newest first. Entries without a parsed ID are skipped. */
+export async function getVideos(): Promise<Video[]> {
+  const rows = await fetchRows("/wp/v2/video?per_page=100&orderby=date&order=desc");
+  if (!rows) return fallbackVideos;
+  return rows
+    .map(mapVideo)
+    .filter((video) => video.youtubeId !== "")
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getPost(slug: string): Promise<NewsPost | undefined> {

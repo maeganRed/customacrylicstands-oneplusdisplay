@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.tsx";
+import Footer from "../../../components/Footer.tsx";
+import VideoIndex from "../../../components/VideoIndex.astro";
+import { VIDEO_PAGE_SIZE } from "../../../data/home";
+import { getVideos } from "../../../lib/cms";
+
+const currentPage = Number(Astro.params.page) || 1;
+const videos = await getVideos();
+const totalPages = Math.max(1, Math.ceil(videos.length / VIDEO_PAGE_SIZE));
+if (currentPage < 2 || currentPage > totalPages) {
+  return Astro.redirect("/videos/");
+}
+const start = (currentPage - 1) * VIDEO_PAGE_SIZE;
+const items = videos.slice(start, start + VIDEO_PAGE_SIZE);
+---
+
+<BaseLayout
+  title={`Videos - Page ${currentPage}`}
+  description="Factory tour and production videos from One Plus Display: acrylic fabrication, UV printing, assembly and pre-shipment checks."
+>
+  <Header client:load />
+
+  <VideoIndex
+    items={items}
+    breadcrumbs={[
+      { label: "Videos", href: "/videos/" },
+      { label: `Page ${currentPage}` },
+    ]}
+    currentPage={currentPage}
+    totalPages={totalPages}
+  />
+
+  <Footer />
+</BaseLayout>

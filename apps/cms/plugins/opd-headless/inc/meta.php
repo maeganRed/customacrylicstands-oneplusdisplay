@@ -328,13 +328,83 @@ function opd_headless_get_post_fields() {
 	);
 }
 
+/**
+ * Video fields. Only the first two are editable; `opd_video_id` is derived
+ * from the URL on save and exists so the front end can read it straight from
+ * REST without parsing the link again.
+ */
+function opd_headless_get_video_fields() {
+	return array(
+		'opd_video_url'  => array(
+			'label'   => 'YouTube 链接 *',
+			'group'   => 'video',
+			'type'    => 'string',
+			'control' => 'text',
+			'hint'    => '必填。支持 watch?v= / youtu.be/ / 纯视频 ID',
+		),
+		'opd_video_date' => array(
+			'label'   => '发布日期',
+			'group'   => 'video',
+			'type'    => 'string',
+			'control' => 'text',
+			'hint'    => 'YYYY-MM-DD，留空则用文章发布时间',
+		),
+		'opd_video_id'   => array(
+			'label'   => 'YouTube ID（自动）',
+			'group'   => 'video',
+			'type'    => 'string',
+			'control' => 'text',
+			'hidden'  => true,
+		),
+	);
+}
+
 /** All custom fields, keyed by meta key, across every supported post type. */
 function opd_headless_get_all_fields() {
 	return array_merge(
 		opd_headless_get_fields(),
 		opd_headless_get_case_fields(),
-		opd_headless_get_post_fields()
+		opd_headless_get_post_fields(),
+		opd_headless_get_video_fields()
 	);
+}
+
+/**
+ * Reduce the three accepted link forms to the plain 11-character video ID.
+ * Returns an empty string when nothing recognisable is found.
+ */
+function opd_headless_youtube_id( $value ) {
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return '';
+	}
+	if ( preg_match( '/^[A-Za-z0-9_-]{11}$/', $value ) ) {
+		return $value;
+	}
+	if ( preg_match( '#youtu\.be/([A-Za-z0-9_-]{11})#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+	if ( preg_match( '#[?&]v=([A-Za-z0-9_-]{11})#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+	if ( preg_match( '#youtube\.com/(?:embed|v|shorts)/([A-Za-z0-9_-]{11})#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+	return '';
+}
+
+/**
+ * Keep the derived ID in step with the URL whether the editor saved the
+ * metabox or a client wrote the meta over REST.
+ */
+add_action( 'added_post_meta', 'opd_headless_sync_video_id', 10, 4 );
+add_action( 'updated_post_meta', 'opd_headless_sync_video_id', 10, 4 );
+
+function opd_headless_sync_video_id( $meta_id, $post_id, $meta_key, $meta_value ) {
+	if ( 'opd_video_url' !== $meta_key || 'video' !== get_post_type( $post_id ) ) {
+		return;
+	}
+	update_post_meta( $post_id, 'opd_video_id', opd_headless_youtube_id( $meta_value ) );
 }
 
 /** Sanitize one field value against its definition. */
@@ -387,6 +457,7 @@ function opd_headless_register_meta() {
 		'product'    => opd_headless_get_fields(),
 		'case_study' => opd_headless_get_case_fields(),
 		'post'       => opd_headless_get_post_fields(),
+		'video'      => opd_headless_get_video_fields(),
 	);
 
 	foreach ( $sets as $post_type => $fields ) {

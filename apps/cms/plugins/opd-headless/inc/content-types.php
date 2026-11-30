@@ -64,6 +64,32 @@ function opd_headless_register_content_types() {
 		)
 	);
 
+	register_post_type(
+		'video',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Videos', 'opd-headless' ),
+				'singular_name' => __( 'Video', 'opd-headless' ),
+				'add_new'       => __( 'Add Video', 'opd-headless' ),
+				'add_new_item'  => __( 'Add New Video', 'opd-headless' ),
+				'edit_item'     => __( 'Edit Video', 'opd-headless' ),
+				'all_items'     => __( 'All Videos', 'opd-headless' ),
+			),
+			'public'       => true,
+			'has_archive'  => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'menu_position' => 22,
+			'menu_icon'    => 'dashicons-video-alt3',
+			/* No editor: editors only paste a link and a date. `custom-fields`
+			   is required for register_post_meta() to appear in REST responses. */
+			'supports'     => array( 'title', 'thumbnail', 'custom-fields' ),
+			'show_in_rest' => true,
+			'rest_base'    => 'video',
+			'rewrite'      => array( 'slug' => 'video', 'with_front' => false ),
+		)
+	);
+
 	register_taxonomy(
 		'product_category',
 		array( 'product' ),

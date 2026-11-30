@@ -223,6 +223,16 @@ export interface CaseStudy {
   body?: ContentSection[];
 }
 
+/** One YouTube video on the /videos/ index. */
+export interface Video {
+  /** 11-character YouTube ID; drives the thumbnail and the watch link */
+  youtubeId: string;
+  /** Card headline from the WordPress post title */
+  title: string;
+  /** Effective publish date in YYYY-MM-DD form */
+  date: string;
+}
+
 export interface NewsPost {
   slug: string;
   /** H1 / card headline, kept deliberately long */

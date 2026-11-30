@@ -64,6 +64,26 @@ function opd_headless_render_thumbnail_column( $column, $post_id ) {
 	echo '<span class="opd-thumb-placeholder" aria-hidden="true">&mdash;</span>';
 }
 
+/** Video list: show the parsed ID and the effective publish date at a glance. */
+add_filter( 'manage_video_posts_columns', 'opd_headless_add_video_columns' );
+
+function opd_headless_add_video_columns( $columns ) {
+	$columns['opd_video_id']   = __( 'YouTube ID', 'opd-headless' );
+	$columns['opd_video_date'] = __( '发布日期', 'opd-headless' );
+	return $columns;
+}
+
+add_action( 'manage_video_posts_custom_column', 'opd_headless_render_video_columns', 10, 2 );
+
+function opd_headless_render_video_columns( $column, $post_id ) {
+	if ( 'opd_video_id' === $column ) {
+		echo '<code>' . esc_html( (string) get_post_meta( $post_id, 'opd_video_id', true ) ) . '</code>';
+	} elseif ( 'opd_video_date' === $column ) {
+		$date = (string) get_post_meta( $post_id, 'opd_video_date', true );
+		echo esc_html( '' !== $date ? $date : get_the_date( 'Y-m-d', $post_id ) );
+	}
+}
+
 /**
  * Keep the column at image width so the list table keeps its proportions.
  */

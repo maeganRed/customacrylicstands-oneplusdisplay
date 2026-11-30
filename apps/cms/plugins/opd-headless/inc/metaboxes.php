@@ -12,6 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'add_meta_boxes', 'opd_headless_add_metaboxes' );
 
 function opd_headless_add_metaboxes() {
+	/* `custom-fields` support is needed for REST meta, but the core box would
+	   add a second editing surface next to the two video inputs. */
+	remove_meta_box( 'postcustom', 'video', 'normal' );
+
 	$boxes = array(
 		'product'    => array(
 			'facts' => __( 'A. 产品事实卡（生成器输入）', 'opd-headless' ),
@@ -28,6 +32,9 @@ function opd_headless_add_metaboxes() {
 		'post'       => array(
 			'seo'  => __( 'SEO 标题（<title>）', 'opd-headless' ),
 			'news' => __( 'News fields（作者 / 阅读时长 / 相关产品）', 'opd-headless' ),
+		),
+		'video'      => array(
+			'video' => __( '视频信息（YouTube 链接 / 发布日期）', 'opd-headless' ),
 		),
 	);
 
@@ -57,6 +64,9 @@ function opd_headless_fields_for_post_type( $post_type ) {
 	if ( 'post' === $post_type ) {
 		return opd_headless_get_post_fields();
 	}
+	if ( 'video' === $post_type ) {
+		return opd_headless_get_video_fields();
+	}
 	return opd_headless_get_fields();
 }
 
@@ -83,6 +93,10 @@ function opd_headless_render_metabox( $post, $metabox ) {
 	}
 
 	foreach ( $fields as $key => $def ) {
+		/* Derived fields are exposed over REST but have no editor input. */
+		if ( ! empty( $def['hidden'] ) ) {
+			continue;
+		}
 		opd_headless_render_field( $key, $def, get_post_meta( $post->ID, $key, true ) );
 	}
 }
@@ -299,6 +313,7 @@ function opd_headless_render_row( $key, $def, $index, $row ) {
 add_action( 'save_post_product', 'opd_headless_save_fields' );
 add_action( 'save_post_case_study', 'opd_headless_save_fields' );
 add_action( 'save_post_post', 'opd_headless_save_fields' );
+add_action( 'save_post_video', 'opd_headless_save_fields' );
 
 function opd_headless_save_fields( $post_id ) {
 	if ( ! isset( $_POST['opd_headless_nonce'] ) ) {
@@ -360,6 +375,20 @@ function opd_headless_save_fields( $post_id ) {
 	}
 }
 
+/** A video without a URL has no thumbnail and is skipped by the front end. */
+add_action( 'admin_notices', 'opd_headless_video_url_notice' );
+
+function opd_headless_video_url_notice() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->base || 'video' !== $screen->post_type ) {
+		return;
+	}
+	if ( '' !== (string) get_post_meta( (int) get_the_ID(), 'opd_video_url', true ) ) {
+		return;
+	}
+	echo '<div class="notice notice-warning"><p>' . esc_html__( '请填写 YouTube 链接；留空的视频不会出现在前台列表中。', 'opd-headless' ) . '</p></div>';
+}
+
 add_action( 'admin_enqueue_scripts', 'opd_headless_enqueue_admin_assets' );
 
 /** Cache-busting version: plugin version + the asset's last edit time. */
@@ -373,7 +402,7 @@ function opd_headless_enqueue_admin_assets( $hook_suffix ) {
 	if ( ! $screen || 'post' !== $screen->base ) {
 		return;
 	}
-	if ( ! in_array( $screen->post_type, array( 'product', 'case_study', 'post' ), true ) ) {
+	if ( ! in_array( $screen->post_type, array( 'product', 'case_study', 'post', 'video' ), true ) ) {
 		return;
 	}
 
