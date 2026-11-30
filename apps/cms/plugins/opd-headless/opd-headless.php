@@ -28,3 +28,5 @@ require_once OPD_HEADLESS_DIR . 'inc/revalidate.php';
 require_once OPD_HEADLESS_DIR . 'inc/admin-bar.php';
 require_once OPD_HEADLESS_DIR . 'inc/admin-columns.php';
 require_once OPD_HEADLESS_DIR . 'inc/inquiry-settings.php';
+require_once OPD_HEADLESS_DIR . 'inc/inquiry-cpt.php';
+require_once OPD_HEADLESS_DIR . 'inc/inquiry-rest.php';

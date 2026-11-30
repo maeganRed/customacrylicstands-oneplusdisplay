@@ -39,6 +39,69 @@ interface InquirySettings {
   from_name: string;
 }
 
+interface ArchiveAttachment {
+  filename: string;
+  type: string;
+  content: string;
+}
+
+interface ArchivePayload {
+  name: string;
+  email: string;
+  company: string;
+  whatsapp: string;
+  message: string;
+  source: string;
+  pageUrl: string;
+  mailStatus: "sent" | "failed";
+  attachments: ArchiveAttachment[];
+  ip: string;
+}
+
+/**
+ * Store a copy of the inquiry in the private WP CPT. Best-effort only: mail is
+ * already handled, so every failure path here logs and returns to the visitor.
+ */
+const archiveInquiry = async (payload: ArchivePayload): Promise<void> => {
+  const key = env("WP_INQUIRY_KEY");
+  if (!key) {
+    console.warn("[inquiry] WP_INQUIRY_KEY not configured; skipping WP archive.");
+    return;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5_000);
+  try {
+    const response = await fetch(`${WP_API_BASE}/opd/v1/inquiry`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json",
+        "X-OPD-Key": key,
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      console.warn(`[inquiry] WP archive failed: HTTP ${response.status}`);
+      return;
+    }
+    const result = (await response.json()) as { ok?: boolean; id?: number };
+    if (!result.ok) {
+      console.warn("[inquiry] WP archive returned ok=false.");
+      return;
+    }
+    console.info(`[inquiry] archived to WP post #${result.id}`);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.warn(
+      `[inquiry] WP archive unavailable at ${WP_API_BASE} (${detail}); mail already handled.`,
+    );
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
 let settingsCache: { value: InquirySettings; expires: number } | null = null;
 
 /**
@@ -129,6 +192,7 @@ const rateAllowed = (ip: string): boolean => {
 interface Payload {
   fields: Record<string, string>;
   attachment?: File;
+  attachments?: ArchiveAttachment[];
 }
 
 /** Accept both JSON (API clients) and multipart/form-data (the site forms). */
@@ -156,7 +220,22 @@ const parsePayload = async (request: Request): Promise<Payload> => {
   for (const [key, value] of Object.entries(body)) {
     if (typeof value === "string") fields[key] = value;
   }
-  return { fields };
+  const attachments: ArchiveAttachment[] = [];
+  if (Array.isArray(body.attachments)) {
+    for (const item of body.attachments) {
+      if (!item || typeof item !== "object") continue;
+      const part = item as Record<string, unknown>;
+      if (typeof part.filename !== "string" || typeof part.content !== "string") {
+        continue;
+      }
+      attachments.push({
+        filename: part.filename,
+        type: typeof part.type === "string" ? part.type : "application/octet-stream",
+        content: part.content,
+      });
+    }
+  }
+  return { fields, attachments };
 };
 
 const value = (fields: Record<string, string>, ...keys: string[]): string => {
@@ -179,7 +258,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   } catch {
     return json({ ok: false, error: "Invalid form data." }, 400);
   }
-  const { fields, attachment } = payload;
+  const { fields, attachment, attachments } = payload;
 
   const ip =
     clientAddress ||
@@ -218,6 +297,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
   }
   if (attachment && attachment.size > MAX_ATTACHMENT_BYTES) {
+    return json({ ok: false, error: "Attachment exceeds the 20MB limit." }, 400);
+  }
+  const jsonAttachmentBytes = (attachments ?? []).reduce(
+    (total, item) => total + Math.floor((item.content.length * 3) / 4),
+    0,
+  );
+  if (jsonAttachmentBytes > MAX_ATTACHMENT_BYTES) {
     return json({ ok: false, error: "Attachment exceeds the 20MB limit." }, 400);
   }
 
@@ -261,16 +347,18 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     : "Website inquiry");
   const product = value(fields, "product");
   const phone = value(fields, "whatsapp", "phone");
+  const company = value(fields, "company");
+  const pageUrl = value(fields, "pageUrl");
   const allRows: Array<[string, string]> = [
     ["Name", name],
     ["Email", email],
-    ["Company", value(fields, "company")],
+    ["Company", company],
     ["Phone / WhatsApp", phone],
     ["Quantity", value(fields, "quantity")],
     ["Destination", value(fields, "country")],
     ["Product", product],
     ["Source", source],
-    ["Page", value(fields, "pageUrl")],
+    ["Page", pageUrl],
     ["Attachment", attachment?.name ?? ""],
     ["Submitted", new Date().toISOString()],
   ];
@@ -293,6 +381,19 @@ ${rows
 <tr><th align="left" bgcolor="#f2f4f7">Message</th><td>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</td></tr>
 </table>`;
 
+  const mailAttachments: Array<{ filename: string; content: Buffer }> = [];
+  const archiveAttachments: ArchiveAttachment[] = attachments ?? [];
+  if (attachment && attachment.size > 0) {
+    const bytes = Buffer.from(await attachment.arrayBuffer());
+    const filename = oneLine(attachment.name) || "attachment";
+    mailAttachments.push({ filename, content: bytes });
+    archiveAttachments.push({
+      filename,
+      type: attachment.type || "application/octet-stream",
+      content: bytes.toString("base64"),
+    });
+  }
+
   const mail = {
     from: { name: fromName, address: config.from },
     to: toList,
@@ -300,17 +401,10 @@ ${rows
     subject: `New inquiry from ${oneLine(name)} — ${oneLine(source)}`,
     text,
     html,
-    attachments:
-      attachment && attachment.size > 0
-        ? [
-            {
-              filename: oneLine(attachment.name) || "attachment",
-              content: Buffer.from(await attachment.arrayBuffer()),
-            },
-          ]
-        : [],
+    attachments: mailAttachments,
   };
 
+  let mailStatus: "sent" | "failed" = "sent";
   try {
     const transporter = nodemailer.createTransport({
       host: config.host,
@@ -322,8 +416,26 @@ ${rows
   } catch (error) {
     /* Log the full error for the operator; never send it to the visitor. */
     console.error("[inquiry] SMTP send failed:", error);
-    return json({ ok: false, error: FALLBACK_ERROR }, 500);
+    mailStatus = "failed";
   }
 
+  /* Mail has already been attempted. A WP outage must never change the
+     visitor's answer, so archiveInquiry() only logs on failure. */
+  await archiveInquiry({
+    name,
+    email,
+    company,
+    whatsapp: phone,
+    message,
+    source,
+    pageUrl,
+    mailStatus,
+    attachments: archiveAttachments,
+    ip,
+  });
+
+  if ("failed" === mailStatus) {
+    return json({ ok: false, error: FALLBACK_ERROR }, 500);
+  }
   return json({ ok: true }, 200);
 };

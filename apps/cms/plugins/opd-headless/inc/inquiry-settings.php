@@ -15,6 +15,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'OPD_INQUIRY_OPTION', 'opd_inquiry_settings' );
 define( 'OPD_INQUIRY_GROUP', 'opd_inquiry_settings_group' );
 define( 'OPD_INQUIRY_PAGE', 'opd-inquiry-settings' );
+define( 'OPD_INQUIRY_KEY_OPTION', 'opd_inquiry_ingest_key' );
+
+/**
+ * Read-only accessor used by the ingest route. The value is created lazily on
+ * the first visit to the settings page, never hard-coded in a file.
+ */
+function opd_inquiry_get_ingest_key() {
+	return (string) get_option( OPD_INQUIRY_KEY_OPTION, '' );
+}
+
+function opd_inquiry_ensure_ingest_key() {
+	$key = opd_inquiry_get_ingest_key();
+	if ( '' === $key ) {
+		$key = wp_generate_password( 40, false );
+		update_option( OPD_INQUIRY_KEY_OPTION, $key, 'no' );
+	}
+	return $key;
+}
 
 /** Prefill for the display-name field on a fresh install. */
 function opd_inquiry_default_from_name() {
@@ -96,6 +114,20 @@ function opd_inquiry_register_settings() {
 		OPD_INQUIRY_PAGE,
 		'opd_inquiry_section'
 	);
+
+	add_settings_section(
+		'opd_inquiry_key_section',
+		__( '询盘入库接口', 'opd-headless' ),
+		'__return_false',
+		OPD_INQUIRY_PAGE
+	);
+	add_settings_field(
+		'opd_inquiry_key',
+		__( '接口密钥', 'opd-headless' ),
+		'opd_inquiry_field_key',
+		OPD_INQUIRY_PAGE,
+		'opd_inquiry_key_section'
+	);
 }
 
 function opd_inquiry_section_hint() {
@@ -122,6 +154,30 @@ function opd_inquiry_field_from_name() {
 	echo '<p class="description">' . esc_html__( '留空则使用服务器 .env 的 MAIL_FROM_NAME。', 'opd-headless' ) . '</p>';
 }
 
+/** Ingest key: created on first settings-page visit, shown read-only. */
+function opd_inquiry_field_key() {
+	$key       = opd_inquiry_ensure_ingest_key();
+	$regen_url = wp_nonce_url(
+		admin_url( 'admin-post.php?action=opd_inquiry_regen_key' ),
+		'opd_inquiry_regen_key'
+	);
+	echo '<input type="text" readonly="readonly" class="regular-text" value="' . esc_attr( $key ) . '" onclick="this.select()" aria-label="' . esc_attr__( '接口密钥', 'opd-headless' ) . '" />';
+	echo ' <a class="button" href="' . esc_url( $regen_url ) . '">' . esc_html__( '重新生成', 'opd-headless' ) . '</a>';
+	echo '<p class="description">' . esc_html__( 'Astro 端用 X-OPD-Key 请求头携带此密钥；重新生成后请同步更新服务器 .env 的 WP_INQUIRY_KEY。', 'opd-headless' ) . '</p>';
+}
+
+add_action( 'admin_post_opd_inquiry_regen_key', 'opd_inquiry_regen_key' );
+
+function opd_inquiry_regen_key() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( '权限不足。', 'opd-headless' ) );
+	}
+	check_admin_referer( 'opd_inquiry_regen_key' );
+	update_option( OPD_INQUIRY_KEY_OPTION, wp_generate_password( 40, false ), 'no' );
+	wp_safe_redirect( admin_url( 'options-general.php?page=' . OPD_INQUIRY_PAGE . '&opd-key-regenerated=1' ) );
+	exit;
+}
+
 function opd_inquiry_render_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -129,6 +185,9 @@ function opd_inquiry_render_settings_page() {
 
 	if ( isset( $_GET['settings-updated'] ) && 'true' === (string) $_GET['settings-updated'] ) {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( '询盘设置已保存。', 'opd-headless' ) . '</p></div>';
+	}
+	if ( isset( $_GET['opd-key-regenerated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['opd-key-regenerated'] ) ) ) {
+		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( '接口密钥已重新生成，请同步更新服务器 .env 的 WP_INQUIRY_KEY。', 'opd-headless' ) . '</p></div>';
 	}
 
 	echo '<div class="wrap">';
