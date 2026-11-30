@@ -1,8 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { formHints, inquiryForm } from "../data/inquiry";
+import {
+  allowedAttachmentTypes,
+  fileTypeError,
+  formHints,
+  inquiryForm,
+} from "../data/inquiry";
 import { site } from "../data/site";
 import { initTelInput } from "../scripts/tel-input";
+
+/** Last extension and declared MIME must both be on the whitelist. */
+const isAllowedAttachment = (file: File): boolean => {
+  const name = file.name.toLowerCase();
+  const dot = name.lastIndexOf(".");
+  const extension = dot < 0 ? "" : name.slice(dot);
+  const allowed = allowedAttachmentTypes[extension];
+  if (!allowed) return false;
+  const mime = file.type.toLowerCase().split(";")[0].trim();
+  return allowed.includes(mime);
+};
 
 interface InquiryFormProps {
   /** Prefix for every DOM id, so two instances never collide on one page. */
@@ -55,6 +71,15 @@ export default function InquiryForm({
     body.set("message", String(body.get("requirements") ?? "").trim());
     body.set("pageUrl", window.location.href);
     if (productLabel) body.set("product", productLabel);
+
+    /* Re-check at submit time: the picker check below is only a convenience,
+       a crafted request must still be blocked before it reaches the server. */
+    const chosen = body.get("files");
+    if (chosen instanceof File && chosen.size > 0 && !isAllowedAttachment(chosen)) {
+      setError(fileTypeError);
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const response = await fetch("/api/inquiry/", {
@@ -225,7 +250,16 @@ export default function InquiryForm({
           id={fieldId("files")}
           name="files"
           type="file"
-          accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.psd,.dwg,.dxf,.step,.stp"
+          accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.avif,.pdf"
+          onChange={(event) => {
+            const chosen = event.currentTarget.files?.[0];
+            if (chosen && !isAllowedAttachment(chosen)) {
+              setError(fileTypeError);
+              event.currentTarget.value = "";
+            } else if (error) {
+              setError("");
+            }
+          }}
         />
       </div>
 

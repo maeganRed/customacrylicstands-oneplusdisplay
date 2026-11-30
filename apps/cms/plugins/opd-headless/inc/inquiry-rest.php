@@ -12,6 +12,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'OPD_INQUIRY_MAX_UPLOAD', 20 * 1024 * 1024 );
 
+/**
+ * Allowed attachment types: last extension => acceptable MIME types.
+ * Mirrors allowedAttachmentTypes in src/data/inquiry.ts.
+ */
+function opd_inquiry_allowed_attachment_types() {
+	return array(
+		'jpg'  => array( 'image/jpeg' ),
+		'jpeg' => array( 'image/jpeg' ),
+		'png'  => array( 'image/png' ),
+		'webp' => array( 'image/webp' ),
+		'gif'  => array( 'image/gif' ),
+		'heic' => array( 'image/heic', 'image/heif' ),
+		'heif' => array( 'image/heic', 'image/heif' ),
+		'avif' => array( 'image/avif' ),
+		'pdf'  => array( 'application/pdf' ),
+	);
+}
+
+/** Last extension (so a.jpg.php is judged as php) and MIME must both match. */
+function opd_inquiry_attachment_allowed( $filename, $mime ) {
+	$extension = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
+	$whitelist = opd_inquiry_allowed_attachment_types();
+	if ( '' === $extension || ! isset( $whitelist[ $extension ] ) ) {
+		return false;
+	}
+	$mime = strtolower( trim( explode( ';', (string) $mime )[0] ) );
+	return in_array( $mime, $whitelist[ $extension ], true );
+}
+
 add_action( 'rest_api_init', 'opd_inquiry_register_ingest_route' );
 
 function opd_inquiry_register_ingest_route() {
@@ -95,15 +124,26 @@ function opd_inquiry_ingest( $request ) {
 				array( 'status' => 400 )
 			);
 		}
-		$total   += $size;
 		$filename = sanitize_file_name( isset( $raw['filename'] ) && is_string( $raw['filename'] ) ? $raw['filename'] : '' );
 		if ( '' === $filename ) {
 			$filename = 'attachment';
 		}
 		$mime = isset( $raw['type'] ) && is_string( $raw['type'] ) ? sanitize_mime_type( $raw['type'] ) : 'application/octet-stream';
+		if ( ! opd_inquiry_attachment_allowed( $filename, $mime ) ) {
+			return new WP_Error(
+				'opd_inquiry_invalid_attachment',
+				__( 'Only JPG, PNG, WebP, GIF, HEIC, AVIF images or PDF files are allowed.', 'opd-headless' ),
+				array( 'status' => 400 )
+			);
+		}
+		/* The sideload MIME is derived from the whitelist, never from the
+		   client-supplied type, so a spoofed type cannot land in the media lib. */
+		$whitelist = opd_inquiry_allowed_attachment_types();
+		$extension = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
+		$total    += $size;
 		$files[] = array(
 			'name' => $filename,
-			'type' => $mime,
+			'type' => $whitelist[ $extension ][0],
 			'data' => $binary,
 		);
 	}

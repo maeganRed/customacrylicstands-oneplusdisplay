@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import nodemailer from "nodemailer";
+import { allowedAttachmentTypes, fileTypeError } from "../../data/inquiry";
 
 export const prerender = false;
 
@@ -238,6 +239,17 @@ const parsePayload = async (request: Request): Promise<Payload> => {
   return { fields, attachments };
 };
 
+/** Last extension and declared MIME must both be on the whitelist. */
+const attachmentTypeAllowed = (filename: string, mime: string): boolean => {
+  const name = filename.toLowerCase();
+  const dot = name.lastIndexOf(".");
+  const extension = dot < 0 ? "" : name.slice(dot);
+  const allowed = allowedAttachmentTypes[extension];
+  if (!allowed) return false;
+  const normalized = mime.toLowerCase().split(";")[0].trim();
+  return allowed.includes(normalized);
+};
+
 const value = (fields: Record<string, string>, ...keys: string[]): string => {
   for (const key of keys) {
     const found = fields[key]?.trim();
@@ -305,6 +317,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   );
   if (jsonAttachmentBytes > MAX_ATTACHMENT_BYTES) {
     return json({ ok: false, error: "Attachment exceeds the 20MB limit." }, 400);
+  }
+  /* Type check runs before any mail or archive write. A double extension such
+     as a.jpg.php is judged by its last extension only, so it is rejected. */
+  if (
+    attachment &&
+    attachment.size > 0 &&
+    !attachmentTypeAllowed(attachment.name, attachment.type)
+  ) {
+    return json({ ok: false, error: fileTypeError }, 400);
+  }
+  for (const item of attachments ?? []) {
+    if (!attachmentTypeAllowed(item.filename, item.type)) {
+      return json({ ok: false, error: fileTypeError }, 400);
+    }
   }
 
   const config = {

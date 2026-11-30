@@ -21,6 +21,27 @@ export const formHints = {
   requirementsHint: "e.g. 150 sets, printed header, DDP to Los Angeles",
 };
 
+/**
+ * Attachment whitelist shared by the client-side check and /api/inquiry.
+ * Both the last extension of the filename and the declared MIME must match
+ * one entry. HEIC/HEIF accept either MIME because browsers disagree on it.
+ */
+export const allowedAttachmentTypes: Record<string, string[]> = {
+  ".jpg": ["image/jpeg"],
+  ".jpeg": ["image/jpeg"],
+  ".png": ["image/png"],
+  ".webp": ["image/webp"],
+  ".gif": ["image/gif"],
+  ".heic": ["image/heic", "image/heif"],
+  ".heif": ["image/heic", "image/heif"],
+  ".avif": ["image/avif"],
+  ".pdf": ["application/pdf"],
+};
+
+/** Shown when a selected attachment is not on the whitelist above. */
+export const fileTypeError =
+  "Only JPG, PNG, WebP, GIF, HEIC, AVIF images or PDF files are allowed.";
+
 /** Fields and small print of the inquiry form */
 export const inquiryForm = {
   uploadLabel: "Drawings or references",
