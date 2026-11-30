@@ -10,7 +10,8 @@ const currentPage = Number(Astro.params.page) || 1;
 const videos = await getVideos();
 const totalPages = Math.max(1, Math.ceil(videos.length / VIDEO_PAGE_SIZE));
 if (currentPage < 2 || currentPage > totalPages) {
-  return Astro.redirect("/videos/");
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
 }
 const start = (currentPage - 1) * VIDEO_PAGE_SIZE;
 const items = videos.slice(start, start + VIDEO_PAGE_SIZE);

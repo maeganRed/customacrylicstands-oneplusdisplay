@@ -10,7 +10,8 @@ const currentPage = Number(Astro.params.page) || 1;
 const products = await getProducts();
 const totalPages = Math.max(1, Math.ceil(products.length / CATALOGUE_PAGE_SIZE));
 if (currentPage < 2 || currentPage > totalPages) {
-  return Astro.redirect("/pop-retail-displays/");
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
 }
 const start = (currentPage - 1) * CATALOGUE_PAGE_SIZE;
 const items = products.slice(start, start + CATALOGUE_PAGE_SIZE);

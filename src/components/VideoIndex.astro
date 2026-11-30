@@ -5,6 +5,8 @@ import PageHeader from "./PageHeader.tsx";
 import Pagination from "./Pagination.tsx";
 import FinalCTA from "./FinalCTA.tsx";
 import { Check } from "lucide-react";
+/* Same viewer the product gallery and video poster already use. */
+import "glightbox/dist/css/glightbox.css";
 import {
   videosPageCta,
   videosPageLinks,
@@ -112,6 +114,8 @@ const intro =
                       href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
                       target="_blank"
                       rel="noopener"
+                      data-video-id={video.youtubeId}
+                      data-video-title={video.title}
                       class="flex h-full flex-col"
                     >
                       <div class="relative aspect-video overflow-hidden bg-gray-100">
@@ -168,3 +172,61 @@ const intro =
     description={videosPageCta.description}
   />
 </main>
+
+<script>
+  /* Progressive enhancement: the links stay real YouTube URLs, so without JS
+     (or on modifier-click) they still open in a new tab as before. */
+  interface LightboxViewer {
+    setElements(elements: Array<Record<string, string>>): void;
+    open(): void;
+  }
+
+  let viewer: LightboxViewer | null = null;
+  let loading: Promise<LightboxViewer> | null = null;
+
+  function getViewer(): Promise<LightboxViewer> {
+    if (viewer) return Promise.resolve(viewer);
+    if (!loading) {
+      /* GLightbox reads `window` on import, so it only enters the page on click. */
+      loading = import("glightbox").then(({ default: GLightbox }) => {
+        viewer = GLightbox({
+          selector: "",
+          loop: false,
+          touchNavigation: true,
+          keyboardNavigation: true,
+        });
+        return viewer;
+      });
+    }
+    return loading;
+  }
+
+  function openInLightbox(link: HTMLAnchorElement) {
+    const id = link.dataset.videoId;
+    if (!id) return;
+    const title = link.dataset.videoTitle ?? "";
+    void getViewer().then((lightbox) => {
+      lightbox.setElements([
+        {
+          href: `https://www.youtube.com/watch?v=${id}`,
+          type: "video",
+          source: "youtube",
+          videoProvider: "youtube",
+          title,
+        },
+      ]);
+      lightbox.open();
+    });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>("a[data-video-id]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      /* Keep native new-tab behaviour for modified clicks. */
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      openInLightbox(link);
+    });
+  });
+</script>

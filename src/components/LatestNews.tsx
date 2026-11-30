@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { NewsPost } from "../types";
 import { news, formatNewsDate } from "../data/news";
 import SectionHeader from "./SectionHeader";
+import Pagination from "./Pagination";
 
 interface LatestNewsProps {
   posts?: NewsPost[];
@@ -12,6 +13,11 @@ interface LatestNewsProps {
   align?: "left" | "center";
   /** /news/ carries no page banner, so its section heading is the page h1 */
   headingLevel?: "h1" | "h2" | "h3";
+  /** Pagination is only passed by the /news/ list; other uses keep one page */
+  currentPage?: number;
+  totalPages?: number;
+  basePath?: string;
+  pageBasePath?: string;
 }
 
 /** Three latest articles; also reused on /news */
@@ -22,6 +28,10 @@ export default function LatestNews({
   action = { label: "View All", href: "/news/" },
   align = "left",
   headingLevel = "h2",
+  currentPage = 1,
+  totalPages = 1,
+  basePath = "/news/",
+  pageBasePath = "/news/page",
 }: LatestNewsProps) {
   return (
     <section className="section bg-gray-50" id="news">
@@ -74,6 +84,13 @@ export default function LatestNews({
             </article>
           ))}
         </div>
+
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          basePath={basePath}
+          pageBasePath={pageBasePath}
+        />
       </div>
     </section>
   );

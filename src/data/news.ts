@@ -198,6 +198,9 @@ export const news: NewsPost[] = [
   },
 ];
 
+/** Articles per page on /news/ and /news/page/<n>/ */
+export const NEWS_PAGE_SIZE = 9;
+
 /** Format an ISO date for display, e.g. "September 18, 2026" */
 export const formatNewsDate = (iso: string): string =>
   new Date(iso).toLocaleDateString("en-US", {

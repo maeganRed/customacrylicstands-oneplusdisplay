@@ -412,7 +412,7 @@ if (duplicateSlugs.length > 0) {
 export const featuredProducts = products.filter((product) => product.featured);
 
 /** Cards per page on the /pop-retail-displays catalogue listing */
-export const CATALOGUE_PAGE_SIZE = 12;
+export const CATALOGUE_PAGE_SIZE = 9;
 
 /**
  * Lead line shared by the catalogue listing and its pages. Deliberately free

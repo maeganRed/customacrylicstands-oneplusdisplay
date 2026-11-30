@@ -4,7 +4,7 @@ import { images } from "./images";
 /**
  * Documented programmes.
  * Entries marked `featured` also appear in the home page grid; /case-studies
- * shows six programmes per page in the same three-column grid and paginates
+ * shows nine programmes per page in the same three-column grid and paginates
  * any remainder.
  *
  * Client names are withheld: each `company` field is a customer profile
@@ -377,8 +377,8 @@ export const featuredCases: CaseStudy[] = caseStudies.filter(
   (item) => item.featured,
 );
 
-/** Programmes listed per page on /case-studies: two rows of three cards */
-export const CASE_PAGE_SIZE = 6;
+/** Programmes listed per page on /case-studies: three rows of three cards */
+export const CASE_PAGE_SIZE = 9;
 
 export const caseBySlug = (slug: string): CaseStudy | undefined =>
   caseStudies.find((item) => item.slug === slug);

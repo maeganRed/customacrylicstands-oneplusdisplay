@@ -3,9 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import LatestNews from "../components/LatestNews.tsx";
+import { NEWS_PAGE_SIZE } from "../data/news";
 import { getPosts } from "../lib/cms";
 
 const posts = await getPosts();
+const totalPages = Math.max(1, Math.ceil(posts.length / NEWS_PAGE_SIZE));
+const items = posts.slice(0, NEWS_PAGE_SIZE);
 ---
 
 <BaseLayout
@@ -16,11 +19,15 @@ const posts = await getPosts();
 
   <main class="flex-grow">
     <LatestNews
-      posts={posts}
+      posts={items}
       headingLevel="h1"
       title="Custom Display Buying Guides & Production Notes"
       subtitle="Practical engineering and sourcing guides from our Dongguan display factory—covering material selection, order terms, store durability, and export freight."
       action={null}
+      currentPage={1}
+      totalPages={totalPages}
+      basePath="/news/"
+      pageBasePath="/news/page"
     />
   </main>
 

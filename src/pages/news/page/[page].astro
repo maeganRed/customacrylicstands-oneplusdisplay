@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.tsx";
+import Footer from "../../../components/Footer.tsx";
+import LatestNews from "../../../components/LatestNews.tsx";
+import { NEWS_PAGE_SIZE } from "../../../data/news";
+import { getPosts } from "../../../lib/cms";
+
+const currentPage = Number(Astro.params.page) || 1;
+const posts = await getPosts();
+const totalPages = Math.max(1, Math.ceil(posts.length / NEWS_PAGE_SIZE));
+if (currentPage < 2 || currentPage > totalPages) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+const start = (currentPage - 1) * NEWS_PAGE_SIZE;
+const items = posts.slice(start, start + NEWS_PAGE_SIZE);
+---
+
+<BaseLayout
+  title={`News - Page ${currentPage}`}
+  description="Buying guides and factory notes from One Plus Display on custom acrylic and PVC foam board displays, sampling terms, retail load engineering and export packing."
+>
+  <Header client:load />
+
+  <main class="flex-grow">
+    <LatestNews
+      posts={items}
+      headingLevel="h1"
+      title="Custom Display Buying Guides & Production Notes"
+      subtitle="Practical engineering and sourcing guides from our Dongguan display factory—covering material selection, order terms, store durability, and export freight."
+      action={null}
+      currentPage={currentPage}
+      totalPages={totalPages}
+      basePath="/news/"
+      pageBasePath="/news/page"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>
