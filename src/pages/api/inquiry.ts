@@ -31,6 +31,64 @@ const env = (key: string): string => {
   return (runtime ?? bundled ?? "").trim();
 };
 
+const WP_API_BASE = env("WP_API_BASE") || "http://localhost:8080/wp-json";
+const SETTINGS_TTL_MS = 60_000;
+
+interface InquirySettings {
+  to: string;
+  from_name: string;
+}
+
+let settingsCache: { value: InquirySettings; expires: number } | null = null;
+
+/**
+ * WP admin settings, cached in memory for 60s. Any failure returns null so
+ * the caller falls back to .env — a WordPress outage must never break mail.
+ */
+const inquirySettings = async (): Promise<InquirySettings | null> => {
+  const now = Date.now();
+  if (settingsCache && settingsCache.expires > now) return settingsCache.value;
+  try {
+    const response = await fetch(`${WP_API_BASE}/opd/v1/inquiry-settings`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(3_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = (await response.json()) as Record<string, unknown>;
+    const value: InquirySettings = {
+      to: typeof data.to === "string" ? data.to : "",
+      from_name: typeof data.from_name === "string" ? data.from_name : "",
+    };
+    settingsCache = { value, expires: now + SETTINGS_TTL_MS };
+    return value;
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.warn(
+      `[inquiry] WP inquiry settings at ${WP_API_BASE} unavailable (${detail}); using .env fallback.`,
+    );
+    return null;
+  }
+};
+
+/** Clean, validate and de-duplicate a comma-separated recipient setting. */
+const recipients = (raw: string): string[] => {
+  const seen = new Set<string>();
+  const list: string[] = [];
+  for (const part of raw.split(",")) {
+    const address = part.trim();
+    if (!address) continue;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      console.warn(`[inquiry] ignoring invalid recipient: ${address}`);
+      continue;
+    }
+    const key = address.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    list.push(address);
+  }
+  return list;
+};
+
 /** User input inside HTML: escape every markup-significant character. */
 const escapeHtml = (value: string): string =>
   value
@@ -169,8 +227,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     secure: env("SMTP_SECURE") === "true",
     user: env("SMTP_USER"),
     pass: env("SMTP_PASS"),
+    /* Sender address and SMTP credentials always come from .env; only the
+       recipient and the display name can be overridden in WP admin. */
     from: env("MAIL_FROM"),
-    to: env("MAIL_TO"),
   };
   const missing = Object.entries(config)
     .filter(([key, entry]) => key !== "secure" && !entry)
@@ -179,6 +238,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     console.warn(`[inquiry] SMTP not configured, missing: ${missing.join(", ")}`);
     return json({ ok: false, error: NOT_CONFIGURED_ERROR }, 503);
   }
+
+  const settings = await inquirySettings();
+  const wpTo = recipients(settings?.to ?? "");
+  const toList = wpTo.length > 0 ? wpTo : recipients(env("MAIL_TO"));
+  if (toList.length === 0) {
+    console.warn(
+      "[inquiry] no recipient: WP settings empty and .env MAIL_TO missing or invalid.",
+    );
+    return json({ ok: false, error: NOT_CONFIGURED_ERROR }, 503);
+  }
+  const fromName =
+    oneLine(settings?.from_name ?? "") ||
+    oneLine(env("MAIL_FROM_NAME")) ||
+    config.from;
 
   const source = value(
     fields,
@@ -221,8 +294,8 @@ ${rows
 </table>`;
 
   const mail = {
-    from: config.from,
-    to: config.to,
+    from: { name: fromName, address: config.from },
+    to: toList,
     replyTo: email,
     subject: `New inquiry from ${oneLine(name)} — ${oneLine(source)}`,
     text,
